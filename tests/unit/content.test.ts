@@ -1,0 +1,64 @@
+import { aboutDocument } from '@/content/legal/about';
+import { cookiesDocument } from '@/content/legal/cookies';
+import { legalDocumentOrder, legalDocuments } from '@/content/legal';
+import { licensesDocument } from '@/content/legal/licenses';
+import { privacyDocument } from '@/content/legal/privacy';
+import { termsDocument } from '@/content/legal/terms';
+import { LEGAL_VERSION } from '@/content/legal/version';
+
+describe('legal content', () => {
+  it('ships the five institutional documents in order, all provisional and versioned', () => {
+    expect(legalDocumentOrder).toEqual(['terms', 'privacy', 'cookies', 'about', 'licenses']);
+
+    for (const id of legalDocumentOrder) {
+      const document = legalDocuments[id];
+      expect(document.id).toBe(id);
+      expect(document.status).toBe('provisorio');
+      expect(document.version).toBe(LEGAL_VERSION);
+      expect(document.notice).toMatch(/PROVISÓRIO/);
+      expect(document.sections.length).toBeGreaterThan(2);
+    }
+  });
+
+  it('describes local-only data and future ads in privacy and cookies policies', () => {
+    const privacy = JSON.stringify(privacyDocument);
+    expect(privacy).toMatch(/não há anúncios nem SDK de publicidade/i);
+    expect(privacy).toMatch(/LGPD/);
+    expect(privacy).toMatch(/armazenamento local|somente neste aparelho/i);
+
+    const cookies = cookiesDocument;
+    const cookiesText = JSON.stringify(cookies);
+    expect(cookiesText).toMatch(/AdMob/);
+    expect(cookiesText).toMatch(/UMP/);
+    expect(cookiesText).toMatch(/consentimento/i);
+    expect(cookiesText).toMatch(/personaliz/i);
+    expect(cookiesText).toMatch(/revogar/i);
+    expect(cookiesText).toMatch(/Nenhum desses componentes está incluído ou ativo/);
+  });
+
+  it('credits the original owner, the collaborator and the brand', () => {
+    const aboutText = JSON.stringify(aboutDocument);
+    expect(aboutText).toMatch(/Leo/);
+    expect(aboutText).toMatch(/dono do projeto original/);
+    expect(aboutText).toMatch(/Otavio Andre Campos/);
+    expect(aboutText).toMatch(/GuaraTech/);
+    expect(aboutDocument.links?.[0]?.url).toBe('https://jefferson.app.br/');
+  });
+
+  it('lists real third-party components and their licenses', () => {
+    const text = JSON.stringify(licensesDocument);
+    expect(text).toMatch(/Expo 58\.1\.5 — MIT/);
+    expect(text).toMatch(/Expo Router 58\.1\.2 — MIT/);
+    expect(text).toMatch(/lucide-react-native 1\.96\.0 — ISC/);
+    expect(text).toMatch(/react-native-svg 15\.16\.0 — MIT/);
+    expect(text).toMatch(/expo-linear-gradient 58\.0\.4 — MIT/);
+    expect(text).toMatch(/fonte do sistema operacional/);
+    expect(text).not.toMatch(/Fraunces|Manrope/);
+  });
+
+  it('keeps terms aligned with the acceptance behavior', () => {
+    const terms = JSON.stringify(termsDocument);
+    expect(terms).toMatch(/Fechar ou recusar a janela não registra aceite/);
+    expect(terms).toMatch(/nova versão/);
+  });
+});

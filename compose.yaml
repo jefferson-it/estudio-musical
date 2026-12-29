@@ -1,0 +1,54 @@
+name: studio-music
+
+services:
+  catalog-preview:
+    extends:
+      file: compose.catalog.yaml
+      service: catalog-preview
+    profiles: [preview, production]
+
+  studio-web:
+    profiles: ["development"]
+    build:
+      context: .
+      dockerfile: docker/studio-web/Dockerfile
+      target: development
+    image: studio-music/web:dev
+    command: ["npx", "expo", "start", "--web", "--port", "5091"]
+    environment:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+      REACT_NATIVE_PACKAGER_HOSTNAME: localhost
+      EXPO_PUBLIC_HYMN_CDN_BASE_URL: ${EXPO_PUBLIC_HYMN_CDN_BASE_URL:-http://127.0.0.1:5090}
+    ports:
+      - "127.0.0.1:5091:5091"
+    volumes:
+      - .:/app
+      - studio_node_modules:/app/node_modules
+      - studio_expo_cache:/app/.expo
+    init: true
+    restart: unless-stopped
+
+  studio-web-prod:
+    build:
+      context: .
+      dockerfile: docker/studio-web/Dockerfile
+      target: production
+      args:
+        EXPO_PUBLIC_HYMN_CDN_BASE_URL: ${EXPO_PUBLIC_HYMN_CDN_BASE_URL:-}
+    image: studio-music/web:local
+    ports:
+      - "127.0.0.1:5091:5091"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    profiles: ["production"]
+
+volumes:
+  studio_node_modules:
+  studio_expo_cache:

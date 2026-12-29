@@ -1,0 +1,16 @@
+# Evidências do Metrônomo
+
+Data: 28/12/2026
+
+## Resultados
+
+- **PROVADO** — `rtk npm test -- --runInBand`: 20 suítes e 175 testes passaram. A cobertura inclui faixa BPM, compasso/acento, subdivisão, tap tempo, preferências e controles da tela.
+- **PROVADO** — `rtk npm run typecheck`: exit 0.
+- **PROVADO** — `rtk npm run lint`: exit 0.
+- **NÃO PROVADO** — clique sintetizado e sincronismo percebido em runtime nativo. Não houve medição de latência ou desvio; testes usam porta silenciosa e relógio simulado.
+- **NÃO PROVADO** — layout renderizado em claro/escuro, alto contraste, escalas 100%/150%, mobile e desktop. Não há ferramenta de captura/navegador disponível nesta sessão.
+- **PENDENTE** — capturas claro/escuro rodando e medição do desvio temporal em dispositivo.
+
+## Limites
+
+O motor existente agenda pelo relógio monotônico com correção contra deriva; isso não comprova precisão de áudio. Nenhum número de precisão é declarado. Nenhuma dependência foi adicionada. Arquivos de Estúdio, teclado, partitura, afinador, temas, `android/` e `ios/` não foram alterados nesta tarefa.

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <movement-title>Interpretacao</movement-title>
+  <part-list>
+    <score-part id="P1"><part-name>Soprano</part-name></score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key><fifths>0</fifths><mode>major</mode></key>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+      </attributes>
+      <direction>
+        <direction-type>
+          <dynamics><f/></dynamics>
+        </direction-type>
+      </direction>
+      <note>
+        <voice>1</voice>
+        <pitch><step>C</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>quarter</type>
+      </note>
+      <direction>
+        <direction-type><wedge type="crescendo"/></direction-type>
+      </direction>
+      <note>
+        <voice>1</voice>
+        <pitch><step>D</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>quarter</type>
+      </note>
+      <note>
+        <voice>1</voice>
+        <pitch><step>E</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>quarter</type>
+        <notations>
+          <articulations><staccato/></articulations>
+          <fermata/>
+        </notations>
+      </note>
+      <direction>
+        <direction-type>
+          <metronome><beat-per-minute>72</beat-per-minute></metronome>
+        </direction-type>
+      </direction>
+      <direction>
+        <direction-type><words>Ritornello</words></direction-type>
+      </direction>
+    </measure>
+    <measure number="2">
+      <note>
+        <voice>1</voice>
+        <pitch><step>F</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>quarter</type>
+      </note>
+      <direction>
+        <direction-type><wedge type="diminuendo"/></direction-type>
+      </direction>
+    </measure>
+    <measure number="3">
+      <note>
+        <voice>1</voice>
+        <pitch><step>G</step><octave>4</octave></pitch>
+        <duration>4</duration>
+        <type>quarter</type>
+      </note>
+      <direction>
+        <direction-type><words>diminuendo ao fim</words></direction-type>
+      </direction>
+      <direction>
+        <direction-type><words>poco rallentando</words></direction-type>
+      </direction>
+      <direction>
+        <direction-type><breath-mark/></direction-type>
+      </direction>
+    </measure>
+  </part>
+</score-partwise>

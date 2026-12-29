@@ -1,0 +1,22 @@
+{
+  "capture": "keyboard-c2-loopback-proof.wav",
+  "platform": "Web / Helium on Linux",
+  "audioOutput": "PipeWire PulseAudio null-sink monitor (studio_test.monitor)",
+  "instrument": "Piano (default)",
+  "note": "C2",
+  "expectedFrequencyHz": 65.40639132514966,
+  "runtimeEvidence": [
+    "[StudioAudio] ready piano 8 8",
+    "[StudioAudio] playTone 65.40639132514966 piano true null",
+    "[StudioAudio] player.play piano true true"
+  ],
+  "captureDurationSeconds": 6,
+  "sampleRateHz": 48000,
+  "channels": 2,
+  "fileBytes": 1149134,
+  "ffmpegVolumedetect": {
+    "meanVolumeDb": -16.7,
+    "maxVolumeDb": -3.7
+  },
+  "result": "Non-silent PCM captured from the app audio output after pressing the C2 white key."
+}

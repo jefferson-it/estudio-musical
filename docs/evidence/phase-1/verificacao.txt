@@ -1,0 +1,66 @@
+# Verificação — Fase 1 (executada em 28/12/2026)
+
+## Comandos e exit codes
+npx @expo/agent-cli typecheck -> exit 0
+npx expo lint -> exit 0
+npx jest --runInBand -> exit 0 (Test Suites: 5 passed, 5 total; Tests: 51 passed, 51 total)
+npx expo export --platform web -> exit 0 (dist/index.html presente)
+npx expo prebuild --platform android --no-install -> exit 0 (executado 2x)
+cd android && ./gradlew assembleRelease (1a vez) -> exit 0 (BUILD SUCCESSFUL in 18m 47s)
+cd android && ./gradlew assembleRelease (2a vez, ajuste visual dos chips) -> exit 0 (BUILD SUCCESSFUL in 1m 9s)
+cd android && ./gradlew assembleRelease (3a vez, permissoes herdadas bloqueadas) -> exit 0 (BUILD SUCCESSFUL in 11m 51s)
+adb install -r dist/android/studio-music-0.1.0-release.apk -> Success
+
+## APK final
+arquivo: dist/android/studio-music-0.1.0-release.apk
+tamanho: 100216592 bytes (96M)
+sha256: a790f67528893df3f54b2bc8b0a0f3defbad1958dd67222475f42baaf600d4ae
+  package: name='com.studiomusic.guaratech' versionCode='1' versionName='0.1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+  uses-permission: name='android.permission.INTERNET'
+  uses-permission: name='com.studiomusic.guaratech.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+  application-label:'Studio Music'
+  launchable-activity: name='com.studiomusic.guaratech.MainActivity'  label='' icon=''
+  AD_ID / RECORD_AUDIO / SYSTEM_ALERT_WINDOW / VIBRATE / EXTERNAL_STORAGE no manifesto mesclado: 0 ocorrencias (0 = ausentes)
+  SDK de anuncios declarado no package.json: 0
+
+## Emulador (Medium_Phone, Android 37, x86_64, 720x1600 @ 320dpi)
+- app instalado: com.studiomusic.guaratech, versionName 0.1.0, versionCode 1
+- primeiro uso: modal de Termos exibido
+- fechar (X) e recusar: sem aceite; apos force-stop + relançar, modal reaparece
+- ler termos completos: abre Termos de Uso sem registrar aceite; banner de pendencia permanece na Home
+- aceitar: some modal/banner; apos force-stop + relançar, abre direto na Home sem modal/banner
+- navegacao: Estúdio, Metrônomo, Afinador, Configurações abrem por toque nos cartões; telas de recurso mostram 'EM PREPARAÇÃO' sem controles
+- preferencias: tema Escuro + texto Grande persistem apos relançar; Alto contraste + Reduzir animações persistem (checked=true no uiautomator apos relançar)
+- telas institucionais: Termos, Privacidade, Cookies, Sobre e créditos, Licenças abertas com aviso 'DOCUMENTO PROVISÓRIO' e versão
+- link externo: toque em jefferson.app.br abriu Chrome Custom Tab (topResumedActivity=com.android.chrome/...CustomTabActivity); voltar retornou ao app (com.studiomusic.guaratech/.MainActivity)
+- apos reinstalar o APK final com permissoes reduzidas, o app abriu direto na Home com as preferencias persistidas (Alto contraste + Escuro + texto Grande)
+
+## Capturas
+- docs/evidence/phase-1/01-primeiro-uso-termos.png
+- docs/evidence/phase-1/02-home-sem-aceite.png
+- docs/evidence/phase-1/03-relancar-apos-fechar-pede-de-novo.png
+- docs/evidence/phase-1/04-relancar-apos-recusar-pede-de-novo.png
+- docs/evidence/phase-1/05-termos-de-uso.png
+- docs/evidence/phase-1/06-home-com-aceite.png
+- docs/evidence/phase-1/07b-home-rodape.png
+- docs/evidence/phase-1/07-relancar-com-aceite.png
+- docs/evidence/phase-1/08-estudio.png
+- docs/evidence/phase-1/09-metronomo.png
+- docs/evidence/phase-1/10-afinador.png
+- docs/evidence/phase-1/11-configuracoes.png
+- docs/evidence/phase-1/12-configuracoes-escuro-texto-grande.png
+- docs/evidence/phase-1/13-relancar-tema-escuro-texto-grande.png
+- docs/evidence/phase-1/14-acessibilidade-alto-contraste-reduzir-animacoes.png
+- docs/evidence/phase-1/15b-configuracoes-documentos-alto-contraste.png
+- docs/evidence/phase-1/15-configuracoes-documentos.png
+- docs/evidence/phase-1/16b-home-rodape-alto-contraste.png
+- docs/evidence/phase-1/16-relancar-alto-contraste.png
+- docs/evidence/phase-1/17-relancar-switches-persistidos.png
+- docs/evidence/phase-1/18-politica-privacidade.png
+- docs/evidence/phase-1/19b-cookies-publicidade-futura.png
+- docs/evidence/phase-1/19-politica-cookies.png
+- docs/evidence/phase-1/20b-sobre-creditos-lista.png
+- docs/evidence/phase-1/20-sobre-creditos.png
+- docs/evidence/phase-1/21b-licencas-fontes.png
+- docs/evidence/phase-1/21-licencas-terceiros.png
+- docs/evidence/phase-1/22-link-externo-navegador.png

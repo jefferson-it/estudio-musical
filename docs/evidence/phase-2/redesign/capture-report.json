@@ -1,0 +1,706 @@
+{
+  "screenshots": [
+    "redesign-home-desktop-light.png",
+    "redesign-home-desktop-dark.png",
+    "redesign-home-mobile-light.png",
+    "redesign-home-mobile-dark.png",
+    "redesign-studio-desktop-light.png",
+    "redesign-studio-desktop-dark.png",
+    "redesign-studio-mobile-light.png",
+    "redesign-studio-mobile-dark.png",
+    "redesign-metronome-desktop-light.png",
+    "redesign-metronome-desktop-dark.png",
+    "redesign-metronome-mobile-light.png",
+    "redesign-metronome-mobile-dark.png",
+    "redesign-tuner-desktop-light.png",
+    "redesign-tuner-desktop-dark.png",
+    "redesign-tuner-mobile-light.png",
+    "redesign-tuner-mobile-dark.png",
+    "redesign-settings-desktop-light.png",
+    "redesign-settings-desktop-dark.png",
+    "redesign-settings-mobile-light.png",
+    "redesign-settings-mobile-dark.png",
+    "redesign-studio-shelf-popup-desktop-light.png",
+    "redesign-hymnals-desktop-light-pdf.png",
+    "redesign-hymnals-desktop-dark-pdf.png",
+    "redesign-hymnals-mobile-light-pdf.png",
+    "redesign-hymnals-mobile-dark-pdf.png"
+  ],
+  "geometry": [
+    {
+      "screenshot": "redesign-home-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-home-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-home-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-home-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-studio-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 949.140625,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-studio-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 949.140625,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-studio-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 59.140625,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-studio-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 59.140625,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-metronome-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-metronome-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-metronome-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-metronome-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-tuner-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-tuner-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-tuner-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-tuner-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-settings-desktop-light.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-settings-desktop-dark.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-settings-mobile-light.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-settings-mobile-dark.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-hymnals-desktop-light-pdf.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-hymnals-desktop-dark-pdf.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 24,
+        "width": 191,
+        "height": 52,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-hymnals-mobile-light-pdf.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    },
+    {
+      "screenshot": "redesign-hymnals-mobile-dark-pdf.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "root": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "firstAction": {
+        "x": 16,
+        "y": 15.5,
+        "width": 154.578125,
+        "height": 44,
+        "visible": true
+      }
+    }
+  ],
+  "responsive": [
+    {
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 32,
+        "y": 264,
+        "width": 256,
+        "height": 452.890625,
+        "visible": true
+      }
+    },
+    {
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 32,
+        "y": 240,
+        "width": 326,
+        "height": 372.890625,
+        "visible": true
+      }
+    },
+    {
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 480,
+        "height": 326.21875,
+        "visible": true
+      }
+    },
+    {
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 380,
+        "height": 508,
+        "visible": true
+      }
+    },
+    {
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 561.78125,
+        "height": 332,
+        "visible": true
+      }
+    },
+    {
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "primaryAction": {
+        "x": 432,
+        "y": 200,
+        "width": 721.78125,
+        "height": 332,
+        "visible": true
+      }
+    }
+  ],
+  "consoleErrors": []
+}

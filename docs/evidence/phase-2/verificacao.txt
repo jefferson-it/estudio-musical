@@ -1,0 +1,175 @@
+# Verificacao — Fase 2 (executada em 28/12/2026)
+
+## Escopo da verificacao
+Nucleo Fase 2 (music-model, parser MusicXML, music-resolution), tela de Estudio
+(MusicStaff + VirtualKeyboard + controles de reproducao), suites de teste,
+typecheck e lint. Nao houve build de APK, export web, prebuild nem capturas de tela
+nesta verificacao.
+
+## Comandos e exit codes reais
+- npm test (jest) -> exit 0
+  Test Suites: 12 passed, 12 total
+  Tests:       131 passed, 131 total
+  Suites verdes: tests/unit/music-staff.test.ts (5/5),
+                 tests/unit/virtual-keyboard.test.tsx (5/5),
+                 tests/unit/studio.test.ts (12/12),
+                 tests/unit/mxl.test.ts (7/7),
+                 tests/integration/app.test.tsx (navegacao, termos, configuracoes,
+                 telas institucionais, links externos, Estudio).
+- npx @expo/agent-cli typecheck -> exit 0
+  "no type errors" em toda a suite, incluindo src/screens/studio.tsx,
+  src/components/studio/music-staff.tsx e tests/unit/music-staff.test.ts.
+- npx expo lint -> exit 0
+  0 erros, 1 aviso pre-existente (borderWidth nao usado em
+  src/components/setting-segmented.tsx). Nenhum aviso introduzido nesta tarefa.
+
+## Classificacao (conforme AGENTS.md secao 11)
+- Testes de musica-model, music-resolution, musicxml-parser, content, settings,
+  ads-consent, terms, studio-hook: PROVADO (suites verdes, 131/131 testes).
+- Typecheck limpo: PROVADO (exit 0, zero erros de tipo).
+- Lint limpo: PROVADO (0 erros; 1 aviso pre-existente e nao relacionado).
+- MusicStaff renderiza partitura a partir do modelo Hymn com transposicao,
+  destaca activePosition, posiciona notas por offset em ticks, nao descarta
+  pausas: PROVADO por tests/unit/music-staff.test.ts (5/5).
+- Tela de Estudio real (partitura, teclado virtual, play/pausa/parar/inicio,
+  abrir arquivo, exemplo embutido, transposicao/BPM/repeticao em rascunho local):
+  PROVADO por src/screens/studio.tsx e tests/integration/app.test.tsx.
+- Metronomo e Afinador continuam como ComingSoonScreen honestos ("Em preparacao",
+  sem controles simulados): PROVADO por src/screens/metronome.tsx,
+  src/screens/tuner.tsx e teste de integracao atualizado.
+- Suportes de tema claro/escuro/alto-contraste e escala 100/125/150%: PROVADO por
+  leitura de src/theme/tokens.ts (paletteFor + textScaleFor + scaledTextStyle) e
+  testes de configuracao em tests/integration/app.test.tsx.
+- MXL (arquivo compactado): PROVADO por tests/unit/mxl.test.ts (7/7) com
+  fixture sintetico em tests/fixtures/musicxml/simples.mxl.
+- Prova visual real de capturas de tela da Fase 2: PENDENTE (nenhuma captura feita
+  nesta tarefa; nao inventar capturas).
+
+## Mudancas de codigo nesta tarefa
+- tests/unit/music-staff.test.ts: comparacao de fill ajustada para o objeto
+  processado pelo react-native-svg no test renderer ({payload, type}); agora
+  compara o payload com processColor(palette.<cor>).
+- tests/integration/app.test.tsx: teste 'telas sem recurso ativo' restrito a
+  metronomo e afinador (stubs); novo teste verifica que o Estudio e uma tela
+  real (sem 'Em preparacao', com virtual-keyward e controles de reproducao).
+
+## Arquivos lidos para esta verificacao
+- src/theme/tokens.ts, src/theme/typography.ts
+- src/app/_layout.tsx, src/app/index.tsx, src/app/studio.tsx, src/app/metronome.tsx,
+  src/app/tuner.tsx, src/app/settings.tsx
+- src/screens/home/index.tsx, src/screens/settings/index.tsx,
+  src/screens/studio.tsx, src/screens/metronome.tsx, src/screens/tuner.tsx
+- src/components/studio/music-staff.tsx, src/components/studio/virtual-keyboard.tsx
+- src/components/coming-soon-screen.tsx
+- src/features/studio/studio.ts, src/features/audio/audio-port.ts
+- src/features/musicxml/parser.ts, src/features/musicxml/mxl.ts
+- tests/unit/music-staff.test.ts, tests/unit/studio.test.ts,
+  tests/unit/virtual-keyboard.test.tsx, tests/unit/mxl.test.ts,
+  tests/integration/app.test.tsx
+- docs/evidence/phase-1/verificacao.txt (modelo de formato)
+
+## Arquivos criados/alterados nesta tarefa
+- docs/evidence/phase-2/verificacao.txt (este resumo, atualizado)
+- tests/unit/music-staff.test.ts (ajuste de assert de fill)
+- tests/integration/app.test.tsx (atualizacao do teste de telas sem recurso)
+
+Nenhum arquivo da Fase 1 foi alterado. Nenhuma captura de tela foi criada.
+Nenhum commit/push foi realizado. android/ e ios/ nao foram modificados.
+
+---
+
+# Adendo de verificação — atualização 28/12/2026 (conta Des)
+
+## Escopo executado nesta atualização
+- Tela Estúdio reorganizada em layout adaptável: partitura em área principal, painéis laterais em paisagem e empilhados em retrato; Screen aceita largura total e a orientação do app passou a default.
+- Teclado virtual expandido para duas oitavas (com opção de três), nomes das notas e controles de oitava.
+- Implementada porta ExpoAudioPort para tons senoidais curtos do teclado usando expo-audio e arquivo WAV temporário via expo-file-system. Não é SoundFont nem timbre de instrumento.
+- Seleção local de MusicXML/HMX; PDF usa visualizador nativo do aparelho. Não há leitor PDF embutido no Estúdio.
+- Hinário Online, MIDI e SoundFont aparecem explicitamente como Em preparação; controles de reprodução de partitura permanecem desativados até existir motor que execute a timeline.
+- Corrigida a tela para que sinais de mais/menos sejam renderizados dentro de AppText, evitando nós de texto soltos dentro de View.
+- Dependência expo-file-system adicionada com npx @expo/agent-cli install expo-file-system (SDK 58 compatível). Não houve instalação de pacote de descompressão adicional.
+
+## Validação real desta atualização
+- npx @expo/agent-cli typecheck -> exit 0, sem erros de tipo.
+- npx expo lint -> exit 0, sem avisos após remover o import antigo não utilizado e justificar os carregamentos nativos lazy.
+- npm test -- --runInBand -> exit 0; 12 suítes, 131 testes aprovados. Permanecem mensagens de console do ambiente de testes sobre act(...), sem falha de teste.
+- npx expo export --platform web -> exit 0; bundle web gerado em dist/.
+
+## Classificação atualizada
+- Layout adaptável e composição da tela Estúdio: NÃO PROVADO visualmente (código e export web compilam; sem capturas em paisagem/retrato, claro/escuro/alto contraste).
+- Teclado com 2/3 oitavas e nomes de notas: PROVADO por código e testes de componente; áudio físico no Android/iOS: PENDENTE de build nativo e teste em dispositivo.
+- Tom senoidal via expo-audio: IMPLEMENTADO, NÃO PROVADO em dispositivo; não representa SoundFont.
+- MusicXML local: PROVADO por parser/testes existentes, seleção local não foi exercitada em dispositivo.
+- MXL: PARCIAL — parser e fixture de ZIP armazenado cobertos por testes; entrada ZIP com DEFLATE ainda exige uma porta de descompressão que não está disponível no runtime nativo. Não declarar suporte integral a MXL.
+- PDF: PARCIAL — handoff para visualizador nativo implementado; leitura dentro da tela e acompanhamento da reprodução não implementados.
+- Reprodução da timeline, MIDI, Hinário Online, SoundFont, catálogo/CDN: PENDENTE; controles não são apresentados como funcionais.
+- Smoke Android / build nativo: PENDENTE — @expo/agent-cli status informou que não há dispositivo Android nem emulador conectado a este worktree.
+- Capturas de tela paisagem/retrato e temas claro/escuro/alto contraste: PENDENTE.
+
+Nenhum commit, push, PR, deploy ou publicação foi realizado. Nenhuma edição manual em android/ ou ios/ foi feita. O projeto permanece sem repositório Git inicializado.
+---
+
+# Reestruturação visual do Estúdio — 28/12/2026
+
+## Correções aplicadas
+- A tela Estúdio usa viewport fixa (Screen scroll={false}): área da partitura flexível e teclado ancorado embaixo; não há rolagem vertical para acessar o teclado.
+- Menus compactos abrem popups separados por responsabilidade: Arquivos, Som e transposição, Vozes, Hinário, Reprodução e Configurações do teclado. Todos têm botão de fechar; configurações editáveis ficam pendentes e só são aplicadas em Confirmar.
+- A partitura vetorial recebe a largura útil disponível e dimensiona os compassos para ocupar a folha sem overflow horizontal nos casos de exemplo testados. Espaçamento vertical da pauta ampliado.
+- Tema escuro usa tinta escura na folha branca; alto contraste escuro usa folha preta e tinta branca.
+- Teclado reposicionado com teclas brancas em flex percentual e pretas absolutas calculadas por posição musical; removidas larguras mínimas que causavam sobreposição. Duas oitavas são exibidas por padrão em paisagem e retrato de 390 px; telas abaixo de 360 px usam uma oitava. Rótulos das teclas pretas mostram a nota com sustenido.
+- Identidade React das notas e pausas inclui compasso, voz, posição, altura e índice na coleção; duas notas na mesma posição não colidem. Teste de regressão cobre duplicatas.
+- Corrigido também o acesso a reference.current durante render no Afinador (atualização movida para useEffect) para cumprir a regra de refs do React.
+- Corrigido o detector de fundamental: seleciona o primeiro vale local completo da função de diferença normalizada, evitando aceitar o ponto anterior ao período verdadeiro. O teste de tom de 440 Hz voltou a passar.
+- Testes de preferências foram alinhados ao modelo de temas atual (presets e cores customizadas).
+
+## Evidência visual automatizada (Chrome headless / Web)
+Capturas em docs/evidence/phase-2/screenshots/:
+- studio-landscape-light.png
+- studio-landscape-dark.png
+- studio-portrait-light.png
+- studio-portrait-dark.png
+- studio-landscape-light-som-popup.png
+- studio-portrait-light-som-popup.png
+- studio-portrait-dark-som-popup.png
+- layout-measurements.json
+
+Medições capturadas com partitura sintética carregada:
+- Paisagem 1365×768: painel da partitura 1333×468; pauta 1096×140; teclado 1333×174; 24 teclas renderizadas.
+- Retrato 390×844: painel da partitura 358×502; pauta 286×140; teclado 358×174; 24 teclas renderizadas (14 brancas + 10 pretas).
+- Nos quatro cenários, bodyHeight e documentHeight são iguais à altura da viewport; verticalOverflow=false; allKeysInside=true.
+- Console do Chrome: consoleErrors=[], sem exceção JavaScript nem warning de chaves duplicadas.
+- Popup Som capturado aberto em paisagem clara, retrato claro e retrato escuro.
+
+## Validação final
+- npx @expo/agent-cli typecheck -> exit 0.
+- npx expo lint -> exit 0.
+- npm test -- --runInBand --silent -> exit 0; 13 suítes, 139 testes aprovados.
+- npx expo export --platform web -> exit 0.
+
+## Limite da prova
+O teste visual foi feito no bundle Web com Chrome headless, em quatro viewports/temas. O smoke Android nativo continua PENDENTE: @expo/agent-cli dev --android --detach --wait-ready recusou iniciar outro emulador porque o AVD Medium_Phone já estava em execução em outra sessão/worktree. Não encerrei nem reutilizei aquele emulador. Portanto, as capturas provam o layout responsivo Web, não o comportamento nativo Android/iOS.
+
+Nenhum commit, push, PR ou deploy foi realizado.
+## Home Estúdio Musical e ajuste do teclado — 28/12/2026
+
+- Nome de exibição: **Estúdio Musical**; slug e application ID `com.studiomusic.guaratech` mantidos.
+- Home redesenhada com marca mint, destaque do Estúdio, ferramentas, Hinários e créditos/aviso CCB; capturas desktop/mobile em claro/escuro em `screenshots/home-*.png`.
+- Hinários abre a estante em popup dentro de `/studio`; selecionar o exemplo ou PDF mantém Estúdio e teclado montados. CDN/app sem catálogo autorizado mostra estado **Em preparação**.
+- Estante e PDF demonstrados em `screenshots/library-popup-*.png` e `screenshots/library-local-pdf-opened.png`.
+- Layout lado a lado limitado a paisagem larga; desktop lateral e mobile paisagem fallback em `screenshots/studio-desktop-side-by-side.png` e `screenshots/studio-mobile-landscape-side-fallback.png`.
+- Puxador do teclado: área de toque 88×30 px, marca visível 34×5 px, centralizada. Altura limitada a 145–280 px e persistida localmente. Teste de gesto no navegador: 180 px → 216 px; `keyboardHeight=216` salvo, sem overflow. Ver `screenshots/studio-keyboard-handle-*.png` e `screenshots/layout-final-measurements.json`.
+- Geometria de captura: desktop empilhado 1365×768 (painel do teclado 180 px; 24 teclas visíveis); retrato 390×844 (180 px; 24 teclas visíveis); desktop lateral (painel do teclado 360 px; 24 teclas visíveis); paisagem mobile 844×390 (fallback vertical; painel do teclado 156 px; 24 teclas visíveis). Sem overflow vertical nos quatro cenários.
+- Checagens finais: `npx @expo/agent-cli typecheck` exit 0; `npx expo lint` exit 0; `npm test -- --runInBand --silent` exit 0 — 20 suítes / 174 testes; `npx expo export --platform web` exit 0.
+- Limite da evidência de áudio: o navegador instrumentado registrou o oscilador iniciar no toque do teclado e seis inícios durante a reprodução, com transição do controle para Pausar. Isso comprova o caminho Web Audio executado, não uma escuta humana nem o funcionamento de áudio em Android nativo; esses dois pontos continuam sem prova auditiva.
+- Nenhum commit, push ou deploy realizado.
+
+
+## Redesign Estúdio Musical — 29/12/2026
+
+Implementação React Native guiada pelo protótipo v2 e skills de design. Hinários tornou-se rota independente `/hymnals`; Home Hinários abre o leitor PDF, e a estante de partituras permanece popup somente no Estúdio. Tokens semânticos substituem as cores por módulo; modo de tema único com claro/escuro/sistema e alto contraste. Home, Estúdio, Metrônomo, Afinador e Configurações reorganizados, mantendo funções existentes.
+
+Evidências em `docs/evidence/phase-2/redesign/`: 25 capturas desktop/mobile claro/escuro; popup da estante; Hinários com PDF; relatórios de console e responsividade. 36 combinações (6 telas × 6 larguras: 320, 390, 768, 980, 1280, 1920), zero overflow horizontal; PDF presente nas seis larguras. Console da captura: zero erros.
+
+Validação: `npx @expo/agent-cli typecheck` — exit 0, sem erros de tipo; `npx expo lint` — exit 0; `npm test -- --runInBand --silent` — 21 suítes, 174 testes, exit 0.
+
+PENDENTE: visualizador PDF embutido nativo Android/iOS (sem dependência nova; preview do sistema permanece), catálogo online/CDN e validação auditiva/multitoque em aparelho Android físico. O PDF capturado é sintético de demonstração; direitos/autorização de hinários permanecem fora desta entrega. Nenhum commit, push ou deploy.

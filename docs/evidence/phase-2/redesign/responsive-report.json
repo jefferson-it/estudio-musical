@@ -1,0 +1,597 @@
+{
+  "widths": [
+    320,
+    390,
+    768,
+    980,
+    1280,
+    1920
+  ],
+  "routes": [
+    "/",
+    "/studio",
+    "/metronome",
+    "/tuner",
+    "/settings",
+    "/hymnals"
+  ],
+  "results": [
+    {
+      "route": "/",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 32,
+        "y": 264,
+        "width": 256,
+        "height": 452.890625,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 32,
+        "y": 240,
+        "width": 326,
+        "height": 372.890625,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 480,
+        "height": 326.21875,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 380,
+        "height": 508,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 256,
+        "y": 200,
+        "width": 561.78125,
+        "height": 332,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 432,
+        "y": 200,
+        "width": 721.78125,
+        "height": 332,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 327,
+      "documentWidth": 327,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 274,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 12,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 292,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 24,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 670,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 24,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 882,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 24,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 1182,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 24,
+      "pdfPage": false
+    },
+    {
+      "route": "/studio",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 1182,
+        "y": 12,
+        "width": 46,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 24,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 32,
+        "y": 536,
+        "width": 256,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 32,
+        "y": 512,
+        "width": 139.9375,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 256,
+        "y": 512,
+        "width": 216.9375,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 256,
+        "y": 512,
+        "width": 152.890625,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 256,
+        "y": 512,
+        "width": 239.140625,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/metronome",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 512,
+        "y": 512,
+        "width": 275.9375,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 57,
+        "y": 689.875,
+        "width": 206,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 57,
+        "y": 673.25,
+        "width": 276,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 281,
+        "y": 673.875,
+        "width": 430,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 281,
+        "y": 635.90625,
+        "width": 362.5,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 281,
+        "y": 657.75,
+        "width": 550,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/tuner",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 537,
+        "y": 657.75,
+        "width": 630,
+        "height": 72,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 57,
+        "y": 273,
+        "width": 206,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 57,
+        "y": 273,
+        "width": 276,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 281,
+        "y": 285,
+        "width": 430,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 281,
+        "y": 285,
+        "width": 642,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 281,
+        "y": 285,
+        "width": 942,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/settings",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 577,
+        "y": 285,
+        "width": 990,
+        "height": 68,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": false
+    },
+    {
+      "route": "/hymnals",
+      "width": 320,
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "rootWidth": 320,
+      "primaryAction": {
+        "x": 32,
+        "y": 190,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    },
+    {
+      "route": "/hymnals",
+      "width": 390,
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "rootWidth": 390,
+      "primaryAction": {
+        "x": 32,
+        "y": 170,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    },
+    {
+      "route": "/hymnals",
+      "width": 768,
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "rootWidth": 768,
+      "primaryAction": {
+        "x": 603.328125,
+        "y": 103,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    },
+    {
+      "route": "/hymnals",
+      "width": 980,
+      "documentWidth": 980,
+      "horizontalOverflow": false,
+      "rootWidth": 980,
+      "primaryAction": {
+        "x": 815.328125,
+        "y": 103,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    },
+    {
+      "route": "/hymnals",
+      "width": 1280,
+      "documentWidth": 1280,
+      "horizontalOverflow": false,
+      "rootWidth": 1280,
+      "primaryAction": {
+        "x": 1115.328125,
+        "y": 103,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    },
+    {
+      "route": "/hymnals",
+      "width": 1920,
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "rootWidth": 1920,
+      "primaryAction": {
+        "x": 1403.328125,
+        "y": 103,
+        "width": 132.671875,
+        "height": 44,
+        "visible": true
+      },
+      "scoreKeys": 0,
+      "pdfPage": true
+    }
+  ],
+  "overflowCases": []
+}

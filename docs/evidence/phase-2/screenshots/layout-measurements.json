@@ -1,0 +1,1553 @@
+{
+  "results": [
+    {
+      "name": "studio-landscape-light",
+      "geometry": {
+        "viewport": {
+          "width": 1365,
+          "height": 768,
+          "bodyHeight": 768,
+          "docHeight": 768
+        },
+        "score": {
+          "x": 134.5,
+          "y": 228.5,
+          "width": 1096,
+          "height": 260,
+          "top": 228.5,
+          "bottom": 488.5
+        },
+        "staff": {
+          "x": 134.5,
+          "y": 228.5,
+          "width": 1096,
+          "height": 260,
+          "top": 228.5,
+          "bottom": 488.5
+        },
+        "keyboard": {
+          "x": 27,
+          "y": 663,
+          "width": 1310.96875,
+          "height": 90
+        },
+        "keys": [
+          {
+            "id": "key-white-C2",
+            "x": 27,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 120.640625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D2",
+            "x": 120.640625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 214.28125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E2",
+            "x": 214.28125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 307.921875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F2",
+            "x": 307.921875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 401.5625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G2",
+            "x": 401.5625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 495.203125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A2",
+            "x": 495.203125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 588.84375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B2",
+            "x": 588.84375,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 682.484375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-C3",
+            "x": 682.484375,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 776.125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D3",
+            "x": 776.125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 869.765625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E3",
+            "x": 869.765625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 963.40625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F3",
+            "x": 963.40625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1057.046875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G3",
+            "x": 1057.046875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1150.6875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A3",
+            "x": 1150.6875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1244.328125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B3",
+            "x": 1244.328125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1337.96875,
+            "bottom": 753
+          },
+          {
+            "id": "key-black-C2",
+            "x": 57.890625,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 125.3125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-D2",
+            "x": 151.53125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 218.953125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-F2",
+            "x": 338.828125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 406.25,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-G2",
+            "x": 432.46875,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 499.890625,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-A2",
+            "x": 526.109375,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 593.53125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-C3",
+            "x": 713.390625,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 780.8125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 807.03125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 874.453125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 994.328125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1061.75,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 1087.96875,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1155.390625,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 1181.609375,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1249.03125,
+            "bottom": 717.890625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false,
+        "audioProof": {
+          "keyOscillatorStarts": 1,
+          "playbackOscillatorStarts": 6,
+          "oscillatorConnections": 14,
+          "buttonBefore": {
+            "found": true,
+            "disabled": null,
+            "label": "Tocar partitura",
+            "text": "Tocar"
+          },
+          "buttonAfter": {
+            "label": "Pausar reprodução",
+            "text": "Pausar"
+          }
+        }
+      }
+    },
+    {
+      "name": "studio-landscape-dark",
+      "geometry": {
+        "viewport": {
+          "width": 1365,
+          "height": 768,
+          "bodyHeight": 768,
+          "docHeight": 768
+        },
+        "score": {
+          "x": 134.5,
+          "y": 228.5,
+          "width": 1096,
+          "height": 260,
+          "top": 228.5,
+          "bottom": 488.5
+        },
+        "staff": {
+          "x": 134.5,
+          "y": 228.5,
+          "width": 1096,
+          "height": 260,
+          "top": 228.5,
+          "bottom": 488.5
+        },
+        "keyboard": {
+          "x": 27,
+          "y": 663,
+          "width": 1310.96875,
+          "height": 90
+        },
+        "keys": [
+          {
+            "id": "key-white-C2",
+            "x": 27,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 120.640625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D2",
+            "x": 120.640625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 214.28125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E2",
+            "x": 214.28125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 307.921875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F2",
+            "x": 307.921875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 401.5625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G2",
+            "x": 401.5625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 495.203125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A2",
+            "x": 495.203125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 588.84375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B2",
+            "x": 588.84375,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 682.484375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-C3",
+            "x": 682.484375,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 776.125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D3",
+            "x": 776.125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 869.765625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E3",
+            "x": 869.765625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 963.40625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F3",
+            "x": 963.40625,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1057.046875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G3",
+            "x": 1057.046875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1150.6875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A3",
+            "x": 1150.6875,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1244.328125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B3",
+            "x": 1244.328125,
+            "y": 663,
+            "width": 93.640625,
+            "height": 90,
+            "right": 1337.96875,
+            "bottom": 753
+          },
+          {
+            "id": "key-black-C2",
+            "x": 57.890625,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 125.3125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-D2",
+            "x": 151.53125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 218.953125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-F2",
+            "x": 338.828125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 406.25,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-G2",
+            "x": 432.46875,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 499.890625,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-A2",
+            "x": 526.109375,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 593.53125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-C3",
+            "x": 713.390625,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 780.8125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 807.03125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 874.453125,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 994.328125,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1061.75,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 1087.96875,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1155.390625,
+            "bottom": 717.890625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 1181.609375,
+            "y": 663,
+            "width": 67.421875,
+            "height": 54.890625,
+            "right": 1249.03125,
+            "bottom": 717.890625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false
+      }
+    },
+    {
+      "name": "studio-landscape-light-side",
+      "geometry": {
+        "viewport": {
+          "width": 1365,
+          "height": 768,
+          "bodyHeight": 768,
+          "docHeight": 768
+        },
+        "score": {
+          "x": 56,
+          "y": 322.5,
+          "width": 672,
+          "height": 260,
+          "top": 322.5,
+          "bottom": 582.5
+        },
+        "staff": {
+          "x": 56,
+          "y": 322.5,
+          "width": 672,
+          "height": 260,
+          "top": 322.5,
+          "bottom": 582.5
+        },
+        "keyboard": {
+          "x": 787,
+          "y": 166,
+          "width": 550.8125,
+          "height": 587
+        },
+        "keys": [
+          {
+            "id": "key-white-C2",
+            "x": 787,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 826.34375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D2",
+            "x": 826.34375,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 865.6875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E2",
+            "x": 865.6875,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 905.03125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F2",
+            "x": 905.03125,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 944.375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G2",
+            "x": 944.375,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 983.71875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A2",
+            "x": 983.71875,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1023.0625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B2",
+            "x": 1023.0625,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1062.40625,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-C3",
+            "x": 1062.40625,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1101.75,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-D3",
+            "x": 1101.75,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1141.09375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-E3",
+            "x": 1141.09375,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1180.4375,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-F3",
+            "x": 1180.4375,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1219.78125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-G3",
+            "x": 1219.78125,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1259.125,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-A3",
+            "x": 1259.125,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1298.46875,
+            "bottom": 753
+          },
+          {
+            "id": "key-white-B3",
+            "x": 1298.46875,
+            "y": 166,
+            "width": 39.34375,
+            "height": 587,
+            "right": 1337.8125,
+            "bottom": 753
+          },
+          {
+            "id": "key-black-C2",
+            "x": 799.984375,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 828.3125,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-D2",
+            "x": 839.34375,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 867.671875,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-F2",
+            "x": 918.046875,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 946.375,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-G2",
+            "x": 957.40625,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 985.734375,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-A2",
+            "x": 996.765625,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1025.09375,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-C3",
+            "x": 1075.484375,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1103.8125,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 1114.84375,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1143.171875,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 1193.546875,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1221.875,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 1232.90625,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1261.234375,
+            "bottom": 524.0625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 1272.265625,
+            "y": 166,
+            "width": 28.328125,
+            "height": 358.0625,
+            "right": 1300.59375,
+            "bottom": 524.0625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false,
+        "audioProof": {
+          "keyOscillatorStarts": 1,
+          "playbackOscillatorStarts": 6,
+          "oscillatorConnections": 14,
+          "buttonBefore": {
+            "found": true,
+            "disabled": null,
+            "label": "Tocar partitura",
+            "text": "Tocar"
+          },
+          "buttonAfter": {
+            "label": "Pausar reprodução",
+            "text": "Pausar"
+          }
+        }
+      }
+    },
+    {
+      "name": "studio-landscape-light-side",
+      "geometry": {
+        "viewport": {
+          "width": 844,
+          "height": 390,
+          "bodyHeight": 390,
+          "docHeight": 390
+        },
+        "score": {
+          "x": 52,
+          "y": 207,
+          "width": 740,
+          "height": 0,
+          "top": 207,
+          "bottom": 207
+        },
+        "staff": {
+          "x": 52,
+          "y": 207,
+          "width": 740,
+          "height": 0,
+          "top": 207,
+          "bottom": 207
+        },
+        "keyboard": {
+          "x": 27,
+          "y": 285,
+          "width": 789.90625,
+          "height": 90
+        },
+        "keys": [
+          {
+            "id": "key-white-C2",
+            "x": 27,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 83.421875,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-D2",
+            "x": 83.421875,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 139.84375,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-E2",
+            "x": 139.84375,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 196.265625,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-F2",
+            "x": 196.265625,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 252.6875,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-G2",
+            "x": 252.6875,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 309.109375,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-A2",
+            "x": 309.109375,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 365.53125,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-B2",
+            "x": 365.53125,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 421.953125,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-C3",
+            "x": 421.953125,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 478.375,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-D3",
+            "x": 478.375,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 534.796875,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-E3",
+            "x": 534.796875,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 591.21875,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-F3",
+            "x": 591.21875,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 647.640625,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-G3",
+            "x": 647.640625,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 704.0625,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-A3",
+            "x": 704.0625,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 760.484375,
+            "bottom": 375
+          },
+          {
+            "id": "key-white-B3",
+            "x": 760.484375,
+            "y": 285,
+            "width": 56.421875,
+            "height": 90,
+            "right": 816.90625,
+            "bottom": 375
+          },
+          {
+            "id": "key-black-C2",
+            "x": 45.609375,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 86.234375,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-D2",
+            "x": 102.046875,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 142.671875,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-F2",
+            "x": 214.90625,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 255.53125,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-G2",
+            "x": 271.328125,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 311.953125,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-A2",
+            "x": 327.75,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 368.375,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-C3",
+            "x": 440.609375,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 481.234375,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 497.046875,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 537.671875,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 609.90625,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 650.53125,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 666.328125,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 706.953125,
+            "bottom": 339.890625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 722.75,
+            "y": 285,
+            "width": 40.625,
+            "height": 54.890625,
+            "right": 763.375,
+            "bottom": 339.890625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false
+      }
+    },
+    {
+      "name": "studio-portrait-light",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "bodyHeight": 844,
+          "docHeight": 844
+        },
+        "score": {
+          "x": 52,
+          "y": 266.5,
+          "width": 286,
+          "height": 260,
+          "top": 266.5,
+          "bottom": 526.5
+        },
+        "staff": {
+          "x": 52,
+          "y": 266.5,
+          "width": 286,
+          "height": 260,
+          "top": 266.5,
+          "bottom": 526.5
+        },
+        "keyboard": {
+          "x": 27,
+          "y": 739,
+          "width": 336,
+          "height": 90
+        },
+        "keys": [
+          {
+            "id": "key-white-C3",
+            "x": 27,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 51,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-D3",
+            "x": 51,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 75,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-E3",
+            "x": 75,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 99,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-F3",
+            "x": 99,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 123,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-G3",
+            "x": 123,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 147,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-A3",
+            "x": 147,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 171,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-B3",
+            "x": 171,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 195,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-C4",
+            "x": 195,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 219,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-D4",
+            "x": 219,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 243,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-E4",
+            "x": 243,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 267,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-F4",
+            "x": 267,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 291,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-G4",
+            "x": 291,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 315,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-A4",
+            "x": 315,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 339,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-B4",
+            "x": 339,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 363,
+            "bottom": 829
+          },
+          {
+            "id": "key-black-C3",
+            "x": 34.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 52.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 58.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 76.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 106.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 124.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 130.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 148.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 154.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 172.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-C4",
+            "x": 202.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 220.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-D4",
+            "x": 226.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 244.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-F4",
+            "x": 274.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 292.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-G4",
+            "x": 298.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 316.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-A4",
+            "x": 322.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 340.171875,
+            "bottom": 793.890625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false
+      }
+    },
+    {
+      "name": "studio-portrait-dark",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "bodyHeight": 844,
+          "docHeight": 844
+        },
+        "score": {
+          "x": 52,
+          "y": 266.5,
+          "width": 286,
+          "height": 260,
+          "top": 266.5,
+          "bottom": 526.5
+        },
+        "staff": {
+          "x": 52,
+          "y": 266.5,
+          "width": 286,
+          "height": 260,
+          "top": 266.5,
+          "bottom": 526.5
+        },
+        "keyboard": {
+          "x": 27,
+          "y": 739,
+          "width": 336,
+          "height": 90
+        },
+        "keys": [
+          {
+            "id": "key-white-C3",
+            "x": 27,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 51,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-D3",
+            "x": 51,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 75,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-E3",
+            "x": 75,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 99,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-F3",
+            "x": 99,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 123,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-G3",
+            "x": 123,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 147,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-A3",
+            "x": 147,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 171,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-B3",
+            "x": 171,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 195,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-C4",
+            "x": 195,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 219,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-D4",
+            "x": 219,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 243,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-E4",
+            "x": 243,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 267,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-F4",
+            "x": 267,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 291,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-G4",
+            "x": 291,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 315,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-A4",
+            "x": 315,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 339,
+            "bottom": 829
+          },
+          {
+            "id": "key-white-B4",
+            "x": 339,
+            "y": 739,
+            "width": 24,
+            "height": 90,
+            "right": 363,
+            "bottom": 829
+          },
+          {
+            "id": "key-black-C3",
+            "x": 34.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 52.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-D3",
+            "x": 58.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 76.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-F3",
+            "x": 106.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 124.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-G3",
+            "x": 130.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 148.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-A3",
+            "x": 154.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 172.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-C4",
+            "x": 202.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 220.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-D4",
+            "x": 226.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 244.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-F4",
+            "x": 274.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 292.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-G4",
+            "x": 298.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 316.171875,
+            "bottom": 793.890625
+          },
+          {
+            "id": "key-black-A4",
+            "x": 322.90625,
+            "y": 739,
+            "width": 17.265625,
+            "height": 54.890625,
+            "right": 340.171875,
+            "bottom": 793.890625
+          }
+        ],
+        "allKeysInside": true,
+        "verticalOverflow": false
+      }
+    }
+  ],
+  "consoleErrors": []
+}

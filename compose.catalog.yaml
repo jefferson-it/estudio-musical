@@ -1,0 +1,22 @@
+services:
+  catalog-publisher:
+    build: { context: ., dockerfile: docker/catalog-publisher/Dockerfile }
+    image: studio-music/catalog-publisher:local
+    user: "${CATALOG_UID:-1000}:${CATALOG_GID:-1000}"
+    environment:
+      CATALOG_SOURCE_DIR: /catalog-source
+      CATALOG_OUTPUT_DIR: /catalog-output
+      CATALOG_VERSION: ${CATALOG_VERSION:-}
+    volumes: ["./catalog-source:/catalog-source:ro", "./.catalog-dist:/catalog-output"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+  catalog-preview:
+    image: nginx:1.27-alpine
+    profiles: [preview]
+    ports: ["127.0.0.1:5090:5090"]
+    volumes: ["./.catalog-dist:/usr/share/nginx/html:ro", "./docker/catalog-server/default.conf:/etc/nginx/conf.d/default.conf:ro"]
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped

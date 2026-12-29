@@ -1,0 +1,55 @@
+Afinador — verificação em 28/12/2026
+
+PROVADO (por código/testes locais)
+- `rtk npm test -- --runInBand tests/unit/tuner.test.ts`: exit 0; 3 testes passaram. Cobrem notas/cents com frequências conhecidas, tom senoidal sintético, silêncio e faixa de Lá4.
+- `rtk npm test -- --runInBand tests/integration/app.test.tsx -t 'afinador|metrônomo continua' --silent`: exit 0; 3 testes passaram. Inclui estado de permissão negada e persistência de Lá4.
+- `rtk ./node_modules/.bin/tsc --noEmit`: exit 0 em execução intermediária. A última execução teve exit 2 por erro de tipo em `src/screens/library.tsx` criado durante trabalho paralelo.
+- `rtk npx expo lint`: exit 0 na última execução; 4 avisos em arquivos de Estúdio/partitura da frente paralela.
+- Uma execução anterior de `rtk npm test -- --runInBand --silent` saiu com exit 0; 13 suítes e 140 testes passaram, antes do novo teste de persistência e de mudanças simultâneas no Estúdio.
+- `rtk npx expo export --platform web`: exit 0; bundle web gerado em dist/.
+- O código solicita permissão apenas no acionamento, trata negação/erro, encerra stream ao perder foco e não instala dependência nova.
+
+NÃO PROVADO
+- Precisão, latência e estabilidade da detecção com áudio real e microfones de aparelho.
+- Comportamento da permissão no diálogo nativo de Android/iOS e encerramento físico do microfone ao sair da tela.
+- Leitura e disposição visual em 100% e 150%, claro, escuro e alto contraste em dispositivo.
+
+PENDENTE
+- Capturas da tela em claro, escuro e estado sem permissão. `rtk adb devices` falhou ao iniciar o daemon: `could not install *smartsocket* listener: Operation not permitted`.
+- Smoke Android e teste acústico com fonte de frequência conhecida.
+- `npx @expo/agent-cli typecheck`, `docs:search` e `agents:setup` não executaram: npm retornou EAI_AGAIN ao buscar @expo/agent-cli. Usei documentação Context7 do Expo e código instalado do expo-audio para a API, e `tsc --noEmit` local como verificação de tipos.
+- Última execução da suíte completa: `rtk npm test -- --runInBand --silent`, exit 1; 11 suítes/137 testes passaram, 4 testes falharam em Estúdio/`MusicStaff`, arquivos alterados em paralelo. Os 3 testes de integração do Afinador passaram isolados após a primeira falha de Estúdio, e os 3 testes unitários do Afinador passaram após ampliar as frequências sintéticas.
+
+Nova rodada — escuta automática, web e corda-alvo (28/12/2026)
+
+PROVADO
+- `rtk npm test -- --runInBand tests/unit/tuner.test.ts tests/unit/web-microphone.test.ts tests/unit/tuner-screen.test.tsx --silent`: exit 0; 3 suítes, 9 testes. Cobrem cálculo de Sol3 do violino a partir de Lá4, pedido automático da permissão ao abrir, negação, seleção da corda, início/encerramento do fluxo web simulado e autorização tardia descartada.
+- `rtk ./node_modules/.bin/tsc --noEmit`: exit 0 na última rodada.
+- `rtk npx expo lint`: exit 0; 4 avisos em arquivos do Metrônomo da frente paralela.
+- `rtk npx expo export --platform web`: exit 0; bundle web gerado.
+- O código mantém histórico deslizante em memória de até 90 leituras, usa a corda selecionada como meta e solicita microfone ao abrir a rota.
+
+NÃO PROVADO
+- Precisão com som real em navegador e Android/iOS, inclusive o comportamento de autoplay/AudioContext em navegadores específicos.
+- Visual final do medidor, histórico, claro/escuro, alto contraste e escala 150% em navegador/aparelho.
+
+PENDENTE
+- Captura de tela e teste real no navegador: o servidor local falhou com `PermissionError: [Errno 1] Operation not permitted` ao criar socket. A skill de DevTools exige MCP de Chrome, indisponível nesta sessão.
+- Suíte completa: última execução `rtk npm test -- --runInBand --silent`, exit 1; 15 suítes/145 testes passaram, 4 testes antigos de Configurações/Termos falharam durante mudanças paralelas. Os 9 testes isolados do Afinador passaram depois.
+
+Complemento — meta por corda e histórico contínuo (28/12/2026)
+- `rtk npm test -- --runInBand tests/unit/tuner.test.ts tests/unit/web-microphone.test.ts tests/unit/tuner-screen.test.tsx --silent`: exit 0; 3 suítes, 9 testes.
+- `rtk npx expo export --platform web`: exit 0 após a mudança do histórico e da escuta automática.
+- Últimas tentativas globais de `tsc --noEmit` e `npx expo lint`: exit 2 e 1, respectivamente, com erros em `src/screens/metronome.tsx`, fora da frente do Afinador e sendo alterado em paralelo. Uma execução anterior, já com escuta automática e meta por corda, havia saído exit 0 em ambos.
+- Não houve teste com som real nem captura visual nesta rodada; a restrição de socket do ambiente permanece.
+- Após o ajuste final do ciclo de áudio web: `rtk npm test -- --runInBand tests/unit/tuner-screen.test.tsx --silent` exit 0 (2 testes), `rtk ./node_modules/.bin/eslint src/screens/tuner.tsx src/features/tuner tests/unit/tuner.test.ts tests/unit/web-microphone.test.ts tests/unit/tuner-screen.test.tsx` exit 0, e `rtk npx expo export --platform web` exit 0. O typecheck/lint globais mais recentes permaneceram bloqueados por erros em `src/screens/metronome.tsx`, fora desta frente.
+
+Rodada após a captura de tela enviada pelo Jefferson (28/12/2026)
+- Feedback observado na captura: medidor pequeno, painel de nota pesado e leituras com perdas perceptíveis. Ajustei o arco, retirei a moldura da nota, mantive a última leitura por até 650 ms com aviso de sinal fraco, adicionei nível de entrada e reduzi o limiar mínimo do detector. Cores verde/vermelha do medidor agora usam tokens de alto contraste também em temas personalizados.
+- `rtk npm test -- --runInBand tests/unit/tuner.test.ts tests/unit/web-microphone.test.ts tests/unit/tuner-screen.test.tsx --silent`: exit 0; 3 suítes e 10 testes, incluindo tom baixo, harmônicos e pausa curta de sinal.
+- `rtk ./node_modules/.bin/eslint src/screens/tuner.tsx src/features/tuner tests/unit/tuner.test.ts tests/unit/web-microphone.test.ts tests/unit/tuner-screen.test.tsx`: exit 0.
+- `rtk ./node_modules/.bin/tsc --noEmit`: exit 0.
+- `rtk npx expo export --platform web`: exit 0.
+- `rtk npx expo lint`: exit 1 por erro de efeito em `src/screens/settings/components/theme-settings.tsx` e avisos de Metrônomo, fora do Afinador.
+- `rtk npm test -- --runInBand --silent`: exit 1; 16 suítes e 159 testes passaram, 3 testes falharam e uma suíte não executou por problemas em código/testes do Metrônomo (inclusive exportação de tipo inválida e relógio de ticks). Nenhum erro do Afinador nessa rodada.
+- Validação com microfone real após o ajuste e nova captura visual: pendentes. O servidor local continua bloqueado neste ambiente.
