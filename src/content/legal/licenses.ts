@@ -1,10 +1,5 @@
 import type { LegalDocument } from '@/content/legal/types';
-import {
-  LEGAL_UPDATED_AT_LABEL,
-  LEGAL_VERSION,
-  LEGAL_VERSION_LABEL,
-  PROVISIONAL_NOTICE,
-} from '@/content/legal/version';
+import { LEGAL_UPDATED_AT_LABEL, LEGAL_VERSION, LEGAL_VERSION_LABEL } from '@/content/legal/version';
 
 export const licensesDocument: LegalDocument = {
   id: 'licenses',
@@ -13,10 +8,9 @@ export const licensesDocument: LegalDocument = {
   version: LEGAL_VERSION,
   versionLabel: LEGAL_VERSION_LABEL,
   updatedAtLabel: LEGAL_UPDATED_AT_LABEL,
-  status: 'provisorio',
-  notice: PROVISIONAL_NOTICE,
+  status: 'vigente',
   summary:
-    'O Estúdio Musical usa componentes de código aberto. Esta lista reúne componentes incorporados ao aplicativo e as licenças declaradas por seus projetos.',
+    'O Estúdio Musical incorpora componentes de código aberto, fontes e amostras de áudio de terceiros. Cada item permanece sujeito aos avisos e às condições da licença correspondente.',
   sections: [
     {
       heading: 'Núcleo e navegação',
@@ -56,19 +50,19 @@ export const licensesDocument: LegalDocument = {
       ],
     },
     {
-      heading: 'Plataforma web',
-      bullets: ['react-dom 19.3.0 — MIT', 'react-native-web 0.21.4 — MIT'],
-    },
-    {
-      heading: 'Partituras compactadas',
-      bullets: ['fflate 0.8.3 — MIT. Descompressão de partituras MusicXML no formato MXL.'],
+      heading: 'Plataforma web e partituras',
+      bullets: [
+        'react-dom 19.3.0 — MIT',
+        'react-native-web 0.21.4 — MIT',
+        'fflate 0.8.3 — MIT. Descompressão de partituras MusicXML no formato MXL.',
+      ],
     },
     {
       heading: 'Amostras de instrumentos',
       bullets: [
         'Piano, flauta, violino, violoncelo e trompete — Versilian Studios / VCSL, VSCO 2 Community Edition — CC0 1.0.',
         'Órgão eletrônico Drawbar (estilo Hammond) — Roberto / FreePats, gravado do setBfree, versão 2019-07-12 — CC0 1.0.',
-        'As amostras locais foram recortadas para reprodução no teclado. A documentação do projeto registra a proveniência, as opções de conversão e os links de origem.',
+        'As amostras foram preparadas para reprodução no teclado. A proveniência e as condições de licença declaradas estão registradas na documentação do projeto.',
       ],
     },
     {
@@ -78,14 +72,21 @@ export const licensesDocument: LegalDocument = {
         'Manrope — SIL Open Font License 1.1 (OFL-1.1).',
       ],
       paragraphs: [
-        'A interface usa a família Manrope, com pesos Regular, Medium e SemiBold. A licença do pacote e a licença da fonte são distintas.',
+        'A interface utiliza a família Manrope nos pesos Regular, Medium e SemiBold. A licença do pacote de integração e a licença da fonte são distintas.',
       ],
     },
     {
-      heading: 'Observações sobre as licenças',
+      heading: 'Condições gerais',
       paragraphs: [
-        'MIT e ISC permitem usar, copiar, modificar e distribuir o software, desde que sejam preservados os avisos de direitos autorais e de licença.',
-        'Os textos integrais acompanham cada pacote e estão disponíveis nos repositórios oficiais de cada projeto. Esta página deverá ser gerada ou conferida automaticamente a cada atualização de dependências.',
+        'As licenças MIT e ISC permitem uso, cópia, modificação e distribuição do software, desde que sejam preservados os avisos de direitos autorais e os textos de licença exigidos por cada projeto.',
+        'A licença CC0 dedica a obra ao domínio público na máxima extensão permitida pela lei. A SIL Open Font License estabelece condições próprias para uso e redistribuição de fontes. Devem ser observados os termos integrais de cada licença.',
+        'Os textos integrais das licenças acompanham os respectivos pacotes ou estão disponíveis nos repositórios e páginas oficiais dos titulares. Esta relação identifica os principais componentes e ativos de terceiros incorporados ao projeto; não substitui os avisos específicos distribuídos com cada componente.',
+      ],
+    },
+    {
+      heading: 'Conteúdo musical',
+      paragraphs: [
+        'Hinos, partituras, hinários, letras, arranjos, gravações e materiais editoriais possuem titulares e condições próprias. A presença de um arquivo no ambiente local de desenvolvimento não constitui licença de distribuição pública. A disponibilização externa de cada conteúdo depende de autorização ou fundamento legal válido e documentado.',
       ],
     },
   ],

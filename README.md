@@ -59,13 +59,13 @@ O Estúdio Musical propõe centralizar o estudo em torno de uma fonte musical es
 
 ## Identidade, documentos institucionais e créditos
 
-- **Termos de Uso** com aceite explícito e versionado no primeiro uso; fechar ou recusar não registra aceite; nova versão exige novo aceite. Na Fase 1, a versão legal é `2026.1-provisorio`.
-- **Política de Privacidade** e **Política de Cookies** considerando o uso futuro de anúncios (AdMob/UMP), inclusive revogação de consentimento. Na Fase 1, os documentos são **provisórios** e não constituem cláusula legal definitiva.
+- **Termos de Uso** com aceite explícito e versionado no primeiro uso; fechar ou recusar não registra aceite; nova versão exige novo aceite. A versão vigente dos documentos é `2026.2`.
+- **Política de Privacidade** e **Política de Cookies** descrevem o armazenamento local, o uso do microfone no afinador e a ausência de anúncios e analytics próprios nesta versão. Uma integração futura de publicidade exigirá atualização desses documentos e dos controles de consentimento.
 - **Sobre e créditos** com referência a **Leo** (dono do projeto original) e **Otavio Andre Campos**.
 - **Licenças de terceiros**.
 - **Link institucional** para <https://jefferson.app.br/> no rodapé da Home.
 
-Os textos legais ficam em `src/content/legal/` e precisam de revisão jurídica antes de qualquer publicação comercial.
+Os documentos institucionais vigentes ficam em `src/content/legal/` e devem ser atualizados sempre que houver mudança material nos recursos ou nas práticas descritas.
 
 ## Tecnologias escolhidas
 
@@ -97,7 +97,7 @@ src/features/settings/    preferências, tema e persistência
 src/features/terms/       política, armazenamento e contexto do aceite
 src/features/ads/         adaptador de consentimento (desligado na Fase 1)
 src/features/<módulo>/    README de preparação: playback, audio, midi, musicxml, pdf, catalog, metronome, tuner
-src/content/legal/        textos institucionais versionados e provisórios
+src/content/legal/        documentos institucionais vigentes e versionados
 src/theme/                tokens, tipografia e tema de navegação
 src/constants/            identidade do app
 src/utils/                utilidades (link externo)
@@ -165,7 +165,7 @@ O plano aprovado organiza o projeto em **Fases 0 a 12**, cada uma com escopo, cr
 - Home vertical com Estúdio, Metrônomo, Afinador e Configurações; telas de recurso com estado vazio honesto e sem controles falsos.
 - Temas Clássico, Dourado, ITA, Oceano, Violeta, Bosque e Rosé (com prévia, confirmação e persistência local), tamanho de texto 100/125/150%, alto contraste e redução de animações.
 - Termos de Uso no primeiro uso com aceite explícito e versionado; fechar ou recusar não grava aceite.
-- Cinco telas institucionais provisórias (Termos, Privacidade, Cookies, Sobre e créditos, Licenças de terceiros).
+- Cinco telas institucionais versionadas (Termos, Privacidade, Cookies, Sobre e créditos, Licenças de terceiros).
 - Política de Cookies preparada para anúncios futuros, sem SDK de anúncios e com `AD_ID` e permissões herdadas desnecessárias bloqueados em `app.json`.
 - Rodapé na Home com Termos de Uso, link para <https://jefferson.app.br/> e créditos.
 - Pastas preparadas (sem implementação) para playback, áudio, MIDI, MusicXML, PDF, catálogo, metrônomo, afinador e consentimento de anúncios.
@@ -177,7 +177,7 @@ Evidências registradas em 28/12/2026: `typecheck`, `lint`, 5 suítes/51 testes 
 ## Pendências relevantes
 
 - **Direitos autorais e licenças** dos hinos, partituras, PDFs, capas, dados do Hinário do Maestro e demais conteúdos: **não resolvidos**; revisão jurídica pendente.
-- **Textos legais** (Termos, Privacidade, Cookies, Licenças): provisórios, exigem revisão jurídica antes de publicação comercial.
+- **Identificação jurídica e canal de privacidade**: completar os dados formais do responsável pelo tratamento e confirmar o canal oficial para solicitações LGPD antes da distribuição comercial.
 - **Extração/integração integral dos dados do Hinário do Maestro** no Estúdio Musical: não comprovada neste repositório.
 - **Hospedagem pública estática no Ita**: domínios, proxy HTTPS e liberação do conteúdo pendentes.
 - **Escopo detalhado e critérios de aceite das Fases 0 e 3 a 12**: devem ser registrados a partir do plano aprovado antes de executar cada fase. A Fase 2 permanece parcialmente implementada e não concluída.
@@ -230,4 +230,4 @@ Instalação de novos pacotes deve usar `npx @expo/agent-cli install <pacote>`.
 
 ## Aviso
 
-Os textos legais em `src/content/legal/` são **provisórios**, rascunhos técnicos da Fase 1, e precisam de revisão jurídica antes de qualquer publicação comercial. Os direitos autorais e licenças dos conteúdos musicais não estão resolvidos.
+Os documentos em `src/content/legal/` estão consolidados como versão vigente `2026.2` e descrevem o funcionamento observado nesta versão do aplicativo. A identificação jurídica completa do responsável e o canal específico para solicitações LGPD ainda precisam ser formalizados antes da distribuição comercial. Os direitos autorais e as licenças dos conteúdos musicais permanecem sujeitos à autorização de cada titular; a publicação pública continua bloqueada até essa comprovação.

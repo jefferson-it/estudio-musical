@@ -7,33 +7,33 @@ import { termsDocument } from '@/content/legal/terms';
 import { LEGAL_VERSION } from '@/content/legal/version';
 
 describe('legal content', () => {
-  it('ships the five institutional documents in order, all provisional and versioned', () => {
+  it('ships the five institutional documents in order, all current and versioned', () => {
     expect(legalDocumentOrder).toEqual(['terms', 'privacy', 'cookies', 'about', 'licenses']);
 
     for (const id of legalDocumentOrder) {
       const document = legalDocuments[id];
       expect(document.id).toBe(id);
-      expect(document.status).toBe('provisorio');
+      expect(document.status).toBe('vigente');
       expect(document.version).toBe(LEGAL_VERSION);
-      expect(document.notice).toMatch(/PROVISÓRIO/);
+      expect(JSON.stringify(document)).not.toMatch(/rascunho|provis[oó]rio|revis[aã]o jur[ií]dica/i);
       expect(document.sections.length).toBeGreaterThan(2);
     }
   });
 
-  it('describes local-only data and future ads in privacy and cookies policies', () => {
+  it('describes actual local data, microphone use and disabled advertising', () => {
     const privacy = JSON.stringify(privacyDocument);
-    expect(privacy).toMatch(/não há anúncios nem SDK de publicidade/i);
+    expect(privacy).toMatch(/não habilita anúncios/i);
     expect(privacy).toMatch(/LGPD/);
-    expect(privacy).toMatch(/armazenamento local|somente neste aparelho/i);
+    expect(privacy).toMatch(/armazenamento local/i);
+    expect(privacy).toMatch(/microfone/i);
+    expect(privacy).toMatch(/não grava esse áudio/i);
 
     const cookies = cookiesDocument;
     const cookiesText = JSON.stringify(cookies);
-    expect(cookiesText).toMatch(/AdMob/);
-    expect(cookiesText).toMatch(/UMP/);
     expect(cookiesText).toMatch(/consentimento/i);
     expect(cookiesText).toMatch(/personaliz/i);
-    expect(cookiesText).toMatch(/revogar/i);
-    expect(cookiesText).toMatch(/Nenhum desses componentes está incluído ou ativo/);
+    expect(cookiesText).toMatch(/revoga/i);
+    expect(cookiesText).toMatch(/não habilita anúncios/i);
   });
 
   it('credits the original owner, the collaborator and the brand', () => {
@@ -60,7 +60,7 @@ describe('legal content', () => {
 
   it('keeps terms aligned with the acceptance behavior', () => {
     const terms = JSON.stringify(termsDocument);
-    expect(terms).toMatch(/Fechar ou recusar a janela não registra aceite/);
+    expect(terms).toMatch(/Fechar a janela ou escolher “Recusar por agora” não registra aceite/);
     expect(terms).toMatch(/nova versão/);
   });
 });

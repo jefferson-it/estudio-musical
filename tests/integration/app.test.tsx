@@ -50,12 +50,12 @@ async function storedSettings(): Promise<Record<string, unknown> | null> {
 }
 
 describe('primeiro uso e Termos de Uso', () => {
-  it('mostra a janela de Termos no primeiro uso com o texto provisório', async () => {
+  it('mostra a janela de Termos no primeiro uso com o texto vigente', async () => {
     await renderApp();
 
     const modal = await screen.findByTestId('terms-modal');
     expect(within(modal).getByText('Antes de começar')).toBeTruthy();
-    expect(within(modal).getByText(/texto atual é provisório/i)).toBeTruthy();
+    expect(within(modal).getByText(/Termos de Uso vigentes/i)).toBeTruthy();
     expect(within(modal).getByTestId('terms-accept')).toBeTruthy();
     expect(within(modal).getByTestId('terms-decline')).toBeTruthy();
     expect(screen.getByTestId('terms-pending-banner')).toBeTruthy();
@@ -324,7 +324,7 @@ describe('Configurações: persistência de tema e acessibilidade', () => {
 });
 
 describe('telas institucionais', () => {
-  it('abre as cinco telas com título, aviso provisório e versão', async () => {
+  it('abre as cinco telas com título, status vigente e versão', async () => {
     await renderApp();
     await acceptTerms();
 
@@ -334,8 +334,8 @@ describe('telas institucionais', () => {
 
       const target = await screen.findByTestId(`legal-${id}-screen`);
       expect(within(target).getAllByText(document.title).length).toBeGreaterThan(0);
-      expect(within(target).getByText('Documento provisório')).toBeTruthy();
-      expect(within(target).getByText(document.notice)).toBeTruthy();
+      expect(within(target).getByText('Documento vigente')).toBeTruthy();
+      expect(within(target).queryByText(/status provisório|rascunho/i)).toBeNull();
       expect(
         within(target).getByText(
           `Versão ${document.versionLabel} · Atualizado em ${document.updatedAtLabel}`,
@@ -385,9 +385,9 @@ describe('telas institucionais', () => {
 
     await testRouter.navigate('/legal/cookies');
     const cookies = await screen.findByTestId('legal-cookies-screen');
-    expect(within(cookies).getByText(/Google AdMob/)).toBeTruthy();
-    expect(within(cookies).getByText(/Google UMP/)).toBeTruthy();
-    expect(within(cookies).getByText(/Como revogar ou alterar a escolha/)).toBeTruthy();
+    expect(within(cookies).getByText(/não habilita anúncios/i)).toBeTruthy();
+    expect(within(cookies).getByText(/não são utilizados pelo aplicativo cookies de publicidade/i)).toBeTruthy();
+    expect(within(cookies).getByText(/Como gerenciar ou apagar os registros/)).toBeTruthy();
 
     await testRouter.navigate('/legal/licenses');
     const licenses = await screen.findByTestId('legal-licenses-screen');

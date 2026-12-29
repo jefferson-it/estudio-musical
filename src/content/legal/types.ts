@@ -18,8 +18,7 @@ export type LegalDocument = {
   version: string;
   versionLabel: string;
   updatedAtLabel: string;
-  status: 'provisorio';
-  notice: string;
+  status: 'vigente';
   summary: string;
   sections: readonly LegalSection[];
   links?: readonly LegalLink[];

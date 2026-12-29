@@ -90,16 +90,15 @@ export function TermsGate() {
               Versão {LEGAL_VERSION_LABEL}
             </AppText>
             <AppText variant="body">
-              Para usar o Estúdio Musical, leia e aceite os Termos de Uso. O texto atual é provisório e
-              será revisado antes do lançamento comercial.
+              Para usar o Estúdio Musical, leia e aceite os Termos de Uso vigentes. Você pode consultar o documento completo antes de continuar.
             </AppText>
 
             <View
               style={[
                 styles.note,
-                { backgroundColor: palette.warningBg, borderColor: palette.border },
+                { backgroundColor: palette.surfaceMuted, borderColor: palette.border },
               ]}>
-              <AppText variant="small" color={palette.warningFg}>
+              <AppText variant="small" color={palette.textMuted}>
                 O aceite fica registrado apenas neste aparelho, com a versão aceita e a data. Fechar
                 ou recusar não registra aceite.
               </AppText>

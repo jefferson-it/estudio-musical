@@ -13,9 +13,7 @@ export const aboutDocument: LegalDocument = {
   version: LEGAL_VERSION,
   versionLabel: LEGAL_VERSION_LABEL,
   updatedAtLabel: LEGAL_UPDATED_AT_LABEL,
-  status: 'provisorio',
-  notice:
-    'CONTEÚDO PROVISÓRIO DA FASE 1. As informações desta tela descrevem o estado atual da reconstrução e serão atualizadas a cada nova fase do projeto.',
+  status: 'vigente',
   summary:
     'O Estúdio Musical é um projeto independente da GuaraTech para estudo musical, com partituras, teclado e ferramentas de apoio. Não é um aplicativo oficial da CCB nem possui vínculo institucional com a igreja.',
   sections: [
@@ -56,7 +54,7 @@ export const aboutDocument: LegalDocument = {
     {
       heading: 'Estado do projeto',
       paragraphs: [
-        'O aplicativo está em desenvolvimento. O projeto prepara a distribuição de hinários e partituras mediante autorização.',
+        'O aplicativo está em desenvolvimento contínuo. A disponibilidade de hinários, partituras e outros materiais depende da confirmação dos direitos e das autorizações aplicáveis a cada conteúdo.',
       ],
     },
   ],

@@ -28,7 +28,7 @@ function fakeStorage(initial?: string): Storage & { read: () => string | null } 
 describe('terms policy', () => {
   it('ties the terms version to the legal document version', () => {
     expect(CURRENT_TERMS_VERSION).toBe(LEGAL_VERSION);
-    expect(CURRENT_TERMS_VERSION).toBe('2026.1-provisorio');
+    expect(CURRENT_TERMS_VERSION).toBe('2026.2');
   });
 
   it('requires acceptance when there is no record or the version differs', () => {
@@ -51,9 +51,9 @@ describe('terms policy', () => {
 
   it('creates an acceptance with the exact version and ISO timestamp', () => {
     const now = new Date('2026-12-28T12:34:56.000Z');
-    const record = createTermsAcceptance('2026.1-provisorio', now);
+    const record = createTermsAcceptance('2026.2', now);
 
-    expect(record).toEqual({ version: '2026.1-provisorio', acceptedAt: '2026-12-28T12:34:56.000Z' });
+    expect(record).toEqual({ version: '2026.2', acceptedAt: '2026-12-28T12:34:56.000Z' });
   });
 
   it('formats the acceptance date for display', () => {
@@ -75,7 +75,7 @@ describe('terms storage', () => {
 
   it('persists and reloads a valid acceptance', async () => {
     const storage = fakeStorage();
-    const record = { version: '2026.1-provisorio', acceptedAt: '2026-12-28T12:00:00.000Z' };
+    const record = { version: '2026.2', acceptedAt: '2026-12-28T12:00:00.000Z' };
 
     await saveTermsAcceptance(record, storage);
 

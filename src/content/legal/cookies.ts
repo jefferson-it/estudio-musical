@@ -1,10 +1,5 @@
 import type { LegalDocument } from '@/content/legal/types';
-import {
-  LEGAL_UPDATED_AT_LABEL,
-  LEGAL_VERSION,
-  LEGAL_VERSION_LABEL,
-  PROVISIONAL_NOTICE,
-} from '@/content/legal/version';
+import { LEGAL_UPDATED_AT_LABEL, LEGAL_VERSION, LEGAL_VERSION_LABEL } from '@/content/legal/version';
 
 export const cookiesDocument: LegalDocument = {
   id: 'cookies',
@@ -13,57 +8,50 @@ export const cookiesDocument: LegalDocument = {
   version: LEGAL_VERSION,
   versionLabel: LEGAL_VERSION_LABEL,
   updatedAtLabel: LEGAL_UPDATED_AT_LABEL,
-  status: 'provisorio',
-  notice: PROVISIONAL_NOTICE,
+  status: 'vigente',
   summary:
-    'Esta política explica, em caráter provisório, como o Estúdio Musical usa armazenamento local hoje e como cookies ou identificadores poderão ser usados caso anúncios sejam adotados no futuro. Nenhum anúncio está ativo nesta fase.',
+    'Esta Política descreve o uso de cookies e tecnologias semelhantes no Estúdio Musical, incluindo o armazenamento local utilizado para guardar preferências e o aceite dos Termos.',
   sections: [
     {
-      heading: '1. Cookies, identificadores e armazenamento local',
+      heading: '1. O que são cookies e tecnologias semelhantes',
       paragraphs: [
-        'Cookies são pequenos arquivos gravados no navegador ou em um ambiente web. Identificadores são códigos associados a um dispositivo ou aplicativo. O armazenamento local é o espaço do próprio app ou navegador usado para guardar preferências.',
-        'Nesta fase, o Estúdio Musical não utiliza cookies de publicidade, rastreamento ou analytics.',
+        'Cookies são pequenos arquivos que um site pode armazenar no navegador. Tecnologias semelhantes, como localStorage e armazenamento interno do aplicativo, permitem guardar informações no próprio dispositivo para manter preferências e o estado de utilização.',
       ],
     },
     {
-      heading: '2. O que é usado hoje',
+      heading: '2. O que o Estúdio Musical utiliza',
       bullets: [
-        'Preferências de aparência e acessibilidade: tema, tamanho do texto, alto contraste e redução de animações.',
-        'Aceite dos Termos de Uso: versão aceita e data e hora do registro.',
-        'Na versão web, esses mesmos dados podem ficar no armazenamento local do navegador.',
-        'Esses itens são estritamente necessários para lembrar as escolhas da pessoa usuária e não são usados para publicidade.',
+        'Preferências de aparência e acessibilidade, como tema, tamanho do texto, alto contraste e redução de animações.',
+        'Preferências funcionais de ferramentas musicais, como instrumento, afinação de referência e configurações do metrônomo.',
+        'Registro local da versão dos Termos aceita e da data e hora do aceite.',
+        'Dados necessários para manter arquivos e materiais escolhidos pela pessoa usuária, conforme os recursos utilizados.',
       ],
     },
     {
-      heading: '3. Se anúncios forem adotados no futuro',
+      heading: '3. Finalidade e natureza do armazenamento',
       paragraphs: [
-        'Poderemos integrar um provedor de anúncios, como o Google AdMob, e uma plataforma de consentimento, como o Google UMP (User Messaging Platform). Nenhum desses componentes está incluído ou ativo na Fase 1.',
-        'Antes de qualquer anúncio personalizado, o app deverá informar as finalidades e pedir consentimento onde exigido, permitindo aceitar, recusar ou escolher finalidades. Anúncios não personalizados ainda poderão usar dados técnicos limitados, conforme as regras do provedor e a legislação aplicável, e isso será detalhado na versão definitiva.',
+        'Esses registros permitem que o aplicativo mantenha as escolhas da pessoa usuária entre acessos e ofereça as funcionalidades solicitadas. São utilizados para funcionamento, personalização da interface e persistência de preferências; não são utilizados pelo Estúdio Musical para rastreamento publicitário ou criação de perfil de navegação nesta versão.',
+        'Na versão web, os registros são mantidos no armazenamento local do navegador. No aplicativo instalado, são mantidos no armazenamento local do dispositivo. A tecnologia exata pode variar conforme a plataforma.',
       ],
     },
     {
-      heading: '4. Personalização de anúncios',
+      heading: '4. Publicidade e análise de uso',
       paragraphs: [
-        'Com consentimento válido, identificadores do dispositivo e dados de uso poderão ser usados para selecionar, exibir e medir anúncios. Sem consentimento, o app deverá operar no modo permitido pela plataforma de consentimento e pela legislação aplicável, sem usar identificadores para personalização quando isso depender de autorização.',
+        'O Estúdio Musical não habilita anúncios nem ferramentas próprias de analytics nesta versão. Não são utilizados pelo aplicativo cookies de publicidade, pixels de rastreamento ou identificadores para personalização de anúncios.',
+        'Se serviços de publicidade ou análise forem incorporados futuramente, esta Política será atualizada para identificar os fornecedores, as finalidades, os dados envolvidos e os mecanismos de escolha, consentimento e revogação aplicáveis. As integrações serão ativadas somente após a implementação dos controles exigidos pela legislação.',
       ],
     },
     {
-      heading: '5. Como revogar ou alterar a escolha',
+      heading: '5. Como gerenciar ou apagar os registros',
       paragraphs: [
-        'Quando houver anúncios, a tela de Configurações oferecerá uma opção de privacidade e anúncios para reabrir as opções de consentimento e alterar ou revogar a escolha a qualquer momento.',
-        'Nesta fase, como não há anúncios nem consentimento de publicidade coletado, não existe escolha publicitária a revogar dentro do app.',
+        'A pessoa usuária pode limpar os dados do site nas configurações do navegador ou limpar os dados do aplicativo nas configurações do dispositivo. Também pode desinstalar o aplicativo. A remoção desses registros pode restaurar as preferências ao padrão e exigir novo aceite dos Termos.',
+        'Bloquear todo armazenamento local pode prejudicar o funcionamento de preferências e recursos que dependem desses registros. Os controles disponíveis variam conforme o navegador e o sistema operacional.',
       ],
     },
     {
-      heading: '6. Controles do sistema operacional',
+      heading: '6. Contato e atualizações',
       paragraphs: [
-        'A pessoa usuária também pode gerenciar permissões e o identificador de publicidade nas configurações do sistema operacional, inclusive redefinir ou excluir esse identificador no Android, quando aplicável.',
-      ],
-    },
-    {
-      heading: '7. Estado desta política',
-      paragraphs: [
-        'Este texto é provisório. A versão aplicável ao uso de anúncios só será publicada quando o recurso for ativado, após revisão jurídica, e um novo aceite será solicitado se a versão dos Termos mudar.',
+        'Esta Política pode ser atualizada quando houver mudança nas tecnologias utilizadas ou nas funcionalidades do aplicativo. A versão e a data de atualização estão indicadas no início do documento. Para dúvidas, consulte os canais institucionais em https://jefferson.app.br/.',
       ],
     },
   ],

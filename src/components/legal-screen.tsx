@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowSquareOutIcon, CaretDownIcon, CaretUpIcon, InfoIcon, ScrollIcon } from 'phosphor-react-native';
+import { ArrowLeftIcon, ArrowSquareOutIcon, CaretDownIcon, CaretUpIcon, ScrollIcon } from 'phosphor-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -22,8 +22,7 @@ type LegalScreenProps = {
 };
 
 /**
- * Renderiza um documento institucional estruturado. O aviso provisório e o
- * controle de versão ficam sempre visíveis, independentemente do conteúdo.
+ * Renderiza um documento institucional estruturado e seu controle de versão.
  */
 export function LegalScreen({ document }: LegalScreenProps) {
   const { palette } = useAppTheme();
@@ -39,14 +38,10 @@ export function LegalScreen({ document }: LegalScreenProps) {
         <ArrowLeftIcon size={18} color={palette.text} weight="regular" /><AppText variant="button">Voltar</AppText>
       </AppPressable>
       <View style={[styles.heading, desktop && styles.desktopHeadingCopy]}>
-        <View
-          style={[
-            styles.badge,
-            { backgroundColor: palette.warningBg, borderColor: palette.border },
-          ]}>
-          <ScrollIcon size={14} color={palette.warningFg} weight="regular" />
-          <AppText variant="overline" color={palette.warningFg}>
-            Documento provisório
+        <View style={[styles.badge, { backgroundColor: palette.surfaceMuted, borderColor: palette.border }]}>
+          <ScrollIcon size={14} color={palette.textMuted} weight="regular" />
+          <AppText variant="overline" color={palette.textMuted}>
+            Documento vigente
           </AppText>
         </View>
         <AppText variant="title" accessibilityRole="header" selectable>
@@ -56,21 +51,6 @@ export function LegalScreen({ document }: LegalScreenProps) {
           Versão {document.versionLabel} · Atualizado em {document.updatedAtLabel}
         </AppText>
       </View>
-      </View>
-
-      <View
-        style={[
-          styles.notice,
-          {
-            backgroundColor: palette.warningBg,
-            borderColor: palette.border,
-            boxShadow: shadow,
-          },
-        ]}>
-        <InfoIcon size={22} color={palette.warningFg} weight="regular" />
-        <AppText variant="bodyStrong" color={palette.warningFg} selectable style={styles.noticeText}>
-          {document.notice}
-        </AppText>
       </View>
 
       <AppText variant="body" selectable>
@@ -163,10 +143,10 @@ export function LegalScreen({ document }: LegalScreenProps) {
           {document.title}
         </AppText>
         <AppText variant="caption" color={palette.textMuted} selectable>
-          Versão {document.versionLabel} · status provisório
+          Versão {document.versionLabel} · vigente
         </AppText>
         <AppText variant="caption" color={palette.textMuted} selectable>
-          Próxima etapa: revisão jurídica antes da publicação comercial.
+          Texto institucional vigente do Estúdio Musical.
         </AppText>
       </View>
     </Screen>
@@ -205,17 +185,6 @@ const styles = StyleSheet.create({
     paddingVertical: space.xs + 2,
     borderWidth: borderWidth.thin,
     borderRadius: radius.pill,
-  },
-  notice: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: space.md,
-    padding: space.lg,
-    borderWidth: borderWidth.thick,
-    borderRadius: radius.card,
-  },
-  noticeText: {
-    flex: 1,
   },
   section: {
     gap: space.sm,

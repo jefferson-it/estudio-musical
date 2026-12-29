@@ -1,0 +1,56 @@
+name: Deploy catalog CDN to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publication:
+        description: I confirm that every catalog item is authorized for public distribution
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages-catalog
+  cancel-in-progress: false
+
+jobs:
+  validate-and-deploy:
+    if: ${{ inputs.confirm_publication == true }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout catalog publication files
+        uses: actions/checkout@v4
+
+      - name: Require repository-level publication authorization
+        env:
+          CATALOG_PUBLICATION_AUTHORIZED: ${{ vars.CATALOG_PUBLICATION_AUTHORIZED }}
+        run: |
+          if [ "$CATALOG_PUBLICATION_AUTHORIZED" != "true" ]; then
+            echo "::error::Set repository variable CATALOG_PUBLICATION_AUTHORIZED=true only after all content rights are cleared."
+            exit 1
+          fi
+
+      - name: Validate public catalog and asset integrity
+        env:
+          CATALOG_PUBLICATION_AUTHORIZED: ${{ vars.CATALOG_PUBLICATION_AUTHORIZED }}
+        run: node scripts/validate-public-catalog.mjs cdn-public
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only the static CDN directory
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: cdn-public
+
+      - name: Deploy catalog CDN
+        id: deployment
+        uses: actions/deploy-pages@v4
