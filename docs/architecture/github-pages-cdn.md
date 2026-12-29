@@ -5,41 +5,36 @@
 O workflow `.github/workflows/deploy-catalog-pages.yml` publica **somente** `cdn-public/`. Ele não executa Expo, não compila a aplicação e não publica `dist/`, `android/` ou `ios/`. O disparo é exclusivamente manual (`workflow_dispatch`).
 
 Domínio: `https://sm-cdn.jefferson.app.br/`
+URL de projeto GitHub Pages: `https://jefferson-it.github.io/estudio-musical/`
 Repositório: `jefferson-it/estudio-musical`
 Destino DNS esperado: registro CNAME `sm-cdn` apontando para `jefferson-it.github.io`.
 
-## Bloqueio de direitos
+## Modo metadata-only (seguro enquanto os direitos estão pendentes)
 
-O catálogo local atualmente está marcado `distributionScope: loopback-only`; os registros de hinos e livros estão `rightsStatus: pending-publication`. A documentação de entrega registra que a autorização pública ainda está pendente. Portanto, não copiar `.catalog-dist/` para `cdn-public/` nem disparar publicação até obter a autorização dos titulares.
+O workflow oferece `metadata-only` e `full-catalog`. O modo padrão `metadata-only` publica apenas `CNAME`, `.nojekyll` e `manifest.json` vazio, com `status: preparing`, `distributionScope: public` e arrays `hymnals`, `hymns`, `timbres` e `books` vazios. Isso permite verificar o endpoint e a conectividade sem distribuir títulos, partituras, PDFs, livros, amostras ou qualquer asset do catálogo.
 
-Após liberação documental dos direitos, preparar uma versão pública separada e revisada do catálogo. A publicação exige cumulativamente:
+O script `scripts/validate-cdn-metadata.mjs` falha se o manifesto contiver registros/ativos ou se houver qualquer arquivo adicional no diretório. Não habilitar listagem, conteúdo de catálogo, nem ativos neste modo.
 
-1. `manifest.json` com `status: available` e `distributionScope: public`.
+## Bloqueio do catálogo completo
+
+O catálogo local está marcado `distributionScope: loopback-only`; os registros de hinos e livros estão `rightsStatus: pending-publication`. Portanto, não copiar `.catalog-dist/` para `cdn-public/` nem executar `full-catalog` até obter autorização dos titulares.
+
+A publicação integral exige cumulativamente:
+
+1. Manifesto com `status: available` e `distributionScope: public`.
 2. Todos os hinos e livros com `rightsStatus: authorized`.
 3. Timbres sob licença CC0-1.0 ou com `rightsStatus: authorized`.
 4. Todos os assets versionados presentes e íntegros.
 5. Variável de repositório `CATALOG_PUBLICATION_AUTHORIZED=true`.
-6. Disparo manual do workflow com `confirm_publication=true`.
+6. Disparo manual do workflow em modo `full-catalog` com `confirm_publication=true`.
 
 O script `scripts/validate-public-catalog.mjs` verifica essas condições, os caminhos, o tamanho e o SHA-256 de cada asset. O workflow falha fechado se qualquer condição não for satisfeita.
 
 ## Configuração do GitHub
 
-Depois de enviar os arquivos deste preparo ao repositório:
-
 1. Em **Settings → Pages**, escolher **GitHub Actions** como Build and deployment source.
-2. Em **Settings → Secrets and variables → Actions → Variables**, criar `CATALOG_PUBLICATION_AUTHORIZED` com valor `true` somente após a autorização de todos os conteúdos.
-3. No provedor DNS de `jefferson.app.br`, criar `CNAME` para host `sm-cdn` e destino `jefferson-it.github.io` (sem protocolo ou caminho).
-4. Aguardar a propagação DNS e a validação HTTPS pelo GitHub Pages.
-5. Colocar somente a distribuição pública autorizada em `cdn-public/` e executar manualmente **Actions → Deploy catalog CDN to GitHub Pages**, marcando a confirmação.
+2. Configurar o domínio personalizado `sm-cdn.jefferson.app.br` em **Settings → Pages → Custom domain** depois de confirmar que o DNS CNAME `sm-cdn` aponta para `jefferson-it.github.io`.
+3. Para catálogo integral, criar `CATALOG_PUBLICATION_AUTHORIZED=true` em **Settings → Secrets and variables → Actions → Variables** somente após autorização formal de todos os conteúdos.
+4. Executar manualmente **Actions → Deploy catalog CDN to GitHub Pages**, usando `metadata-only` enquanto os direitos estiverem pendentes. O modo integral permanece bloqueado até a liberação documental.
 
-Não habilitar publicação automática por push. A URL final do catálogo será `https://sm-cdn.jefferson.app.br/manifest.json`.
-
-## Teste local
-
-```sh
-node --check scripts/validate-public-catalog.mjs
-CATALOG_PUBLICATION_AUTHORIZED=true node scripts/validate-public-catalog.mjs cdn-public
-```
-
-O teste local deve falhar enquanto o manifesto público e os assets autorizados não estiverem presentes. Isso é intencional.
+Não habilitar publicação automática por push. Os endpoints são `/manifest.json` tanto no domínio customizado quanto na URL de projeto.

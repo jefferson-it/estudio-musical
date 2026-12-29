@@ -3,8 +3,16 @@ name: Deploy catalog CDN to GitHub Pages
 on:
   workflow_dispatch:
     inputs:
+      publication_mode:
+        description: Publish only a rights-safe empty manifest, or the fully authorized catalog
+        required: true
+        type: choice
+        options:
+          - metadata-only
+          - full-catalog
+        default: metadata-only
       confirm_publication:
-        description: I confirm that every catalog item is authorized for public distribution
+        description: I confirm that every catalog item is authorized for public distribution (full-catalog only)
         required: true
         type: boolean
         default: false
@@ -20,16 +28,21 @@ concurrency:
 
 jobs:
   validate-and-deploy:
-    if: ${{ inputs.confirm_publication == true }}
+    if: ${{ inputs.publication_mode == 'metadata-only' || (inputs.publication_mode == 'full-catalog' && inputs.confirm_publication == true) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout catalog publication files
+      - name: Checkout publication files
         uses: actions/checkout@v4
 
+      - name: Validate rights-safe metadata-only manifest
+        if: ${{ inputs.publication_mode == 'metadata-only' }}
+        run: node scripts/validate-cdn-metadata.mjs cdn-public
+
       - name: Require repository-level publication authorization
+        if: ${{ inputs.publication_mode == 'full-catalog' }}
         env:
           CATALOG_PUBLICATION_AUTHORIZED: ${{ vars.CATALOG_PUBLICATION_AUTHORIZED }}
         run: |
@@ -39,6 +52,7 @@ jobs:
           fi
 
       - name: Validate public catalog and asset integrity
+        if: ${{ inputs.publication_mode == 'full-catalog' }}
         env:
           CATALOG_PUBLICATION_AUTHORIZED: ${{ vars.CATALOG_PUBLICATION_AUTHORIZED }}
         run: node scripts/validate-public-catalog.mjs cdn-public
