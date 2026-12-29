@@ -5,8 +5,8 @@ import {
   saveSettings,
   SETTINGS_STORAGE_KEY,
 } from '@/features/settings/settings-storage';
-import { DEFAULT_SETTINGS, sanitizeSettings } from '@/features/settings/settings-types';
-import { contrastRatio, paletteFor, type Palette } from '@/theme/tokens';
+import { DEFAULT_SETTINGS, sanitizeSettings, THEME_PRESETS } from '@/features/settings/settings-types';
+import { contrastRatio, paletteFor, themeContrastIssues, type Palette } from '@/theme/tokens';
 import { scaledTextStyle, textScaleFor } from '@/theme/typography';
 
 type Storage = Parameters<typeof loadSettings>[0];
@@ -26,7 +26,7 @@ describe('settings sanitization and storage', () => {
     expect(sanitizeSettings({ themePreference: 'neon', textSize: 'huge', highContrast: 'yes' })).toEqual(DEFAULT_SETTINGS);
   });
 
-  it('keeps valid fields and normalizes the single visual identity', () => {
+  it('restores and persists the selected Dourado theme with golden keys', () => {
     expect(sanitizeSettings({
       themePreference: 'dark',
       themeId: 'gold',
@@ -36,11 +36,18 @@ describe('settings sanitization and storage', () => {
     })).toEqual({
       ...DEFAULT_SETTINGS,
       themePreference: 'dark',
-      themeId: 'classic',
+      themeId: 'gold',
+      goldKeys: true,
       textSize: 'normal',
       highContrast: true,
       reduceMotion: false,
     });
+  });
+
+  it('keeps all eight requested themes available', () => {
+    expect(THEME_PRESETS.map(({ value }) => value)).toEqual([
+      'classic', 'gold', 'ita', 'ocean', 'violet', 'forest', 'rose', 'custom',
+    ]);
   });
 
   it('loads defaults when storage is empty or corrupted', async () => {
@@ -69,6 +76,45 @@ describe('semantic theme tokens', () => {
     paletteFor('light', true),
     paletteFor('dark', true),
   ];
+
+  it.each(['classic', 'gold', 'ita', 'ocean', 'violet', 'forest', 'rose'] as const)(
+    'keeps the %s palette accessible in light and dark modes',
+    (themeId) => {
+      for (const scheme of ['light', 'dark'] as const) {
+        const palette = paletteFor(scheme, false, themeId);
+        expect(contrastRatio(palette.text, palette.background)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(palette.text, palette.surface)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(palette.textMuted, palette.background)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(palette.actionPrimaryText, palette.actionPrimary)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(palette.link, palette.background)).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(palette.keyboardBlackText, palette.keyboardBlackKey)).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+
+  it('keeps Dourado keys gold and ITA green with amber accents', () => {
+    const goldLight = paletteFor('light', false, 'gold');
+    const goldDark = paletteFor('dark', false, 'gold');
+    const ita = paletteFor('light', false, 'ita');
+    expect(goldLight.keyboardBlackKey).toBe('#D4A72C');
+    expect(goldDark.keyboardBlackKey).toBe('#D8AC47');
+    expect(contrastRatio(goldLight.keyboardBlackText, goldLight.keyboardBlackKey)).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(goldDark.keyboardBlackText, goldDark.keyboardBlackKey)).toBeGreaterThanOrEqual(4.5);
+    expect(ita.actionPrimary).not.toBe(ita.accent);
+    expect(contrastRatio(ita.accent, ita.background)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('warns when custom colors fail WCAG AA contrast', () => {
+    const issues = themeContrastIssues({
+      background: '#FFFFFF',
+      surface: '#FFFFFF',
+      text: '#999999',
+      primary: '#E5E5E5',
+    });
+    expect(issues.length).toBeGreaterThan(0);
+    expect(issues.some((issue) => issue.includes('4.5:1'))).toBe(true);
+    expect(issues.some((issue) => issue.includes('3.0:1'))).toBe(true);
+  });
 
   it('exposes only one identity with light, dark and high contrast modes', () => {
     expect(new Set(palettes.map((palette) => palette.background))).toHaveProperty('size', 4);

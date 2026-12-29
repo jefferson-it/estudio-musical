@@ -60,10 +60,8 @@ export class ExpoAudioPort implements AudioPort {
   get lastError(): string | null { return this.message; }
 
   constructor() {
-    const piano = getInstrument(DEFAULT_INSTRUMENT);
-    void Promise.all(piano.zones.map(({ rootMidi }) =>
-      this.output.prepare(sampleForFrequency(piano, midiFrequency(rootMidi)), 3),
-    )).catch((cause: unknown) => this.reportError(cause));
+    // Prepare only the default instrument; additional timbres are fetched when selected.
+    void this.prepareInstrument(DEFAULT_INSTRUMENT).catch((cause: unknown) => this.reportError(cause));
   }
 
   subscribeErrors(listener: (message: string | null) => void): () => void {
@@ -85,7 +83,8 @@ export class ExpoAudioPort implements AudioPort {
   }
 
   private async resolveInstrument(base: InstrumentDefinition): Promise<InstrumentDefinition> {
-    if (base.zones.length) return base;
+    // Prefer the versioned CDN sample zones when the local manifest has them.
+    // Bundled CC0 zones remain the fallback if the local CDN is unavailable.
     let service: ReturnType<typeof getCatalogService>;
     try {
       service = getCatalogService();

@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { X } from 'lucide-react-native';
+import {
+  CaretDownIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  MusicNoteIcon,
+  SpeakerHighIcon,
+  SpeakerSlashIcon,
+  XIcon,
+} from 'phosphor-react-native';
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -30,7 +38,7 @@ type Props = {
 };
 type Tab = 'display' | 'sound' | 'keyboard';
 type Category = (typeof INSTRUMENTS)[number]['category'];
-type InstrumentTarget = 'keyboard' | 'playback' | VoiceId;
+type InstrumentTarget = 'keyboard' | 'playback';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'display', label: 'Exibição' },
   { id: 'sound', label: 'Som' },
@@ -44,15 +52,14 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
   const { width, height } = useWindowDimensions();
   const [tab, setTab] = useState<Tab>('display');
   const [target, setTarget] = useState<InstrumentTarget>('keyboard');
+  const [openVoicePicker, setOpenVoicePicker] = useState<VoiceId | null>(null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>();
   const [page, setPage] = useState(0);
-  const voice = voices.includes(target as VoiceId) ? target as VoiceId : null;
   const instruments = searchInstruments(query, category);
-  const selectedInstrument = voice ? value.voiceInstruments[voice] : target === 'playback' ? value.playbackInstrument : value.instrument;
+  const selectedInstrument = target === 'playback' ? value.playbackInstrument : value.instrument;
   const selectInstrument = (instrument?: InstrumentId) => {
-    if (voice) onChange({ voiceInstruments: { ...value.voiceInstruments, [voice]: instrument } });
-    else if (instrument && target === 'playback') onChange({ playbackInstrument: instrument });
+    if (instrument && target === 'playback') onChange({ playbackInstrument: instrument });
     else if (instrument) onChange({ instrument });
   };
   const showPreview = width >= 760 && height >= 500;
@@ -65,7 +72,7 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
           <View style={[styles.header, { borderBottomColor: palette.borderMuted }]}>
             <AppText variant="heading" style={styles.headerTitle}>Configurações do Estúdio</AppText>
             <AppPressable testID="studio-settings-close" accessibilityRole="button" accessibilityLabel="Fechar configurações" onPress={onClose} disabled={saving} style={({ pressed }) => [styles.iconButton, { backgroundColor: palette.surfaceMuted, opacity: pressed ? 0.75 : 1 }]}>
-              <X size={22} color={palette.text}/>
+              <XIcon size={22} color={palette.text} weight="regular"/>
             </AppPressable>
           </View>
           <View style={[styles.tabs, { borderBottomColor: palette.borderMuted }]} accessibilityRole="tablist">
@@ -96,6 +103,11 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
                     <Choice testID="studio-settings-pages-single" label="Uma" selected={value.pageMode === 'single'} onPress={() => onChange({ pageMode: 'single' })}/>
                     <Choice testID="studio-settings-pages-double" label="Duas" selected={value.pageMode === 'double'} onPress={() => onChange({ pageMode: 'double' })}/>
                   </Row>
+                  <Row label="Leitura da partitura">
+                    <Choice testID="studio-settings-score-standard" label="Por vozes" selected={!value.orchestraMode} onPress={() => onChange({ orchestraMode: false })}/>
+                    <Choice testID="studio-settings-score-orchestra" label="Modo orquestra" selected={value.orchestraMode} onPress={() => onChange({ orchestraMode: true })}/>
+                  </Row>
+                  <AppText variant="caption" color={palette.textMuted}>O modo orquestra reúne todas as vozes e identifica o instrumento de cada uma, independentemente das vozes ocultas na leitura individual.</AppText>
                   <Stepper label="Zoom" value={Math.round(value.scoreZoom * 100)} display={`${Math.round(value.scoreZoom * 100)}%`} min={75} max={150} step={5} onChange={(percent) => onChange({ scoreZoom: percent / 100 })}/>
                 </Section>
               </> : null}
@@ -105,24 +117,94 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
                   <Stepper label="Transposição" value={value.transposition} display={value.transposition === 0 ? 'Original' : `${value.transposition > 0 ? '+' : ''}${value.transposition}`} min={-12} max={12} onChange={(transposition) => onChange({ transposition })}/>
                   <Row label="Repetir reprodução"><Toggle label="Repetir reprodução" testID="studio-settings-repeat" value={value.repeating} onPress={() => onChange({ repeating: !value.repeating })}/></Row>
                 </Section>
-                {voices.length > 0 ? <Section title="Vozes na leitura e na reprodução">
-                  <View style={styles.choices}>
-                    <Choice label="Todas" selected={!value.visibleVoices.length || voices.every((item) => value.visibleVoices.includes(item))} onPress={() => onChange({ visibleVoices: [] })}/>
+                {voices.length > 0 ? <Section title="Vozes da partitura e da reprodução">
+                  <AppText variant="caption" color={palette.textMuted}>Escolha separadamente o que aparece na pauta, o que será ouvido e o instrumento de cada voz.</AppText>
+                  <View style={styles.voiceList}>
                     {voices.map((item) => {
-                      const active = value.visibleVoices.length ? voices.filter((part) => value.visibleVoices.includes(part)) : voices;
-                      return <Choice key={item} label={voiceLabel(item)} selected={active.includes(item)}
-                        disabled={active.includes(item) && active.length === 1}
-                        onPress={() => onChange({ visibleVoices: active.includes(item) ? active.filter((part) => part !== item) : [...active, item] })}/>;
+                      const visible = !value.visibleVoices.length || value.visibleVoices.includes(item);
+                      const audible = !value.mutedVoices.includes(item);
+                      const selectedVoiceInstrument = value.voiceInstruments[item];
+                      const instrumentLabel = selectedVoiceInstrument ? getInstrument(selectedVoiceInstrument).label : `Padrão · ${getInstrument(value.playbackInstrument).label}`;
+                      return <View key={item} style={[styles.voiceCard, { backgroundColor: palette.surfaceMuted, borderColor: palette.borderMuted }]}>
+                        <View style={styles.voiceCardHeader}>
+                          <AppText variant="bodyStrong">{voiceLabel(item)}</AppText>
+                          <View style={styles.voiceActions}>
+                            <AppPressable testID={`studio-voice-score-${item}`} accessibilityRole="switch" accessibilityLabel={`${visible ? 'Ocultar' : 'Mostrar'} ${voiceLabel(item)} na partitura`}
+                              accessibilityState={{ checked: visible }} disabled={visible && value.visibleVoices.length === 1}
+                              onPress={() => {
+                                const current = value.visibleVoices.length ? voices.filter((part) => value.visibleVoices.includes(part)) : voices;
+                                const next = visible ? current.filter((part) => part !== item) : [...current, item];
+                                onChange({ visibleVoices: next.length === voices.length ? [] : next });
+                              }} style={({ pressed }) => [styles.voiceAction, { borderColor: visible ? palette.actionPrimary : palette.borderMuted, opacity: pressed ? 0.72 : 1 }]}>
+                              {visible ? <EyeIcon size={16} color={palette.actionPrimary} weight="regular"/> : <EyeSlashIcon size={16} color={palette.textMuted} weight="regular"/>}
+                              <AppText variant="small" color={visible ? palette.actionPrimary : palette.textMuted}>Pauta</AppText>
+                            </AppPressable>
+                            <AppPressable testID={`studio-voice-audio-${item}`} accessibilityRole="switch" accessibilityLabel={`${audible ? 'Silenciar' : 'Ouvir'} ${voiceLabel(item)}`}
+                              accessibilityState={{ checked: audible }} onPress={() => onChange({ mutedVoices: audible
+                                ? [...new Set([...value.mutedVoices, item])] : value.mutedVoices.filter((part) => part !== item) })}
+                              style={({ pressed }) => [styles.voiceAction, { borderColor: audible ? palette.actionPrimary : palette.borderMuted, opacity: pressed ? 0.72 : 1 }]}>
+                              {audible ? <SpeakerHighIcon size={16} color={palette.actionPrimary} weight="regular"/> : <SpeakerSlashIcon size={16} color={palette.textMuted} weight="regular"/>}
+                              <AppText variant="small" color={audible ? palette.actionPrimary : palette.textMuted}>{audible ? 'Som' : 'Mudo'}</AppText>
+                            </AppPressable>
+                          </View>
+                        </View>
+                        <AppPressable testID={`studio-voice-instrument-${item}`} accessibilityRole="button" accessibilityLabel={`Escolher instrumento para ${voiceLabel(item)}`}
+                          accessibilityState={{ expanded: openVoicePicker === item }} onPress={() => { setOpenVoicePicker((current) => current === item ? null : item); setQuery(''); setCategory(undefined); setPage(0); }}
+                          style={({ pressed }) => [styles.voiceInstrument, { backgroundColor: palette.surface, borderColor: openVoicePicker === item ? palette.actionPrimary : palette.borderMuted, opacity: pressed ? 0.76 : 1 }]}>
+                          <MusicNoteIcon size={17} color={palette.actionPrimary} weight="regular"/>
+                          <AppText testID={`studio-voice-instrument-label-${item}`} variant="caption" style={styles.voiceInstrumentText}>{instrumentLabel}</AppText>
+                          <CaretDownIcon size={17} color={openVoicePicker === item ? palette.actionPrimary : palette.textMuted} weight="regular" style={openVoicePicker === item ? { transform: [{ rotate: '180deg' }] } : undefined}/>
+                        </AppPressable>
+                        {openVoicePicker === item ? (
+                          <View testID={`studio-settings-voice-instrument-picker-${item}`} style={[styles.voicePicker, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
+                            <AppText variant="caption" color={palette.textMuted}>Instrumento de {voiceLabel(item)}</AppText>
+                            <TextInput testID={`studio-settings-voice-search-${item}`} accessibilityLabel={`Buscar instrumento para ${voiceLabel(item)}`}
+                              placeholder="Buscar instrumento" placeholderTextColor={palette.textMuted} value={query}
+                              onChangeText={(text) => { setQuery(text); setPage(0); }}
+                              style={[styles.search, { color: palette.text, borderColor: palette.border, backgroundColor: palette.background }]}/>
+                            <ScrollView horizontal keyboardShouldPersistTaps="handled" contentContainerStyle={styles.categories}>
+                              <Choice label="Todas" selected={!category} onPress={() => { setCategory(undefined); setPage(0); }}/>
+                              {CATEGORIES.map((entry) => <Choice key={entry} label={entry} selected={category === entry} onPress={() => { setCategory(entry); setPage(0); }}/>) }
+                            </ScrollView>
+                            <View style={styles.choices}>
+                              <Choice testID={`studio-settings-voice-instrument-${item}-default`}
+                                label={`Mesmo da reprodução · ${getInstrument(value.playbackInstrument).label}`}
+                                selected={!selectedVoiceInstrument} onPress={() => {
+                                  onChange({ voiceInstruments: { ...value.voiceInstruments, [item]: undefined } });
+                                  setOpenVoicePicker(null); setQuery(''); setCategory(undefined); setPage(0);
+                                }}/>
+                              {instruments.slice(page * INSTRUMENTS_PER_PAGE, (page + 1) * INSTRUMENTS_PER_PAGE).map((entry) => (
+                                <Choice key={entry.id} testID={`studio-settings-voice-instrument-${item}-${entry.id}`}
+                                  label={entry.code ? `${entry.code} · ${entry.label}` : entry.label}
+                                  selected={entry.id === selectedVoiceInstrument}
+                                  onPress={() => {
+                                    onChange({ voiceInstruments: { ...value.voiceInstruments, [item]: entry.id } });
+                                    setOpenVoicePicker(null); setQuery(''); setCategory(undefined); setPage(0);
+                                  }}/>
+                              ))}
+                            </View>
+                            {instruments.length === 0 ? <AppText variant="caption" color={palette.textMuted}>Nenhum instrumento encontrado.</AppText> : null}
+                            {instruments.length > INSTRUMENTS_PER_PAGE ? (
+                              <Row label={`${page + 1}/${Math.ceil(instruments.length / INSTRUMENTS_PER_PAGE)}`}>
+                                <Choice label="Anterior" disabled={page === 0} onPress={() => setPage(page - 1)}/>
+                                <Choice label="Próxima" disabled={(page + 1) * INSTRUMENTS_PER_PAGE >= instruments.length} onPress={() => setPage(page + 1)}/>
+                              </Row>
+                            ) : null}
+                            <Stepper label={`Oitava de ${voiceLabel(item).toLowerCase()}`} value={value.voiceOctaves[item] ?? 0}
+                              display={String(value.voiceOctaves[item] ?? 0)} min={-2} max={2}
+                              onChange={(octave) => onChange({ voiceOctaves: { ...value.voiceOctaves, [item]: octave } })}/>
+                          </View>
+                        ) : null}
+                      </View>;
                     })}
                   </View>
                 </Section> : null}
-                <Section title="Instrumento">
+                <Section title="Instrumento padrão">
                   <View style={styles.choices}>
                     <Choice label="Teclado" selected={target === 'keyboard'} onPress={() => setTarget('keyboard')}/>
                     <Choice label="Reprodução" selected={target === 'playback'} onPress={() => setTarget('playback')}/>
-                    {voices.map((item) => <Choice key={item} label={voiceLabel(item)} selected={target === item} onPress={() => setTarget(item)}/>)}
                   </View>
-                  {voice ? <Stepper label={`Oitava de ${voiceLabel(voice).toLowerCase()}`} value={value.voiceOctaves[voice] ?? 0} display={String(value.voiceOctaves[voice] ?? 0)} min={-2} max={2} onChange={(octave) => onChange({ voiceOctaves: { ...value.voiceOctaves, [voice]: octave } })}/> : null}
+
                   <AppText variant="caption" color={palette.textMuted}>
                     {selectedInstrument ? getInstrument(selectedInstrument).label : 'Mesmo instrumento da reprodução'}
                   </AppText>
@@ -132,7 +214,6 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
                     {CATEGORIES.map((item) => <Choice key={item} label={item} selected={category === item} onPress={() => { setCategory(item); setPage(0); }}/>)}
                   </ScrollView>
                   <View style={styles.choices}>
-                    {voice ? <Choice label="Mesmo da reprodução" selected={!selectedInstrument} onPress={() => selectInstrument()}/> : null}
                     {instruments.slice(page * INSTRUMENTS_PER_PAGE, (page + 1) * INSTRUMENTS_PER_PAGE).map((item) => <Choice key={item.id} testID={`studio-settings-instrument-${item.id}`} label={item.code ? item.code + ' · ' + item.label : item.label} selected={item.id === selectedInstrument} onPress={() => selectInstrument(item.id)}/>)}
                   </View>
                   {instruments.length === 0 ? <AppText variant="caption" color={palette.textMuted}>Nenhum instrumento encontrado.</AppText> : null}
@@ -160,9 +241,9 @@ export function StudioSettingsPopup({ visible, value, canSideLayout, maxOctaves 
           {error ? <AppText accessibilityRole="alert" variant="caption" color={palette.error} style={styles.error}>{error}</AppText> : null}
           <View style={[styles.footer, { borderTopColor: palette.borderMuted }]}>
             <Choice testID="studio-settings-cancel" label="Cancelar" disabled={saving} onPress={onClose}/>
-            {pending ? <AppPressable testID="studio-settings-confirm" disabled={saving} accessibilityRole="button" onPress={onConfirm} style={({ pressed }) => [styles.confirm, { backgroundColor: palette.actionPrimary, opacity: saving || pressed ? 0.75 : 1 }]}>
+            <AppPressable testID="studio-settings-confirm" disabled={!pending || saving} accessibilityRole="button" onPress={onConfirm} style={({ pressed }) => [styles.confirm, { backgroundColor: palette.actionPrimary, opacity: !pending || saving ? 0.5 : pressed ? 0.75 : 1 }]}>
               <AppText variant="button" color={palette.actionPrimaryText}>{saving ? 'Aplicando…' : 'Confirmar'}</AppText>
-            </AppPressable> : null}
+            </AppPressable>
           </View>
         </View>
       </View>
@@ -233,6 +314,14 @@ const styles = StyleSheet.create({
   content: { flex: 1, minWidth: 0 },
   contentInner: { padding: space.md, gap: space.lg },
   section: { gap: space.sm },
+  voiceList: { gap: space.xs },
+  voiceCard: { borderWidth: borderWidth.thin, borderRadius: radius.md, padding: space.sm, gap: space.xs },
+  voiceCardHeader: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: space.xs },
+  voiceActions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  voiceAction: { minHeight: 38, borderWidth: borderWidth.thin, borderRadius: radius.sm, paddingHorizontal: space.sm, flexDirection: 'row', alignItems: 'center', gap: space.xxs },
+  voiceInstrument: { minHeight: 42, borderWidth: borderWidth.thin, borderRadius: radius.sm, paddingHorizontal: space.sm, flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  voiceInstrumentText: { flex: 1 },
+  voicePicker: { borderWidth: borderWidth.thin, borderRadius: radius.md, padding: space.sm, gap: space.sm },
   layoutChoices: { flexDirection: 'row', gap: space.sm },
   layoutChoice: { flex: 1, minWidth: 0, borderWidth: borderWidth.thin, borderRadius: radius.md, padding: space.xs, gap: space.xs },
   row: { minHeight: 48, borderTopWidth: borderWidth.hairline, paddingVertical: space.xs, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: space.xs },

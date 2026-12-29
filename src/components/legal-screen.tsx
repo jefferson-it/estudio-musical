@@ -1,5 +1,6 @@
-import { ArrowLeft, ExternalLink, Info, ScrollText } from 'lucide-react-native';
+import { ArrowLeft, ChevronDown, ChevronUp, ExternalLink, Info, ScrollText } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -29,6 +30,7 @@ export function LegalScreen({ document }: LegalScreenProps) {
   const router = useRouter();
   const shadow = shadowFor(palette);
   const desktop = useWindowDimensions().width >= 768;
+  const [collapsedSections, setCollapsedSections] = useState<Record<number, boolean>>({});
 
   return (
     <Screen testID={`legal-${document.id}-screen`} wide contentStyle={styles.content}>
@@ -75,34 +77,54 @@ export function LegalScreen({ document }: LegalScreenProps) {
         {document.summary}
       </AppText>
 
-      {document.sections.map((section) => (
-        <View key={section.heading} style={styles.section}>
-          <AppText variant="heading" accessibilityRole="header" selectable>
-            {section.heading}
-          </AppText>
-          {section.paragraphs?.map((paragraph) => (
-            <AppText key={paragraph} variant="body" selectable>
-              {paragraph}
-            </AppText>
-          ))}
-          {section.bullets ? (
-            <View style={styles.bullets}>
-              {section.bullets.map((bullet) => (
-                <View key={bullet} style={styles.bulletRow}>
-                  <View style={[styles.bulletDot, { backgroundColor: palette.link }]} />
-                  <AppText variant="body" selectable style={styles.bulletText}>
-                    {bullet}
+      {document.sections.map((section, sectionIndex) => {
+        const expanded = !collapsedSections[sectionIndex];
+        return (
+          <View key={`${sectionIndex}-${section.heading}`} style={styles.section}>
+            <AppPressable
+              testID={`legal-section-toggle-${document.id}-${sectionIndex}`}
+              accessibilityRole="button"
+              accessibilityState={{ expanded }}
+              accessibilityLabel={`${expanded ? 'Recolher' : 'Expandir'} seção: ${section.heading}`}
+              onPress={() => setCollapsedSections((current) => ({ ...current, [sectionIndex]: !current[sectionIndex] }))}
+              style={({ pressed }) => [styles.sectionHeader, { opacity: pressed ? 0.78 : 1 }]}>
+              <AppText variant="heading" accessibilityRole="header" selectable style={styles.sectionHeadingText}>
+                {section.heading}
+              </AppText>
+              {expanded ? (
+                <ChevronUp size={20} color={palette.textMuted} aria-hidden={true} />
+              ) : (
+                <ChevronDown size={20} color={palette.textMuted} aria-hidden={true} />
+              )}
+            </AppPressable>
+            {expanded ? (
+              <>
+                {section.paragraphs?.map((paragraph, paragraphIndex) => (
+                  <AppText key={`${paragraphIndex}-${paragraph}`} variant="body" selectable>
+                    {paragraph}
                   </AppText>
-                </View>
-              ))}
-            </View>
-          ) : null}
-        </View>
-      ))}
+                ))}
+                {section.bullets ? (
+                  <View style={styles.bullets}>
+                    {section.bullets.map((bullet, bulletIndex) => (
+                      <View key={`${bulletIndex}-${bullet}`} style={styles.bulletRow}>
+                        <View style={[styles.bulletDot, { backgroundColor: palette.link }]} />
+                        <AppText variant="body" selectable style={styles.bulletText}>
+                          {bullet}
+                        </AppText>
+                      </View>
+                    ))}
+                  </View>
+                ) : null}
+              </>
+            ) : null}
+          </View>
+        );
+      })}
 
       {document.links?.map((link, index) => (
         <AppPressable
-          key={link.url}
+          key={`${link.url}-${index}`}
           testID={index === 0 ? `legal-external-${document.id}` : `legal-external-${document.id}-${index}`}
           accessibilityRole="link"
           accessibilityLabel={`${link.label}. Abrir no navegador.`}
@@ -197,6 +219,17 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: space.sm,
+  },
+  sectionHeader: {
+    minHeight: layout.minTouchTarget,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+  },
+  sectionHeadingText: {
+    flex: 1,
+    minWidth: 0,
   },
   bullets: {
     gap: space.sm,

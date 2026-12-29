@@ -1,0 +1,58 @@
+env: load .env
+env: export CATALOG_VERSION EXPO_PUBLIC_HYMN_CDN_BASE_URL
+Using src/app as the root directory for Expo Router.
+React Compiler enabled
+Starting Metro Bundler
+
+Web Bundled 1902ms node_modules/expo-router/entry.js (3728 modules)
+
+› Assets (31):
+assets/audio/instruments/cello-c3.18400ceddaa11444c746dc1e99e77e46.wav (36KB)
+assets/audio/instruments/flute-c4.7af56eb759b0947835197319b35a3997.wav (36KB)
+assets/audio/instruments/flute-c5.084bfee4a79023467cc257d46e9204c9.wav (37KB)
+assets/audio/instruments/organ-c2.c1ccded2d7b1f1945b33d6c59b8789dd.wav (43KB)
+assets/audio/instruments/organ-c3.be2e5283a0b5db96afe4060b931c3107.wav (43KB)
+assets/audio/instruments/organ-c4.2c45a25b78ddf556e12beca56b1f0b23.wav (45KB)
+assets/audio/instruments/organ-c5.e8de6a2d7fa8172d0a64e159521be7fa.wav (43KB)
+assets/audio/instruments/organ-c6.e71051eb218783d6905846ecd1ff309c.wav (43KB)
+assets/audio/instruments/organ-c7.c507d0a7babdea70e72986b220243d69.wav (43KB)
+assets/audio/instruments/piano-c3.80e1b3e1f502809af48edc9ca1854da0.mp3 (14KB)
+assets/audio/instruments/piano-c5.ae5b297f8f4c56517ef72ddcf61da562.mp3 (14KB)
+assets/audio/instruments/trumpet-c5.18013b158f036daf48e00f1b5e04c8db.wav (37KB)
+assets/audio/instruments/violin-c4-vsco.861d60adc13da1463934f3f4b9fcaa8b.wav (38KB)
+node_modules/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png (9.5KB)
+node_modules/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png (469B)
+node_modules/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png (138B)
+node_modules/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png (188B)
+node_modules/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png (364B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png (653B)
+node_modules/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png (207B)
+node_modules/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png (4 variations | 425B)
+node_modules/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png (4 variations | 235B)
+node_modules/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png (928B)
+node_modules/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png (465B)
+node_modules/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png (4.8KB)
+
+› web bundles (15):
+_expo/static/js/web/__common-5ed8a9355e3be4c8b72d16f4f9cbfdc6.js (2.6MB)
+_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js (3.8KB)
+_expo/static/js/web/_layout-ec63d82e71bdadd384574e09800697a8.js (15KB)
+_expo/static/js/web/about-ca8830d139c7507eb810beec2e48fc6b.js (3.3KB)
+_expo/static/js/web/cookies-2804b5bc2fc62b35bc6918ed86c5582d.js (4.1KB)
+_expo/static/js/web/entry-d483c0637108a9972b73da4920b0f640.js (1.1MB)
+_expo/static/js/web/hymnals-56f2e6dc55d8b9233c8638435ee6b457.js (15KB)
+_expo/static/js/web/index-c54580ee26af637370d98882a11e5d5b.js (16KB)
+_expo/static/js/web/licenses-6e6d8327c64705b51b1e2d6a904bee29.js (3.3KB)
+_expo/static/js/web/metronome-e89dc4cccf2ebf862bed79bc2274fb8c.js (1MB)
+_expo/static/js/web/privacy-dc6669b4c3c2521af9bd184c89e31a45.js (3.4KB)
+_expo/static/js/web/settings-7b1b8d27d5708fc6ab6012ab455cabed.js (31KB)
+_expo/static/js/web/studio-e8b59e554b5b491f2dfb94049d2f3a52.js (210KB)
+_expo/static/js/web/terms-0103dd5427a47cdecc1e55c50edaf289.js (3.6KB)
+_expo/static/js/web/tuner-6d75712afca9feb9d4593b4a9e620525.js (24KB)
+
+› Files (3):
+favicon.ico (15KB)
+index.html (1.4KB)
+metadata.json (49B)
+
+Exported: /tmp/studio-engraving-web-final

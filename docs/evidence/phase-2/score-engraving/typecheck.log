@@ -1,0 +1,6 @@
+Typecheck    no type errors
+Took         4764ms
+
+Suggested next:
+  npx @expo/agent-cli smoke --android                 — The types are consistent, which is not the same as the project bundling and running: this builds the entry bundle, opens the app and reports where it stops.
+  npx @expo/agent-cli runtime:errors --fail-on-error  — Types and a bundle both being fine still says nothing about what the running app throws, which is the last of the three.

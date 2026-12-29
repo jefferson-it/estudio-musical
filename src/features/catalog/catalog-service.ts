@@ -60,14 +60,18 @@ export class CatalogService {
   private readonly root: string;
   private readonly downloads = new Map<string, Promise<string>>();
   private manifestRequest?: Promise<CatalogManifestResult>;
+  private readonly request: typeof fetch;
 
   constructor(
     private readonly config: CatalogConfig,
     runtime?: CatalogRuntime,
     cacheRoot?: string,
-    // O fetch nativo do navegador precisa ser chamado com Window como receptor.
-    private readonly request: typeof fetch = (...args) => globalThis.fetch(...args),
+    // O fetch nativo do navegador exige Window/globalThis como receptor, inclusive se injetado desvinculado.
+    request?: typeof fetch,
   ) {
+    this.request = request
+      ? request.bind(globalThis) as typeof fetch
+      : globalThis.fetch.bind(globalThis);
     this.runtime = runtime ?? createExpoCatalogRuntime();
     const urlBytes = Uint8Array.from(encodeURIComponent(config.baseUrl), char => char.charCodeAt(0));
     this.root = cacheRoot ?? getCatalogCacheRoot() + sha256(urlBytes) + '/';

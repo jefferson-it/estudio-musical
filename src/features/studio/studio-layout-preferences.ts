@@ -14,6 +14,8 @@ export type StudioLayoutPreferences = {
   sideKeyboardRatio: number;
   showNoteNames: boolean;
   visibleVoices: string[];
+  mutedVoices: string[];
+  orchestraMode: boolean;
   pageMode: 'single' | 'double';
   scoreZoom: number;
   octave: number;
@@ -33,6 +35,8 @@ export const DEFAULT_STUDIO_LAYOUT: StudioLayoutPreferences = {
   sideKeyboardRatio: 0.42,
   showNoteNames: true,
   visibleVoices: [],
+  mutedVoices: [],
+  orchestraMode: false,
   pageMode: 'single',
   scoreZoom: 1,
   octave: 2,
@@ -57,6 +61,8 @@ export async function loadStudioLayout(): Promise<StudioLayoutPreferences> {
       sideKeyboardRatio: typeof value.sideKeyboardRatio === 'number' ? Math.max(0.38, Math.min(0.48, value.sideKeyboardRatio)) : DEFAULT_STUDIO_LAYOUT.sideKeyboardRatio,
       showNoteNames: typeof value.showNoteNames === 'boolean' ? value.showNoteNames : true,
       visibleVoices: Array.isArray(value.visibleVoices) ? value.visibleVoices.filter((voice): voice is string => typeof voice === 'string') : [],
+      mutedVoices: Array.isArray(value.mutedVoices) ? value.mutedVoices.filter((voice): voice is string => typeof voice === 'string') : [],
+      orchestraMode: typeof value.orchestraMode === 'boolean' ? value.orchestraMode : false,
       pageMode: value.pageMode === 'double' ? 'double' : 'single',
       scoreZoom: typeof value.scoreZoom === 'number' ? Math.max(0.75, Math.min(1.5, value.scoreZoom)) : 1,
       octave: typeof value.octave === 'number' ? Math.max(1, Math.min(6, Math.round(value.octave))) : DEFAULT_STUDIO_LAYOUT.octave,

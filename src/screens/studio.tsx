@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BookOpen, ChevronLeft, ChevronRight, Home, Library, Pause, Play, Settings2, SkipBack } from 'lucide-react-native';
+import {
+  BookOpenIcon,
+  BooksIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  FilePdfIcon,
+  HouseIcon,
+  PauseIcon,
+  PlayIcon,
+  SkipBackIcon,
+  SlidersHorizontalIcon,
+  type Icon,
+} from 'phosphor-react-native';
 import { AppState, PanResponder, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 
@@ -23,7 +35,7 @@ import { parseMusicXml } from '@/features/musicxml/parser';
 import { useAppTheme } from '@/features/settings/settings-context';
 import { computerKeyForNote, pianoComputerKeys } from '@/features/studio/keyboard-shortcuts';
 import { midiNumber, pianoNotes } from '@/features/studio/piano-notes';
-import { MEASURES_PER_PAGE, scoreMeasureNumbers } from '@/features/studio/score-pages';
+import { scorePages } from '@/features/studio/score-pages';
 import { loadShelf, openShelfDocument, saveShelf, storeShelfDocument, type ShelfEntry } from '@/features/studio/shelf-storage';
 import { useStudio } from '@/features/studio/studio';
 import { DEFAULT_STUDIO_LAYOUT, KEYBOARD_MIN_HEIGHT, KEYBOARD_MAX_HEIGHT, loadStudioLayout, saveStudioLayout, type StudioLayoutPreferences } from '@/features/studio/studio-layout-preferences';
@@ -61,7 +73,7 @@ function errorMessage(cause: unknown, fallback: string) {
 export function StudioScreen() {
   const router = useRouter();
   const { palette } = useAppTheme();
-  const params = useLocalSearchParams<{ fileUri?: string; fileName?: string; source?: string; openLibrary?: string }>();
+  const params = useLocalSearchParams<{ fileUri?: string; fileName?: string; source?: string; openLibrary?: string; hymnalId?: string; hymnId?: string; openPdf?: string }>();
   const { width, height } = useWindowDimensions();
   const canSideLayout = width >= 1200 && width > height;
   const showComputerKeys = Platform.OS === 'web' && width >= 768;
@@ -78,6 +90,7 @@ export function StudioScreen() {
   const settingsBusy = useRef(false);
   const [manualPage, setManualPage] = useState<{ page: number; observedMeasure: number | null }>({ page: 0, observedMeasure: null });
   const [scoreWidth, setScoreWidth] = useState(0);
+  const [scoreHeight, setScoreHeight] = useState(0);
   const [workspaceHeight, setWorkspaceHeight] = useState(0);
   const [fileInfo, setFileInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,6 +100,7 @@ export function StudioScreen() {
   const [catalog, setCatalog] = useState<CatalogState | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(false);
+  const [catalogSelection, setCatalogSelection] = useState<{ id: string; title: string; hasPdf: boolean; number?: number; kind?: 'hymn' | 'chorus' } | null>(null);
   const [opening, setOpening] = useState(false);
   const [startingPlayback, setStartingPlayback] = useState(false);
   const playbackRequest = useRef(0);
@@ -98,18 +112,34 @@ export function StudioScreen() {
   const voices = useMemo(() => hino ? [...new Set(hino.voices.map((part) => part.voice))] : [], [hino]);
   const notes = useMemo(() => pianoNotes(preferences.octave, preferences.octaveCount), [preferences.octave, preferences.octaveCount]);
   const shortcutMap = useMemo(() => new Map(pianoComputerKeys(preferences.octave, preferences.octaveCount).map((item) => [(item.shift ? 'Shift+' : '') + item.code, item.note])), [preferences.octave, preferences.octaveCount]);
-  const measureNumbers = useMemo(() => hino ? scoreMeasureNumbers(hino) : [], [hino]);
-  const measuresPerSpread = MEASURES_PER_PAGE * (preferences.pageMode === 'double' ? 2 : 1);
-  const pageCount = Math.max(1, Math.ceil(measureNumbers.length / measuresPerSpread));
+  const scoreLayout = useMemo(() => hino ? scorePages(hino) : null, [hino]);
+  const pages = scoreLayout?.pages ?? [];
+  const pagesPerSpread = preferences.pageMode === 'double' ? 2 : 1;
+  const pageCount = Math.max(1, Math.ceil(pages.length / pagesPerSpread));
   const activeMeasure = playback.activePosition?.measure ?? null;
-  const activeIndex = activeMeasure === null ? -1 : measureNumbers.indexOf(activeMeasure);
+  const activeIndex = activeMeasure === null ? -1 : pages.findIndex(page => page.numbers.includes(activeMeasure));
   const scorePage = Math.min(pageCount - 1, activeIndex >= 0 && activeMeasure !== manualPage.observedMeasure
-    ? Math.floor(activeIndex / measuresPerSpread) : manualPage.page);
+    ? Math.floor(activeIndex / pagesPerSpread) : manualPage.page);
   const selectPage = (page: number) => setManualPage({ page, observedMeasure: activeMeasure });
+  const scoreScrollRef = useRef<import("react").ComponentRef<typeof ScrollView>>(null);
+  // Em paisagem compacta, o cabeçalho editorial continua na folha, mas o
+  // primeiro sistema fica visível de saída. O usuário pode rolar para o título.
+  useEffect(() => {
+    if (!scoreLayout || pdf || !scoreHeight || !scoreWidth) return;
+    const spreadWidth = Math.max(288, Math.min(800, (scoreWidth - 16 * (pagesPerSpread - 1)) / pagesPerSpread)) * preferences.scoreZoom;
+    const pageStart = scoreLayout.top + (scorePage === 0 ? 170 : 55);
+    const y = scoreHeight < 160 ? Math.max(0, pageStart * spreadWidth / scoreLayout.width - 22) : 0;
+    scoreScrollRef.current?.scrollTo({ y, animated: false });
+  }, [scoreLayout, pdf, scorePage, scoreHeight, scoreWidth, pagesPerSpread, preferences.scoreZoom]);
+
   const visibleVoices = useMemo(() => {
     const filtered = voices.filter((voice) => preferences.visibleVoices.includes(voice));
     return filtered.length ? filtered : voices;
   }, [preferences.visibleVoices, voices]);
+  const audibleVoices = useMemo(
+    () => voices.filter((voice) => !preferences.mutedVoices.includes(voice)),
+    [preferences.mutedVoices, voices],
+  );
   const sideLayout = canSideLayout && preferences.arrangement === 'side';
   const availableHeight = workspaceHeight || height - 70;
   const stackedLimit = width > height ? Math.floor(availableHeight * 0.51) : availableHeight - 80;
@@ -217,12 +247,12 @@ export function StudioScreen() {
   }, [preferences.playbackInstrument, ready, setPlaybackInstrument]);
   useEffect(() => {
     if (!ready) return;
-    setEnabledVoices(visibleVoices);
+    setEnabledVoices(audibleVoices);
     for (const voice of voices) {
       setVoiceInstrument(voice, preferences.voiceInstruments[voice]);
       setVoiceOctave(voice, preferences.voiceOctaves[voice] ?? 0);
     }
-  }, [preferences.voiceInstruments, preferences.voiceOctaves, ready, setEnabledVoices, setVoiceInstrument, setVoiceOctave, visibleVoices, voices]);
+  }, [audibleVoices, preferences.voiceInstruments, preferences.voiceOctaves, ready, setEnabledVoices, setVoiceInstrument, setVoiceOctave, voices]);
 
   useEffect(() => {
     dragLimits.current = { height: keyboardHeight, maximum: keyboardMax };
@@ -300,8 +330,8 @@ export function StudioScreen() {
       await Promise.all([...patches].map((id) => audioPort.prepareInstrument(id)));
       await persistPreferences(next, keyboardInstrument);
       if (keyboardInstrument !== instrument) await audioPort.setInstrument(keyboardInstrument);
-      const oldAnchor = scorePage * measuresPerSpread;
-      const nextPerSpread = MEASURES_PER_PAGE * (next.pageMode === 'double' ? 2 : 1);
+      const oldAnchor = scorePage * pagesPerSpread;
+      const nextPerSpread = next.pageMode === 'double' ? 2 : 1;
       selectPage(Math.floor(oldAnchor / nextPerSpread));
       prefsRef.current = next;
       setPreferences(next);
@@ -347,8 +377,13 @@ export function StudioScreen() {
   const showScore = useCallback((parsed: Hymn, name: string) => {
     playbackRequest.current += 1;
     setStartingPlayback(false);
-    loadHymn(parsed);
+    const fallbackTitle = name.replace(/\.(mxl|musicxml|xml)$/i, '').replace(/[-_]+/g, ' ').trim();
+    const resolved = parsed.title && parsed.title !== 'Partitura sem título'
+      ? parsed
+      : { ...parsed, title: fallbackTitle || 'Partitura' };
+    loadHymn(resolved);
     setPdf(null);
+    setCatalogSelection(null);
     setFileInfo(name);
     setManualPage({ page: 0, observedMeasure: null });
     setError(null);
@@ -357,12 +392,11 @@ export function StudioScreen() {
   const showPdf = useCallback((selection: PdfSelection, name: string) => {
     playbackRequest.current += 1;
     setStartingPlayback(false);
-    pause();
     setPdf(selection);
     setFileInfo(name);
     setError(null);
     setPopup(null);
-  }, [pause]);
+  }, []);
   useEffect(() => () => {
     if (pdf?.revoke) URL.revokeObjectURL(pdf.uri);
   }, [pdf]);
@@ -449,19 +483,59 @@ export function StudioScreen() {
   const openCatalogScore = (id: string, title: string) => openFile(async () => {
     if (!catalog) return;
     const service = getCatalogService();
+    const item = catalog.manifest.hymns.find((hymn) => hymn.id === id);
+    if (!item) throw new Error('Peça não encontrada no hinário selecionado.');
     const [bytes, interpretation] = await Promise.all([
       service.readHymnScore(catalog.manifest, id),
       service.loadHymnInterpretation(catalog.manifest, id),
     ]);
     const parsed = parseMxl(bytes.slice().buffer, { source: `catálogo ${catalog.manifest.version}/${id}/score.mxl` });
-    showScore(applyMaestroInterpretation(parsed, interpretation, id), title);
+    showScore({ ...applyMaestroInterpretation(parsed, interpretation, id), title, number: item.number }, title);
+    setCatalogSelection({ id, title, hasPdf: !!item.pdf, number: item.number, kind: item.kind });
   });
   const openCatalogPdf = (id: string, title: string, book: boolean) => openFile(async () => {
     if (!catalog) return;
     const service = getCatalogService();
     const uri = await (book ? service.downloadBookPdf(catalog.manifest, id) : service.downloadHymnPdf(catalog.manifest, id));
+    if (book || catalogSelection?.id !== id) setCatalogSelection(null);
     showPdf({ uri, revoke: Platform.OS === 'web' && uri.startsWith('blob:') }, title);
   });
+
+  useEffect(() => {
+    if (!params.hymnalId || !params.hymnId) return;
+    const routeToken = `catalog:${params.hymnalId}:${params.hymnId}:${params.openPdf === '1' ? 'pdf' : 'score'}`;
+    if (lastRouteSource.current === routeToken) return;
+    lastRouteSource.current = routeToken;
+    let active = true;
+    void openFile(async () => {
+      const state = await getCatalogService().fetchManifestResult();
+      if (!active) return;
+      setCatalog(state);
+      const edition = state.manifest.hymnals?.find((item) => item.id === params.hymnalId);
+      const item = state.manifest.hymns.find((hymn) => hymn.id === params.hymnId && hymn.hymnalId === params.hymnalId);
+      if (!edition || !item) throw new Error('Hino não pertence ao hinário selecionado.');
+      const service = getCatalogService();
+      const [bytes, interpretation] = await Promise.all([
+        service.readHymnScore(state.manifest, item.id),
+        service.loadHymnInterpretation(state.manifest, item.id),
+      ]);
+      if (!active) return;
+      const parsed = parseMxl(bytes.slice().buffer, { source: `catálogo ${state.manifest.version}/${edition.id}/${item.id}/score.mxl` });
+      showScore({ ...applyMaestroInterpretation(parsed, interpretation, item.id), title: item.title, number: item.number }, item.title);
+      setCatalogSelection({ id: item.id, title: item.title, hasPdf: !!item.pdf, number: item.number, kind: item.kind });
+      if (params.openPdf === '1' && item.pdf) {
+        const uri = await service.downloadHymnPdf(state.manifest, item.id);
+        if (!active) return;
+        showPdf({ uri, revoke: Platform.OS === 'web' && uri.startsWith('blob:') }, `${item.title} — PDF`);
+      }
+    });
+    return () => { active = false; };
+  }, [openFile, params.hymnalId, params.hymnId, params.openPdf, showPdf, showScore]);
+
+  const scoreNumber = catalogSelection?.number ?? hino?.number;
+  const scoreHeading = pdf ? fileInfo ?? 'PDF' : hino
+    ? `${scoreNumber ? `${catalogSelection?.kind === 'chorus' ? 'Coro' : 'Hino'} ${scoreNumber} · ` : ''}${hino.title}`
+    : 'Estúdio Musical';
 
   const togglePlayback = async () => {
     if (playback.isPlaying) {
@@ -470,7 +544,7 @@ export function StudioScreen() {
     }
     const request = ++playbackRequest.current;
     const instruments = new Set([preferences.playbackInstrument]);
-    for (const voice of visibleVoices) {
+    for (const voice of audibleVoices) {
       const override = preferences.voiceInstruments[voice];
       if (override) instruments.add(override);
     }
@@ -478,7 +552,12 @@ export function StudioScreen() {
     try {
       await audioPort.unlock();
       await Promise.all([...instruments].map((id) => audioPort.prepareInstrument(id)));
-      if (playbackRequest.current === request) play();
+      if (playbackRequest.current === request) {
+        // Reaplica o conjunto audível no próprio gesto de Play. Não depende do
+        // ciclo posterior do useEffect para impedir que uma voz mutada vaze.
+        setEnabledVoices(audibleVoices);
+        play();
+      }
     } catch (cause) {
       if (playbackRequest.current === request) setError(errorMessage(cause, 'Não foi possível preparar a reprodução.'));
     } finally {
@@ -489,12 +568,16 @@ export function StudioScreen() {
   return (
     <Screen testID="studio-screen" wide shell={false} scroll={false} contentStyle={styles.screen}>
       <View style={styles.toolbar}>
-        <ToolButton testID="studio-home" label="Voltar ao início" icon={Home} onPress={() => router.replace('/')}/>
-        <ToolButton testID="studio-open-library" label="Abrir estante de partituras" icon={Library} onPress={openLibrary} text={width >= 470 ? 'Estante' : undefined}/>
-        <ToolButton testID="studio-open-settings" label="Configurações do Estúdio" icon={Settings2} disabled={!ready} onPress={openSettings} text={width >= 470 ? 'Configurar' : undefined}/>
+        <ToolButton testID="studio-home" label="Voltar ao início" icon={HouseIcon} onPress={() => router.replace('/')}/>
+        <ToolButton testID="studio-open-library" label="Abrir estante de partituras" icon={BooksIcon} onPress={openLibrary} text={width >= 470 ? 'Estante' : undefined}/>
+        <ToolButton testID="studio-open-settings" label="Configurações do Estúdio" icon={SlidersHorizontalIcon} disabled={!ready} onPress={openSettings} text={width >= 470 ? 'Configurar' : undefined}/>
+        {catalogSelection?.hasPdf && hino && !pdf ? <ToolButton testID="studio-open-selected-hymn-pdf" label="Abrir PDF deste hino" icon={FilePdfIcon}
+          disabled={opening} onPress={() => { void openCatalogPdf(catalogSelection.id, catalogSelection.title, false); }} text={width >= 900 ? 'PDF do hino' : undefined}/> : null}
+        {catalogSelection?.hasPdf && hino && pdf ? <ToolButton testID="studio-return-to-selected-score" label="Voltar à partitura" icon={BookOpenIcon}
+          onPress={() => setPdf(null)} text={width >= 900 ? 'Partitura' : undefined}/> : null}
         <View style={styles.transport}>
-          <ToolButton testID="studio-go-to-start" label="Voltar ao começo" icon={SkipBack} disabled={!hino || !!pdf} onPress={() => { playbackRequest.current += 1; setStartingPlayback(false); goToStart(); selectPage(0); }}/>
-          <ToolButton testID="studio-play-toggle" label={playback.isPlaying ? 'Pausar reprodução' : 'Tocar partitura'} icon={playback.isPlaying ? Pause : Play} primary disabled={!ready || !hino || !!pdf || startingPlayback} onPress={() => { void togglePlayback(); }}/>
+          <ToolButton testID="studio-go-to-start" label="Voltar ao começo" icon={SkipBackIcon} disabled={!hino} onPress={() => { playbackRequest.current += 1; setStartingPlayback(false); goToStart(); selectPage(0); }}/>
+          <ToolButton testID="studio-play-toggle" label={playback.isPlaying ? 'Pausar reprodução' : 'Tocar partitura'} icon={playback.isPlaying ? PauseIcon : PlayIcon} primary disabled={!ready || !hino || startingPlayback} onPress={() => { void togglePlayback(); }}/>
         </View>
       </View>
 
@@ -502,29 +585,30 @@ export function StudioScreen() {
         <View testID="studio-score-panel" style={[styles.scorePanel, { borderColor: palette.borderMuted, backgroundColor: palette.scoreSurface }]}>
           <View style={styles.scoreHeader}>
             <View style={styles.scoreTitle}>
-              <AppText variant="label" numberOfLines={1} color={palette.scoreText}>{pdf ? fileInfo ?? 'PDF' : hino?.title ?? 'Partitura'}</AppText>
+              <AppText variant="label" numberOfLines={2} color={palette.scoreText}>{scoreHeading}</AppText>
             </View>
             {hino && !pdf ? <View style={styles.transport}>
-              <ToolButton testID="studio-page-previous" label="Página anterior" icon={ChevronLeft} disabled={scorePage === 0} onPress={() => selectPage(Math.max(0, scorePage - 1))}/>
+              <ToolButton testID="studio-page-previous" label="Página anterior" icon={CaretLeftIcon} disabled={scorePage === 0} onPress={() => selectPage(Math.max(0, scorePage - 1))}/>
               <AppText variant="caption" color={palette.scoreMuted}>{Math.min(scorePage + 1, pageCount)}/{pageCount}</AppText>
-              <ToolButton testID="studio-page-next" label="Próxima página" icon={ChevronRight} disabled={scorePage >= pageCount - 1} onPress={() => selectPage(Math.min(pageCount - 1, scorePage + 1))}/>
+              <ToolButton testID="studio-page-next" label="Próxima página" icon={CaretRightIcon} disabled={scorePage >= pageCount - 1} onPress={() => selectPage(Math.min(pageCount - 1, scorePage + 1))}/>
             </View> : null}
           </View>
           {startingPlayback ? <AppText variant="caption" color={palette.scoreMuted}>Preparando timbres…</AppText> : null}
           {error || playback.error || audioError ? <AppText accessibilityRole="alert" variant="caption" color={palette.error} numberOfLines={2}>{error ?? playback.error ?? audioError}</AppText> : null}
-          {playback.warnings.length && !pdf ? <AppText variant="caption" color={palette.scoreMuted} selectable numberOfLines={2}>{playback.warnings.join(' · ')}</AppText> : null}
-          <View style={styles.scoreViewport} onLayout={(event) => setScoreWidth(event.nativeEvent.layout.width)}>
+          <View style={styles.scoreViewport} onLayout={(event) => { setScoreWidth(event.nativeEvent.layout.width); setScoreHeight(event.nativeEvent.layout.height); }}>
             {pdf ? <StudioPdfPreview key={pdf.uri} uri={pdf.uri} name={fileInfo ?? 'PDF'} width={scoreWidth} zoom={preferences.scoreZoom} pageMode={preferences.pageMode}/> : hino ? (
-              <ScrollView style={styles.scroll} contentContainerStyle={styles.verticalScore} nestedScrollEnabled>
+              <ScrollView ref={scoreScrollRef} style={styles.scroll} contentContainerStyle={styles.verticalScore} nestedScrollEnabled>
                 <ScrollView horizontal nestedScrollEnabled contentContainerStyle={styles.horizontalScore}>
                   <MusicStaff hymn={hino} transposition={0} activePosition={playback.activePosition} divisions={hino.divisions}
-                    availableWidth={Math.max(200, scoreWidth || width - 24)} zoom={preferences.scoreZoom} pageIndex={Math.min(scorePage, pageCount - 1)}
-                    pageMode={preferences.pageMode} visibleVoices={visibleVoices}/>
+                    availableWidth={Math.max(200, scoreWidth || width - 24)} availableHeight={scoreHeight} zoom={preferences.scoreZoom} pageIndex={Math.min(scorePage, pageCount - 1)}
+                    pageMode={preferences.pageMode} visibleVoices={visibleVoices}
+                    orchestraMode={preferences.orchestraMode} voiceInstruments={preferences.voiceInstruments}
+                    defaultInstrument={preferences.playbackInstrument}/>
                 </ScrollView>
               </ScrollView>
             ) : (
               <AppPressable testID="studio-empty-score-open-library" accessibilityRole="button" onPress={openLibrary} style={({ pressed }) => [styles.emptyScore, { opacity: pressed ? 0.8 : 1 }]}>
-                <BookOpen size={34} color={palette.actionPrimary}/>
+                <BookOpenIcon size={34} color={palette.actionPrimary} weight="regular"/>
                 <AppText variant="bodyStrong" color={palette.scoreText} center>Abrir estante de partituras</AppText>
               </AppPressable>
             )}
@@ -561,7 +645,8 @@ export function StudioScreen() {
         items={shelfItems} error={error} opening={opening} catalog={catalog?.manifest ?? null} catalogLoading={catalogLoading}
         catalogOffline={catalog?.offline ?? false} catalogError={catalogError} onRefresh={() => { void refreshCatalog(); }}
         onOpenCatalogScore={(id, title) => { void openCatalogScore(id, title); }}
-        onOpenCatalogPdf={(id, title, book) => { void openCatalogPdf(id, title, book); }}/>
+        onOpenCatalogPdf={(id, title, book) => { void openCatalogPdf(id, title, book); }}
+        selectedHymnId={catalogSelection?.id ?? null}/>
       {popup === 'settings' ? <StudioSettingsPopup visible value={draft} canSideLayout={canSideLayout} voices={voices}
         pending={hasChanges} saving={saving} error={settingsError} onChange={(patch) => setDraft((current) => ({ ...current, ...patch }))}
         onClose={closeSettings} onConfirm={() => { void confirmSettings(); }}/> : null}
@@ -570,7 +655,7 @@ export function StudioScreen() {
 }
 
 function ToolButton({ icon: Icon, label, testID, text, primary, disabled, onPress }: {
-  icon: typeof Play;
+  icon: Icon;
   label: string;
   testID: string;
   text?: string;

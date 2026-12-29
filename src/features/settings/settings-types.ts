@@ -63,7 +63,7 @@ export function sanitizeSettings(value: unknown): AppSettings {
       : DEFAULT_SETTINGS.themePreference,
     themeId: THEME_PRESETS.some(({ value }) => value === candidate.themeId) ? candidate.themeId as ThemeId : 'classic',
     customTheme: validCustom && !themeContrastIssues(custom as ThemeColors).length ? custom as ThemeColors : DEFAULT_SETTINGS.customTheme,
-    goldKeys: candidate.goldKeys === true,
+    goldKeys: candidate.goldKeys === true || candidate.themeId === 'gold',
     textSize: TEXT_SIZE_VALUES.includes(candidate.textSize as TextSizePreference)
       ? candidate.textSize as TextSizePreference
       : DEFAULT_SETTINGS.textSize,

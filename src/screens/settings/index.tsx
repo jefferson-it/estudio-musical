@@ -1,13 +1,13 @@
 import { useRouter } from 'expo-router';
 import {
-  ArrowLeft,
-  CircleAlert,
-  Cookie,
-  ExternalLink,
-  Info,
-  Scale,
-  ShieldCheck,
-} from 'lucide-react-native';
+  ArrowLeftIcon,
+  ArrowSquareOutIcon,
+  CookieIcon,
+  InfoIcon,
+  ScalesIcon,
+  ShieldCheckIcon,
+  WarningCircleIcon,
+} from 'phosphor-react-native';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -43,7 +43,7 @@ export function SettingsScreen() {
       <View style={desktopLayout ? styles.desktopHeading : styles.heading}>
         {desktopLayout ? (
           <AppPressable testID="settings-back" accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} style={({ pressed }) => [styles.back, { backgroundColor: palette.surface, borderColor: palette.border, opacity: pressed ? 0.75 : 1 }]}>
-            <ArrowLeft size={18} color={palette.text} />
+            <ArrowLeftIcon size={18} color={palette.text} weight="regular" />
             <AppText variant="button">Voltar</AppText>
           </AppPressable>
         ) : null}
@@ -65,7 +65,7 @@ export function SettingsScreen() {
               borderWidth: palette.borderWidth,
             },
           ]}>
-          <CircleAlert size={20} color={palette.dangerFg} strokeWidth={2.4} />
+          <WarningCircleIcon size={20} color={palette.dangerFg} weight="regular" />
           <AppText variant="caption" color={palette.dangerFg} style={styles.errorText}>
             {storageError}
           </AppText>
@@ -154,7 +154,7 @@ export function SettingsScreen() {
             testID="settings-link-privacy"
             title="Política de Privacidade"
             subtitle={`Versão ${LEGAL_VERSION_LABEL}`}
-            icon={ShieldCheck}
+            icon={ShieldCheckIcon}
             onPress={() => router.push('/legal/privacy')}
           />
           <Divider color={palette.borderMuted} />
@@ -162,7 +162,7 @@ export function SettingsScreen() {
             testID="settings-link-cookies"
             title="Política de Cookies"
             subtitle="Inclui o planejamento para anúncios futuros"
-            icon={Cookie}
+            icon={CookieIcon}
             onPress={() => router.push('/legal/cookies')}
           />
         </View>
@@ -183,7 +183,7 @@ export function SettingsScreen() {
             testID="settings-link-about"
             title="Sobre e créditos"
             subtitle="GuaraTech, Leo, Otavio Andre Campos e Jefferson"
-            icon={Info}
+            icon={InfoIcon}
             onPress={() => router.push('/legal/about')}
           />
           <Divider color={palette.borderMuted} />
@@ -191,7 +191,7 @@ export function SettingsScreen() {
             testID="settings-link-licenses"
             title="Licenças de terceiros"
             subtitle="Componentes de código aberto usados nesta fase"
-            icon={Scale}
+            icon={ScalesIcon}
             onPress={() => router.push('/legal/licenses')}
           />
           <Divider color={palette.borderMuted} />
@@ -199,7 +199,7 @@ export function SettingsScreen() {
             testID="settings-link-site"
             title="Site do projeto"
             subtitle={SITE_LABEL}
-            icon={ExternalLink}
+            icon={ArrowSquareOutIcon}
             external
             onPress={() => {
               void openExternalUrl(SITE_URL);

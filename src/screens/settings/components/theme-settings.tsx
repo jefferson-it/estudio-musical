@@ -1,5 +1,11 @@
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react-native';
 import { useState } from 'react';
+import {
+  ArrowCounterClockwiseIcon,
+  CaretDownIcon,
+  CaretUpIcon,
+  CheckCircleIcon,
+  WarningCircleIcon,
+} from 'phosphor-react-native';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -8,24 +14,32 @@ import { SettingSegmented } from '@/components/setting-segmented';
 import { SettingSwitch } from '@/components/setting-switch';
 import { useAppTheme } from '@/features/settings/settings-context';
 import { DEFAULT_SETTINGS, THEME_OPTIONS, THEME_PRESETS, themeChoice, type ThemeChoice } from '@/features/settings/settings-types';
-import { radius, space, layout, type ThemeColors } from '@/theme/tokens';
+import { paletteFor, radius, space, layout, type ThemeColors } from '@/theme/tokens';
 
-const COLOR_FIELDS: readonly { key: keyof ThemeColors; label: string }[] = [
-  { key: 'background', label: 'Fundo' },
-  { key: 'surface', label: 'Superfície' },
-  { key: 'text', label: 'Texto' },
-  { key: 'primary', label: 'Cor principal' },
+const COLOR_FIELDS: readonly { key: keyof ThemeColors; label: string; hint: string }[] = [
+  { key: 'background', label: 'Fundo', hint: 'Plano geral das telas' },
+  { key: 'surface', label: 'Superfície', hint: 'Painéis, popups e áreas elevadas' },
+  { key: 'text', label: 'Texto', hint: 'Texto principal e conteúdo' },
+  { key: 'primary', label: 'Principal', hint: 'Ações, seleção e destaques' },
 ];
 
 export function ThemeSettings() {
-  const { palette, settings, themePreview, setThemePreview, updateSettings } = useAppTheme();
+  const { palette, scheme, settings, themePreview, previewIssues, setThemePreview } = useAppTheme();
   const [expanded, setExpanded] = useState(false);
   const current = themeChoice(settings);
   const draft = themePreview ?? current;
-  const currentLabel = THEME_PRESETS.find(({ value }) => value === current.themeId)?.label;
+  const currentLabel = THEME_PRESETS.find(({ value }) => value === draft.themeId)?.label ?? 'Clássico';
+  const modeLabel = THEME_OPTIONS.find(({ value }) => value === draft.themePreference)?.label ?? 'Sistema';
+  const hasPending = !!themePreview;
+
   const change = (patch: Partial<ThemeChoice>) => {
     const next = { ...draft, ...patch };
     setThemePreview(JSON.stringify(next) === JSON.stringify(current) ? null : next);
+  };
+
+  const resetToDefault = () => {
+    const defaults = themeChoice(DEFAULT_SETTINGS);
+    setThemePreview(JSON.stringify(defaults) === JSON.stringify(current) ? null : defaults);
   };
 
   return (
@@ -35,57 +49,127 @@ export function ThemeSettings() {
         accessibilityRole="button"
         accessibilityState={{ expanded }}
         onPress={() => setExpanded((value) => !value)}
-        style={({ pressed }) => [styles.toggle, { backgroundColor: palette.surfaceMuted, opacity: pressed ? 0.8 : 1 }]}>
-        <AppText variant="label">{currentLabel}</AppText>
-        {expanded ? <ChevronUp size={20} color={palette.text} /> : <ChevronDown size={20} color={palette.text} />}
+        style={({ pressed, hovered }) => [
+          styles.toggle,
+          { backgroundColor: pressed ? palette.surfaceAccent : hovered ? palette.surfaceMuted : 'transparent',
+            borderColor: palette.borderMuted },
+        ]}>
+        <View style={styles.toggleCopy}>
+          <View style={styles.toggleHeading}>
+            <AppText variant="label">Temas e cores</AppText>
+            {hasPending ? <View style={[styles.pendingDot, { backgroundColor: palette.accent }]} /> : null}
+          </View>
+          <AppText variant="small" color={palette.textMuted}>
+            {hasPending ? 'Prévia' : 'Atual'}: {modeLabel} · {currentLabel}
+          </AppText>
+        </View>
+        {expanded ? <CaretUpIcon size={20} color={palette.text} weight="regular" /> : <CaretDownIcon size={20} color={palette.text} weight="regular" />}
       </AppPressable>
+
       {expanded ? (
         <>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Temas" style={styles.presets}>
-            {THEME_PRESETS.map(({ value, label }) => (
-              <AppPressable key={value} accessibilityRole="radio" accessibilityState={{ checked: draft.themeId === value }}
-                onPress={() => change({ themeId: value })}
-                style={({ pressed }) => [styles.option, {
-                  backgroundColor: draft.themeId === value ? palette.actionPrimary : palette.surface,
-                  borderColor: palette.border, opacity: pressed ? 0.78 : 1,
-                }]}>
-                <AppText variant="button" color={draft.themeId === value ? palette.actionPrimaryText : palette.text}>{label}</AppText>
-              </AppPressable>
-            ))}
+          <View style={styles.presetGrid} accessibilityRole="radiogroup" accessibilityLabel="Temas disponíveis">
+            {THEME_PRESETS.map(({ value, label }) => {
+              const selected = draft.themeId === value;
+              const previewPalette = value === 'custom'
+                ? null
+                : paletteFor(scheme, false, value, draft.customTheme, value === 'gold');
+              const swatch = value === 'custom' ? draft.customTheme.primary : previewPalette?.actionPrimary ?? palette.actionPrimary;
+              const swatchSoft = value === 'custom' ? draft.customTheme.surface : previewPalette?.surfaceAccent ?? palette.surfaceAccent;
+              return (
+                <AppPressable key={value} testID={`theme-option-${value}`} accessibilityRole="radio"
+                  accessibilityState={{ checked: selected }} accessibilityLabel={`Tema ${label}`}
+                  onPress={() => change({ themeId: value, ...(value === 'gold' ? { goldKeys: true } : {}) })}
+                  style={({ pressed, hovered }) => [
+                    styles.option,
+                    { backgroundColor: selected ? palette.surfaceAccent : pressed || hovered ? palette.surfaceMuted : palette.surface,
+                      borderColor: selected ? palette.actionPrimary : palette.borderMuted,
+                      opacity: pressed ? 0.78 : 1 },
+                  ]}>
+                  <View style={styles.optionTop}>
+                    <View style={[styles.swatch, { backgroundColor: swatch }]} />
+                    <View style={[styles.swatchSoft, { backgroundColor: swatchSoft, borderColor: palette.borderMuted }]} />
+                    {selected ? <CheckCircleIcon size={16} color={palette.actionPrimary} weight="fill" /> : null}
+                  </View>
+                  <AppText variant="small" numberOfLines={1} color={selected ? palette.actionPrimary : palette.text}>{label}</AppText>
+                </AppPressable>
+              );
+            })}
           </View>
-          <SettingSegmented label="Aparência" options={THEME_OPTIONS} value={draft.themePreference}
-            onChange={(themePreference) => change({ themePreference })} testIDPrefix="theme-mode" />
+
+          <View style={styles.modeBlock}>
+            <AppText variant="label">Aparência</AppText>
+            <SettingSegmented label="Aparência" options={THEME_OPTIONS} value={draft.themePreference}
+              onChange={(themePreference) => change({ themePreference })} testIDPrefix="theme-mode" />
+          </View>
+
           {draft.themeId === 'custom' ? (
-            <View style={styles.presets}>
-              {COLOR_FIELDS.map(({ key, label }) => (
-                <View key={key} style={styles.field}>
-                  <AppText variant="label">{label}</AppText>
-                  <TextInput
-                    accessibilityLabel={label}
-                    autoCapitalize="characters"
-                    autoCorrect={false}
-                    spellCheck={false}
-                    maxLength={7}
-                    value={draft.customTheme[key]}
-                    onChangeText={(color) => change({ customTheme: { ...draft.customTheme, [key]: color } })}
-                    style={[styles.input, { color: palette.text, borderColor: palette.border }]}
-                  />
+            <View style={styles.customBlock}>
+              <View style={styles.customHeading}>
+                <AppText variant="label">Paleta personalizada</AppText>
+                <AppText variant="small" color={palette.textMuted}>Use valores hexadecimais #RRGGBB.</AppText>
+              </View>
+              <View style={styles.colorFields}>
+                {COLOR_FIELDS.map(({ key, label, hint }) => (
+                  <View key={key} style={styles.field}>
+                    <View style={styles.fieldCopy}>
+                      <AppText variant="label">{label}</AppText>
+                      <AppText variant="small" color={palette.textMuted}>{hint}</AppText>
+                    </View>
+                    <TextInput
+                      testID={`theme-color-${key}`}
+                      accessibilityLabel={label}
+                      autoCapitalize="characters"
+                      autoCorrect={false}
+                      spellCheck={false}
+                      maxLength={7}
+                      value={draft.customTheme[key]}
+                      onChangeText={(color) => change({ customTheme: { ...draft.customTheme, [key]: color } })}
+                      style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surfaceMuted }]}
+                    />
+                  </View>
+                ))}
+              </View>
+              {previewIssues.length ? (
+                <View style={[styles.warning, { backgroundColor: palette.warningBg }]}>
+                  <WarningCircleIcon size={20} color={palette.warningFg} weight="regular" />
+                  <View style={styles.warningCopy}>
+                    <AppText variant="label" color={palette.warningFg}>Contraste abaixo do padrão WCAG AA</AppText>
+                    {previewIssues.map((issue) => <AppText key={issue} variant="small" color={palette.warningFg}>{issue}</AppText>)}
+                    <AppText variant="small" color={palette.warningFg}>Ajuste as cores para habilitar Confirmar.</AppText>
+                  </View>
                 </View>
-              ))}
+              ) : (
+                <View style={[styles.valid, { backgroundColor: palette.surfaceAccent }]}>
+                  <CheckCircleIcon size={18} color={palette.actionPrimary} weight="fill" />
+                  <AppText variant="small" color={palette.text}>Contraste mínimo atendido para texto e elementos de interface.</AppText>
+                </View>
+              )}
             </View>
           ) : null}
-          <SettingSwitch testID="theme-gold-keys" label="Teclas pretas douradas"
-            description="Cor das teclas sustenidas e bemóis no teclado do Estúdio."
+
+          <SettingSwitch
+            testID="theme-gold-keys"
+            label="Teclas pretas douradas"
+            description={draft.themeId === 'gold' ? 'Ativado automaticamente no tema Dourado.' : 'Usa dourado nas teclas sustenidas e bemóis do teclado.'}
             value={draft.goldKeys || draft.themeId === 'gold'}
-            onValueChange={(goldKeys) => change({ goldKeys, themeId: draft.themeId === 'gold' ? 'classic' : draft.themeId })}
+            disabled={draft.themeId === 'gold'}
+            onValueChange={(goldKeys) => change({ goldKeys })}
           />
-          <AppPressable accessibilityRole="button" onPress={() => {
-            setThemePreview(null);
-            updateSettings(themeChoice(DEFAULT_SETTINGS));
-          }} style={() => [styles.reset, { backgroundColor: palette.surfaceMuted }]}>
-            <RotateCcw size={18} color={palette.text} />
-            <AppText variant="button">Voltar ao padrão</AppText>
-          </AppPressable>
+
+          <View style={styles.resetRow}>
+            <AppText variant="small" color={palette.textMuted}>
+              A prévia atualiza o aplicativo inteiro. Só Confirmar salva a alteração.
+            </AppText>
+            <AppPressable testID="theme-reset-default" accessibilityRole="button" onPress={resetToDefault}
+              style={({ pressed, hovered }) => [
+                styles.reset,
+                { backgroundColor: pressed ? palette.surfaceAccent : hovered ? palette.surfaceMuted : 'transparent' },
+              ]}>
+              <ArrowCounterClockwiseIcon size={17} color={palette.textMuted} weight="regular" />
+              <AppText variant="caption" color={palette.text}>Voltar ao padrão</AppText>
+            </AppPressable>
+          </View>
         </>
       ) : null}
     </View>
@@ -94,13 +178,32 @@ export function ThemeSettings() {
 
 const styles = StyleSheet.create({
   wrap: { gap: space.md },
-  toggle: { minHeight: layout.minTouchTarget, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: space.md, paddingVertical: space.sm, borderRadius: radius.md },
-  presets: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  option: { minHeight: layout.minTouchTarget, borderRadius: radius.md, borderWidth: 1,
-    paddingHorizontal: space.md, alignItems: 'center', justifyContent: 'center' },
-  field: { flexGrow: 1, minWidth: 120, gap: space.xs },
-  input: { borderWidth: 1, minHeight: layout.minTouchTarget, borderRadius: radius.md, paddingHorizontal: space.sm },
-  reset: { minHeight: layout.minTouchTarget, borderRadius: radius.md, flexDirection: 'row', alignItems: 'center',
-    alignSelf: 'flex-start', paddingHorizontal: space.md, gap: space.xs },
+  toggle: {
+    minHeight: layout.minTouchTarget, flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'space-between', paddingHorizontal: space.md, paddingVertical: space.sm,
+    borderRadius: radius.md, borderWidth: 1,
+  },
+  toggleCopy: { flex: 1, gap: 2 },
+  toggleHeading: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  pendingDot: { width: 7, height: 7, borderRadius: radius.pill },
+  presetGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  option: {
+    flexGrow: 1, flexBasis: '22%', minWidth: 104, minHeight: 70, gap: space.xs,
+    borderRadius: radius.md, borderWidth: 1, padding: space.sm, justifyContent: 'center',
+  },
+  optionTop: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  swatch: { width: 18, height: 18, borderRadius: radius.pill },
+  swatchSoft: { width: 30, height: 18, borderRadius: radius.sm, borderWidth: 1 },
+  modeBlock: { gap: space.sm },
+  customBlock: { gap: space.sm },
+  customHeading: { gap: 2 },
+  colorFields: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  field: { flexGrow: 1, flexBasis: '46%', minWidth: 136, flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  fieldCopy: { flex: 1, minWidth: 0, gap: 1 },
+  input: { width: 88, minHeight: layout.minTouchTarget, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.xs, fontFamily: 'Manrope_500Medium', fontSize: 12 },
+  warning: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, padding: space.md, borderRadius: radius.md },
+  warningCopy: { flex: 1, gap: space.xs },
+  valid: { flexDirection: 'row', alignItems: 'center', gap: space.xs, padding: space.sm, borderRadius: radius.md },
+  resetRow: { gap: space.sm },
+  reset: { minHeight: layout.minTouchTarget, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: space.sm, gap: space.xs, borderRadius: radius.md },
 });

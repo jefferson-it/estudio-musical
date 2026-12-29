@@ -108,26 +108,48 @@ export function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 const presetAccents = {
-  ita: { light: '#176546', dark: '#7BD4A9' },
+  classic: { light: '#246B55', dark: '#79C9A9' },
+  gold: { light: '#805B12', dark: '#DDBB65' },
+  ita: { light: '#176546', dark: '#78CFA8' },
   ocean: { light: '#005B80', dark: '#83D8F1' },
-  violet: { light: '#634299', dark: '#D5B7FC' },
-  forest: { light: '#3B5C29', dark: '#BBDB9F' },
-  rose: { light: '#8A305C', dark: '#F4ACCB' },
+  violet: { light: '#5A3B88', dark: '#C5A3F1' },
+  forest: { light: '#355A2C', dark: '#A7CC87' },
+  rose: { light: '#8A305C', dark: '#E7A0C2' },
+} as const;
+
+const presetAccentsSoft = {
+  classic: { light: '#DCEFE6', dark: '#203C30' },
+  gold: { light: '#F5EBD1', dark: '#41351E' },
+  ita: { light: '#E4F1E8', dark: '#203A2D' },
+  ocean: { light: '#E1F0F6', dark: '#193541' },
+  violet: { light: '#EEE7F7', dark: '#332745' },
+  forest: { light: '#E8F0E2', dark: '#2B3823' },
+  rose: { light: '#F5E5EC', dark: '#402936' },
+} as const;
+
+const presetAccentSecondary = {
+  classic: { light: '#58675F', dark: '#B4C2B8' },
+  gold: { light: '#9A6A13', dark: '#E4BE69' },
+  ita: { light: '#A36B0C', dark: '#EDBC55' },
+  ocean: { light: '#29758F', dark: '#8CCFE2' },
+  violet: { light: '#75569E', dark: '#D3B9F4' },
+  forest: { light: '#617B43', dark: '#B7D59A' },
+  rose: { light: '#9B5575', dark: '#E8AFC8' },
 } as const;
 
 export function themeContrastIssues(colors: ThemeColors): string[] {
-  if (Object.values(colors).some((color) => !/^#[0-9a-f]{6}$/i.test(color))) {
+  if (Object.values(colors).some((color) => typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color))) {
     return ['Use cores no formato #RRGGBB.'];
   }
   const pairs = [
-    ['Texto e fundo', colors.text, colors.background],
-    ['Texto e superfície', colors.text, colors.surface],
-    ['Principal e fundo', colors.primary, colors.background],
-    ['Principal e superfície', colors.primary, colors.surface],
+    ['Texto e fundo', colors.text, colors.background, 4.5],
+    ['Texto e superfície', colors.text, colors.surface, 4.5],
+    ['Cor principal e fundo', colors.primary, colors.background, 3],
+    ['Cor principal e superfície', colors.primary, colors.surface, 3],
   ] as const;
-  return pairs.flatMap(([label, foreground, background]) => {
+  return pairs.flatMap(([label, foreground, background, minimum]) => {
     const ratio = contrastRatio(foreground, background);
-    return ratio >= 4.5 ? [] : [`${label}: ${ratio.toFixed(2)}:1. O mínimo é 4,5:1.`];
+    return ratio >= minimum ? [] : [`${label}: ${ratio.toFixed(2)}:1. O mínimo AA é ${minimum.toFixed(1)}:1.`];
   });
 }
 
@@ -141,23 +163,66 @@ export function paletteFor(
   if (highContrast) return scheme === 'dark' ? highContrastDark : highContrastLight;
   const base = scheme === 'dark' ? dark : light;
   const gold = goldKeys || themeId === 'gold'
-    ? { keyboardBlackKey: '#D4A72C', keyboardBlackText: '#211A08' }
+    ? {
+      keyboardBlackKey: scheme === 'dark' ? '#D8AC47' : '#D4A72C',
+      keyboardBlackText: '#211A08',
+    }
     : {};
+
   if (themeId in presetAccents) {
-    const primary = presetAccents[themeId as keyof typeof presetAccents][scheme];
-    return { ...base, ...gold, actionPrimary: primary, accent: primary, link: primary, focusRing: primary };
+    const id = themeId as keyof typeof presetAccents;
+    const primary = presetAccents[id][scheme];
+    const accent = presetAccentSecondary[id][scheme];
+    const accentSoft = presetAccentsSoft[id][scheme];
+    return {
+      ...base,
+      ...gold,
+      actionPrimary: primary,
+      actionPrimaryText: scheme === 'dark' ? '#102219' : '#FFFFFF',
+      actionSecondary: accentSoft,
+      actionSecondaryText: scheme === 'dark' ? '#F0F6F1' : '#17231D',
+      accent,
+      accentSoft,
+      surfaceAccent: accentSoft,
+      link: primary,
+      focusRing: primary,
+    };
   }
-  if (themeId !== 'custom' || !custom || themeContrastIssues(custom).length > 0) return { ...base, ...gold };
-  const { background, surface, text, primary } = custom;
+
+  if (themeId !== 'custom' || !custom) return { ...base, ...gold };
+
+  const validHex = (value: string, fallback: string) => /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  const background = validHex(custom.background, base.background);
+  const surface = validHex(custom.surface, base.surface);
+  const text = validHex(custom.text, base.text);
+  const primary = validHex(custom.primary, base.actionPrimary);
   const onPrimary = contrastRatio('#000000', primary) >= contrastRatio('#FFFFFF', primary) ? '#000000' : '#FFFFFF';
   const voices = (luminance(surface) >= 0.35 ? light : dark).staffVoiceColors;
   const voiceColor = (index: 2 | 3) => contrastRatio(voices[index], surface) >= 4.5 ? voices[index] : text;
   return {
-    ...base, ...gold, background, surface, surfaceRaised: surface, surfaceMuted: surface, surfaceAccent: surface,
-    text, textMuted: text, border: text, borderMuted: text,
-    actionPrimary: primary, actionPrimaryText: onPrimary, actionSecondary: surface, actionSecondaryText: text,
-    accent: primary, accentSoft: surface, link: primary, focusRing: primary,
-    scoreSurface: surface, scoreText: text, scoreMuted: text, staffLine: text,
+    ...base,
+    ...gold,
+    background,
+    surface,
+    surfaceRaised: surface,
+    surfaceMuted: scheme === 'dark' ? '#252F29' : '#EDF1EE',
+    surfaceAccent: scheme === 'dark' ? '#273B30' : '#E5F0E9',
+    text,
+    textMuted: text,
+    border: scheme === 'dark' ? '#596B60' : '#C5D1C9',
+    borderMuted: scheme === 'dark' ? '#3C4C42' : '#D9E2DC',
+    actionPrimary: primary,
+    actionPrimaryText: onPrimary,
+    actionSecondary: scheme === 'dark' ? '#293B30' : '#E6EEE9',
+    actionSecondaryText: text,
+    accent: primary,
+    accentSoft: scheme === 'dark' ? '#293B30' : '#E6EEE9',
+    link: primary,
+    focusRing: primary,
+    scoreSurface: surface,
+    scoreText: text,
+    scoreMuted: text,
+    staffLine: text,
     staffVoiceColors: [text, primary, voiceColor(2), voiceColor(3)],
   };
 }
@@ -189,9 +254,9 @@ type VariantDefinition = {
   fontVariant?: TextStyle['fontVariant'];
 };
 export const typography = {
-  title: { fontSize: 30, lineHeight: 36, fontWeight: '700' },
-  hero: { fontSize: 36, lineHeight: 40, fontWeight: '700' },
-  heading: { fontSize: 24, lineHeight: 32, fontWeight: '700' },
+  title: { fontSize: 30, lineHeight: 36, fontWeight: '600' },
+  hero: { fontSize: 36, lineHeight: 40, fontWeight: '600' },
+  heading: { fontSize: 24, lineHeight: 32, fontWeight: '600' },
   cardTitle: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
   subheading: { fontSize: 18, lineHeight: 28, fontWeight: '600' },
   body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },

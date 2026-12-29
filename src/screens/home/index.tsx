@@ -1,5 +1,12 @@
 import { useRouter, type Href } from 'expo-router';
-import { ArrowUpRight, AudioLines, BookOpen, Music2, Timer } from 'lucide-react-native';
+import {
+  ArrowUpRightIcon,
+  BookOpenIcon,
+  MetronomeIcon,
+  MusicNotesIcon,
+  WaveformIcon,
+  type Icon,
+} from 'phosphor-react-native';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -16,7 +23,7 @@ type DestinationCardProps = {
   title: string;
   description: string;
   onPress: () => void;
-  icon: typeof Timer;
+  icon: Icon;
   compact?: boolean;
 };
 
@@ -38,13 +45,13 @@ function DestinationCard({ testID, title, description, onPress, icon: Icon, comp
         },
       ]}>
       <View style={[styles.destinationIcon, { backgroundColor: palette.surfaceAccent }]}>
-        <Icon size={21} color={palette.actionPrimary} strokeWidth={2} />
+        <Icon size={21} color={palette.actionPrimary} weight="regular" />
       </View>
       <View style={styles.destinationCopy}>
         <AppText variant="label" numberOfLines={1} ellipsizeMode="tail">{title}</AppText>
         <AppText variant="caption" color={palette.textMuted}>{description}</AppText>
       </View>
-      <ArrowUpRight size={18} color={palette.textMuted} />
+      <ArrowUpRightIcon size={18} color={palette.textMuted} weight="regular" />
     </AppPressable>
   );
 }
@@ -81,7 +88,7 @@ export function HomeScreen() {
             { backgroundColor: palette.warningBg, opacity: pressed ? 0.85 : 1 },
           ]}>
           <AppText variant="bodyStrong" color={palette.warningFg}>Termos de Uso aguardando aceite</AppText>
-          <ArrowUpRight size={18} color={palette.warningFg} />
+          <ArrowUpRightIcon size={18} color={palette.warningFg} weight="regular" />
         </AppPressable>
       ) : null}
 
@@ -101,7 +108,7 @@ export function HomeScreen() {
           ]}>
           <View style={styles.studioCopy}>
             <View style={[styles.featureIcon, { backgroundColor: palette.actionPrimary }]}>
-              <Music2 size={24} color={palette.actionPrimaryText} strokeWidth={2.2} />
+              <MusicNotesIcon size={24} color={palette.actionPrimaryText} weight="regular" />
             </View>
             <AppText variant="overline" color={palette.textMuted}>Ambiente de estudo</AppText>
             <AppText variant="title">Estúdio</AppText>
@@ -110,7 +117,7 @@ export function HomeScreen() {
             </AppText>
             <View style={[styles.openButton, { backgroundColor: palette.actionPrimary }]}>
               <AppText variant="button" color={palette.actionPrimaryText}>Abrir estúdio</AppText>
-              <ArrowUpRight size={18} color={palette.actionPrimaryText} />
+              <ArrowUpRightIcon size={18} color={palette.actionPrimaryText} weight="regular" />
             </View>
           </View>
           {desktop ? (
@@ -129,7 +136,7 @@ export function HomeScreen() {
               testID="home-card-metronome"
               title="Metrônomo"
               description="Ritmo e andamento"
-              icon={Timer}
+              icon={MetronomeIcon}
               compact={compactCards}
               onPress={() => open('/metronome')}
             />
@@ -137,7 +144,7 @@ export function HomeScreen() {
               testID="home-card-tuner"
               title="Afinador"
               description="Leitura de notas"
-              icon={AudioLines}
+              icon={WaveformIcon}
               compact={compactCards}
               onPress={() => open('/tuner')}
             />
@@ -145,7 +152,7 @@ export function HomeScreen() {
               testID="home-card-library"
               title="Hinários"
               description="Abrir leitor de PDFs"
-              icon={BookOpen}
+              icon={BookOpenIcon}
               compact={compactCards}
               onPress={() => open('/hymnals')}
             />

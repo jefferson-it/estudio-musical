@@ -1,4 +1,4 @@
-import { ChevronRight, ExternalLink, type LucideIcon } from 'lucide-react-native';
+import { ArrowSquareOutIcon, CaretRightIcon, type Icon } from 'phosphor-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -9,7 +9,7 @@ import { borderWidth, layout, motion, radius, space } from '@/theme/tokens';
 type LinkRowProps = {
   title: string;
   subtitle?: string;
-  icon: LucideIcon;
+  icon: Icon;
   onPress: () => void;
   testID?: string;
   external?: boolean;
@@ -52,7 +52,7 @@ export function LinkRow({
           styles.iconWrap,
           { backgroundColor: palette.surfaceMuted, borderColor: palette.border },
         ]}>
-        <Icon size={20} color={palette.text} strokeWidth={2.3} />
+        <Icon size={20} color={palette.text} weight="regular" />
       </View>
       <View style={styles.copy}>
         <AppText variant="subheading">{title}</AppText>
@@ -63,9 +63,9 @@ export function LinkRow({
         ) : null}
       </View>
       {external ? (
-        <ExternalLink size={20} color={palette.textMuted} strokeWidth={2.3} />
+        <ArrowSquareOutIcon size={20} color={palette.textMuted} weight="regular" />
       ) : (
-        <ChevronRight size={22} color={palette.textMuted} strokeWidth={2.5} />
+        <CaretRightIcon size={22} color={palette.textMuted} weight="regular" />
       )}
     </AppPressable>
   );

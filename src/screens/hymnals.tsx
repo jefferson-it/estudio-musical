@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { File } from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
-import { BookOpen, ChevronLeft, ChevronRight, FilePlus2, FileText, Minus, Plus, Rows2, Scan } from 'lucide-react-native';
-import { Platform, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { BookOpen, ChevronLeft, ChevronRight, FilePlus2, FileText, Minus, Pause, Play, Plus, Rows2, Scan } from 'lucide-react-native';
+import { Platform, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
 import { AppText } from '@/components/app-text';
@@ -18,12 +19,16 @@ type ReaderDocument = { uri: string; name: string; pageCount: number | null; dev
 
 export function HymnalsScreen() {
   const { palette } = useAppTheme();
+  const router = useRouter();
   const [document, setDocument] = useState<ReaderDocument | null>(null);
   const [catalog, setCatalog] = useState<CatalogManifest | null>(null);
+  const [selectedHymnalId, setSelectedHymnalId] = useState('la');
+  const [query, setQuery] = useState('');
   const [catalogMessage, setCatalogMessage] = useState('');
   const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState(100);
   const [pageMode, setPageMode] = useState<PdfPageMode>('single');
+  const [slideshow, setSlideshow] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,6 +81,7 @@ export function HymnalsScreen() {
       if (openVersion.current !== version) return;
       setDocument({ uri, name: source.name, pageCount: count, deviceReader });
       uri = undefined;
+      setSlideshow(false);
       setPage(1);
       setZoom(100);
     } catch {
@@ -94,14 +100,39 @@ export function HymnalsScreen() {
     return { uri, name: asset.name };
   });
 
-  const bookOptions = (catalog?.books ?? []).map((book) => ({ id: book.id, title: book.title, type: 'book' as const }));
-  const pdfOptions = (catalog?.hymns ?? []).flatMap(({ id, title, pdf }) => pdf ? [{ id, title, type: 'hymn' as const }] : []);
+  const hymnals = useMemo(() => {
+    const order: Record<string, number> = { do: 0, sib: 1, sol: 2, re: 3, 'mib-2s': 4, fa: 5, la: 6 };
+    return [...(catalog?.hymnals ?? [])].sort((a, b) => (order[a.id] ?? 99) - (order[b.id] ?? 99));
+  }, [catalog]);
+  const selectedHymnal = hymnals.find((item) => item.id === selectedHymnalId) ?? hymnals[0];
+  const catalogPieces = useMemo(() => {
+    const term = query.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    return (catalog?.hymns ?? []).filter((item) => {
+      if (selectedHymnal && item.hymnalId !== selectedHymnal.id) return false;
+      const kind = item.kind === 'chorus' ? 'coro' : 'hino';
+      return `${item.number ?? ''} ${kind} ${item.title} ${item.id}`
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(term);
+    }).sort((a, b) => {
+      const kindOrder = (a.kind === 'chorus' ? 1 : 0) - (b.kind === 'chorus' ? 1 : 0);
+      if (kindOrder) return kindOrder;
+      return (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER)
+        || a.id.localeCompare(b.id, 'pt-BR', { numeric: true });
+    });
+  }, [catalog, query, selectedHymnal]);
   const step = pageMode === 'double' ? 2 : 1;
   const pageCount = document?.pageCount;
   const visibleSecond = pageMode === 'double' && (pageCount == null || page < pageCount);
   const nextAvailable = pageCount == null ? page < 9999 : page + step <= pageCount;
+  const slideshowCanAdvance = pageCount == null || page + step <= pageCount;
+  const slideshowPlaying = slideshow && slideshowCanAdvance;
   const range = visibleSecond ? `${page}–${page + 1}` : String(page);
   const pageWidth = Math.max(120, ((viewportWidth - (visibleSecond ? space.md : 0)) / (visibleSecond ? 2 : 1)) * zoom / 100);
+
+  useEffect(() => {
+    if (!slideshowPlaying || !document) return;
+    const timer = setTimeout(() => setPage((current) => current + step), 3500);
+    return () => clearTimeout(timer);
+  }, [document, page, slideshowPlaying, step]);
 
   function setMode(mode: PdfPageMode) {
     preferencesChanged.current = true;
@@ -159,7 +190,7 @@ export function HymnalsScreen() {
           <View style={[styles.toolbar, { backgroundColor: palette.surface }]}>
             <FileText size={20} color={palette.actionPrimary} />
             <AppText variant="label" numberOfLines={1} style={styles.documentTitle}>{document.name}</AppText>
-            <AppPressable accessibilityRole="button" onPress={() => setDocument(null)} style={() => styles.button}>
+            <AppPressable accessibilityRole="button" onPress={() => { setSlideshow(false); setDocument(null); }} style={() => styles.button}>
               <AppText variant="button">Fechar PDF</AppText>
             </AppPressable>
           </View>
@@ -195,6 +226,18 @@ export function HymnalsScreen() {
                   </AppPressable>
                 </View>
                 <View style={styles.controls}>
+                  <AppPressable accessibilityRole="button" accessibilityLabel={slideshowPlaying ? 'Pausar apresentação' : 'Iniciar apresentação'}
+                    accessibilityState={{ checked: slideshowPlaying }} disabled={pageCount != null && pageCount <= step}
+                    onPress={() => {
+                      if (slideshowPlaying) setSlideshow(false);
+                      else {
+                        if (!slideshowCanAdvance) setPage(1);
+                        setSlideshow(true);
+                      }
+                    }}
+                    style={() => [styles.icon, { backgroundColor: slideshowPlaying ? palette.surfaceAccent : palette.surface }, pageCount != null && pageCount <= step && styles.disabled]}>
+                    {slideshowPlaying ? <Pause size={18} color={palette.text} /> : <Play size={18} color={palette.text} />}
+                  </AppPressable>
                   <AppPressable accessibilityRole="button" accessibilityLabel="Uma página" accessibilityState={{ selected: pageMode === 'single' }}
                     onPress={() => setMode('single')} style={() => [styles.icon, { backgroundColor: pageMode === 'single' ? palette.surfaceAccent : palette.surface }]}>
                     <Scan size={18} color={palette.text} />
@@ -217,29 +260,85 @@ export function HymnalsScreen() {
       ) : (
         <View style={styles.content}>
           {catalogMessage ? <AppText variant="caption" color={palette.textMuted}>{catalogMessage}</AppText> : null}
-          <View style={styles.books}>
-            {Platform.OS === 'web' ? (
-              <AppPressable accessibilityRole="button" disabled={pending}
-                onPress={() => { void openDocument(async () => ({ uri: '/studio-music-pdf-example.pdf', name: 'Documento demonstrativo', demo: true })); }}
-                style={() => [styles.book, { backgroundColor: palette.surface }]}>
-                <BookOpen size={27} color={palette.actionPrimary} />
-                <AppText variant="label" numberOfLines={1}>Documento demonstrativo</AppText>
-              </AppPressable>
-            ) : null}
-            {[...bookOptions, ...pdfOptions].map(({ id, title, type }) => (
-              <AppPressable key={`${type}:${id}`} accessibilityRole="button" accessibilityLabel={title} disabled={pending}
-                onPress={() => { void openDocument(async () => {
-                  if (!catalog) return null;
-                  const service = getCatalogService();
-                  const uri = await (type === 'book' ? service.downloadBookPdf(catalog, id) : service.downloadHymnPdf(catalog, id));
-                  return { uri, name: title };
-                }); }}
-                style={() => [styles.book, { backgroundColor: palette.surface }]}>
-                <BookOpen size={27} color={palette.actionPrimary} />
-                <AppText variant="label" numberOfLines={1}>{title}</AppText>
-              </AppPressable>
-            ))}
-          </View>
+          {catalog?.books?.length ? <>
+            <AppText variant="bodyStrong">Hinários completos</AppText>
+            <View style={styles.books}>
+              {catalog.books.map((book) => (
+                <AppPressable key={book.id} accessibilityRole="button" accessibilityLabel={`Abrir ${book.title}`} disabled={pending}
+                  onPress={() => { void openDocument(async () => {
+                    if (!catalog) return null;
+                    const uri = await getCatalogService().downloadBookPdf(catalog, book.id);
+                    return { uri, name: book.title };
+                  }); }}
+                  style={() => [styles.book, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
+                  <BookOpen size={27} color={palette.actionPrimary} />
+                  <AppText variant="label" numberOfLines={2}>{book.title}</AppText>
+                  <AppText variant="small" color={palette.textMuted}>{book.pageCount ? `${book.pageCount} páginas · PDF` : 'PDF completo'}</AppText>
+                </AppPressable>
+              ))}
+            </View>
+          </> : null}
+          {hymnals.length ? <>
+            <AppText variant="bodyStrong">Escolha a edição do hinário</AppText>
+            <View style={styles.editions}>
+              {hymnals.map((edition) => {
+                const selected = selectedHymnal?.id === edition.id;
+                return <AppPressable key={edition.id} accessibilityRole="radio" accessibilityState={{ checked: selected }}
+                  onPress={() => { setSelectedHymnalId(edition.id); setQuery(''); }}
+                  style={() => [styles.edition, { borderColor: selected ? palette.actionPrimary : palette.borderMuted,
+                    backgroundColor: selected ? palette.surfaceAccent : palette.surface }]}>
+                  <AppText variant="caption" color={selected ? palette.actionPrimary : palette.text}>{edition.title}</AppText>
+                  <AppText variant="small" color={palette.textMuted}>{edition.tonality} · {edition.hymnCount} hinos · {edition.chorusCount} coros</AppText>
+                </AppPressable>;
+              })}
+            </View>
+            <View style={styles.piecesHeader}>
+              <AppText variant="bodyStrong">Hinos e coros</AppText>
+              <AppText variant="caption" color={palette.textMuted}>{catalogPieces.length} encontrados</AppText>
+            </View>
+            <View style={styles.searchRow}>
+              <AppText variant="caption" color={palette.textMuted}>Busca por número ou título</AppText>
+            </View>
+            <View style={[styles.searchBox, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
+              <BookOpen size={18} color={palette.textMuted}/>
+              <TextInput value={query} onChangeText={setQuery} placeholder="Ex.: 12 ou Cristo, meu Mestre"
+                placeholderTextColor={palette.textMuted} accessibilityLabel="Buscar hino ou coro" style={[styles.searchInput, { color: palette.text }]}/>
+            </View>
+            <View style={styles.pieces}>
+              {catalogPieces.map((item) => (
+                <View key={item.id} style={[styles.piece, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
+                  <View style={styles.pieceText}>
+                    <AppText variant="caption" color={palette.textMuted}>
+                      {item.kind === 'chorus' ? 'Coro' : 'Hino'} {item.number ?? ''}
+                    </AppText>
+                    <AppText variant="bodyStrong">{item.title}</AppText>
+                  </View>
+                  <View style={styles.pieceActions}>
+                    <AppPressable accessibilityRole="button" disabled={pending}
+                      onPress={() => router.push({ pathname: '/studio', params: { source: 'catalog', hymnalId: selectedHymnal?.id ?? '', hymnId: item.id } })}
+                      style={() => [styles.pieceButton, { backgroundColor: palette.actionPrimary, opacity: pending ? 0.45 : 1 }]}>
+                      <AppText variant="caption" color={palette.actionPrimaryText}>Partitura</AppText>
+                    </AppPressable>
+                    {item.pdf ? <AppPressable accessibilityRole="button" disabled={pending}
+                      onPress={() => router.push({
+                        pathname: '/studio',
+                        params: { source: 'catalog', hymnalId: selectedHymnal?.id ?? '', hymnId: item.id, openPdf: '1' },
+                      })}
+                      style={() => [styles.pieceButton, { borderColor: palette.borderMuted, borderWidth: 1, opacity: pending ? 0.45 : 1 }]}>
+                      <AppText variant="caption">PDF</AppText>
+                    </AppPressable> : null}
+                  </View>
+                </View>
+              ))}
+              {!catalogPieces.length ? <AppText variant="caption" color={palette.textMuted}>Nenhum hino ou coro encontrado nesta busca.</AppText> : null}
+            </View>
+          </> : null}
+          {Platform.OS === 'web' ? <AppPressable accessibilityRole="button" disabled={pending}
+            onPress={() => { void openDocument(async () => ({ uri: '/studio-music-pdf-example.pdf', name: 'Documento demonstrativo', demo: true })); }}
+            style={() => [styles.book, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
+            <BookOpen size={27} color={palette.actionPrimary}/>
+            <AppText variant="label" numberOfLines={1}>Documento demonstrativo</AppText>
+          </AppPressable> : null}
         </View>
       )}
     </Screen>
@@ -260,6 +359,17 @@ const styles = StyleSheet.create({
   canvas: { borderRadius: radius.md, overflow: 'hidden', minHeight: 240 },
   pages: { flexDirection: 'row', alignItems: 'flex-start', gap: space.md },
   books: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  book: { minWidth: 135, maxWidth: '100%', minHeight: 110, justifyContent: 'center', gap: space.sm,
-    padding: space.md, borderRadius: radius.lg },
+  book: { minWidth: 180, maxWidth: 270, minHeight: 110, justifyContent: 'center', gap: space.sm,
+    padding: space.md, borderRadius: radius.lg, borderWidth: 1 },
+  editions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  edition: { minHeight: 48, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.sm, paddingVertical: space.xs, gap: 2 },
+  piecesHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  searchRow: { gap: space.xxs },
+  searchBox: { minHeight: 46, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.sm, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  searchInput: { flex: 1, minHeight: 42, fontSize: 15 },
+  pieces: { gap: space.xs },
+  piece: { borderWidth: 1, borderRadius: radius.md, padding: space.sm, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  pieceText: { flex: 1, minWidth: 0, gap: 2 },
+  pieceActions: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  pieceButton: { minHeight: 40, minWidth: 64, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.sm, borderRadius: radius.sm },
 });

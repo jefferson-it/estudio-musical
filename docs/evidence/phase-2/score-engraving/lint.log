@@ -1,0 +1,2 @@
+env: load .env
+env: export CATALOG_VERSION EXPO_PUBLIC_HYMN_CDN_BASE_URL

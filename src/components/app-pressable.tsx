@@ -9,7 +9,7 @@ import {
 import { useAppTheme } from '@/features/settings/settings-context';
 
 type AppPressableProps = Omit<PressableProps, 'style'> & {
-  style?: (state: { pressed: boolean }) => StyleProp<ViewStyle>;
+  style?: (state: { pressed: boolean; hovered: boolean }) => StyleProp<ViewStyle>;
 };
 
 /**
@@ -36,8 +36,8 @@ export function AppPressable({
         setFocused(false);
         onBlur?.(event);
       }}
-      style={({ pressed }) => [
-        style?.({ pressed }),
+      style={({ pressed, hovered }) => [
+        style?.({ pressed, hovered }),
         focused
           ? {
               outlineColor: palette.focusRing,

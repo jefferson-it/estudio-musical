@@ -1,12 +1,52 @@
 export interface CatalogAsset { path: string; sizeBytes: number; sha256: string; mediaType: string }
-export interface CatalogHymn { id: string; number?: number; title: string; score: CatalogAsset; interpretation: CatalogAsset; pdf?: CatalogAsset }
-export interface CatalogTimbre { id: string; title: string; assets: CatalogAsset[] }
-export interface CatalogBook { id: string; title: string; pdf: CatalogAsset }
+export interface CatalogHymn {
+  id: string;
+  number?: number;
+  title: string;
+  hymnalId?: string;
+  kind?: 'hymn' | 'chorus';
+  tonality?: string;
+  rightsStatus?: string;
+  score: CatalogAsset;
+  musicxml: CatalogAsset;
+  interpretation: CatalogAsset;
+  pdf?: CatalogAsset;
+}
+export interface CatalogTimbre {
+  id: string;
+  title: string;
+  assets: CatalogAsset[];
+  program?: number;
+  category?: string;
+  sourceLicense?: string;
+}
+export interface CatalogBook {
+  id: string;
+  title: string;
+  pdf: CatalogAsset;
+  pageCount?: number;
+  role?: string;
+  tonality?: string;
+  rightsStatus?: string;
+}
+export interface CatalogHymnal {
+  id: string;
+  title: string;
+  tonality: string;
+  bookId: string;
+  itemIds: string[];
+  hymnCount: number;
+  chorusCount: number;
+  description?: string;
+  rightsStatus?: string;
+}
 export interface CatalogManifest {
   schemaVersion: 1;
   version: string;
   generatedAt: string;
   status?: 'preparing' | 'available';
+  distributionScope?: 'loopback-only' | 'public';
+  hymnals?: CatalogHymnal[];
   hymns: CatalogHymn[];
   timbres?: CatalogTimbre[];
   books?: CatalogBook[];
@@ -33,7 +73,9 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
       !Number.isFinite(Date.parse(input.generatedAt)) || !Array.isArray(input.hymns) ||
       (input.timbres !== undefined && !Array.isArray(input.timbres)) ||
       (input.books !== undefined && !Array.isArray(input.books)) ||
-      (input.status !== undefined && input.status !== 'preparing' && input.status !== 'available')) {
+      (input.hymnals !== undefined && !Array.isArray(input.hymnals)) ||
+      (input.status !== undefined && input.status !== 'preparing' && input.status !== 'available') ||
+      (input.distributionScope !== undefined && input.distributionScope !== 'loopback-only' && input.distributionScope !== 'public')) {
     throw new Error('Manifesto inválido: schemaVersion 1 e cabeçalho obrigatório.');
   }
   const ids = new Set<string>();
@@ -46,17 +88,47 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
       throw new Error('Número inválido para o hino ' + raw.id);
     }
     const score = asset(raw.score, raw.id + '/score.mxl');
+    const musicxml = asset(raw.musicxml, raw.id + '/score.musicxml');
     const interpretation = asset(raw.interpretation, raw.id + '/interpretation.json');
     const expectedRoot = 'versions/' + input.version + '/hymns/' + raw.id + '/';
-    if (score.path !== expectedRoot + 'score.mxl' || interpretation.path !== expectedRoot + 'interpretation.json') {
-      throw new Error('Cada hino deve usar hymns/{id}/score.mxl e interpretation.json: ' + raw.id);
+    if (score.path !== expectedRoot + 'score.mxl' || musicxml.path !== expectedRoot + 'score.musicxml' ||
+        interpretation.path !== expectedRoot + 'interpretation.json') {
+      throw new Error('Cada hino deve usar score.musicxml, score.mxl e interpretation.json em hymns/{id}/: ' + raw.id);
     }
+    if (musicxml.mediaType !== 'application/vnd.recordare.musicxml+xml' && musicxml.mediaType !== 'application/xml') {
+      throw new Error('MusicXML precisa de MIME type MusicXML/XML: ' + raw.id);
+    }
+    const hymnalId = raw.hymnalId;
+    if (hymnalId !== undefined && (typeof hymnalId !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(hymnalId))) {
+      throw new Error('Hinário inválido para o hino ' + raw.id);
+    }
+    const kind = raw.kind === undefined ? 'hymn' : raw.kind;
+    if (kind !== 'hymn' && kind !== 'chorus') throw new Error('Tipo de peça inválido: ' + raw.id);
+    const tonality = raw.tonality;
+    if (tonality !== undefined && (typeof tonality !== 'string' || !tonality.trim())) throw new Error('Tonalidade inválida: ' + raw.id);
     const pdf = raw.pdf === undefined ? undefined : asset(raw.pdf, raw.id + '/score.pdf');
     if (pdf && (pdf.path !== expectedRoot + 'score.pdf' || pdf.mediaType !== 'application/pdf')) {
       throw new Error('PDF deve usar hymns/{id}/score.pdf: ' + raw.id);
     }
-    return { id: raw.id, ...(raw.number === undefined ? {} : { number: raw.number as number }),
-      title: raw.title, score, interpretation, ...(pdf ? { pdf } : {}) };
+    return {
+      id: raw.id,
+      ...(raw.number === undefined ? {} : { number: raw.number as number }),
+      title: raw.title,
+      ...(typeof hymnalId === 'string' ? { hymnalId } : {}),
+      kind,
+      ...(typeof tonality === 'string' ? { tonality } : {}),
+      ...(typeof raw.rightsStatus === 'string' ? { rightsStatus: raw.rightsStatus } : {}),
+      score,
+      musicxml,
+      interpretation,
+      ...(pdf ? { pdf } : {}),
+    };
+  });
+  hymns.sort((a, b) => {
+    const kindOrder = (a.kind === 'chorus' ? 1 : 0) - (b.kind === 'chorus' ? 1 : 0);
+    if (kindOrder !== 0) return kindOrder;
+    const numberOrder = (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER);
+    return numberOrder || a.id.localeCompare(b.id, 'pt-BR', { numeric: true });
   });
   const timbreIds = new Set<string>();
   const rawTimbres = Array.isArray(input.timbres) ? input.timbres : [];
@@ -78,7 +150,20 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
       paths.add(parsed.path);
       return parsed;
     });
-    return { id: raw.id, title: raw.title, assets };
+    const program = raw.program;
+    const category = raw.category;
+    const sourceLicense = raw.sourceLicense;
+    if (program !== undefined && (!Number.isSafeInteger(program) || (program as number) < 1 || (program as number) > 200)) {
+      throw new Error('Programa de timbre inválido: ' + raw.id);
+    }
+    if (category !== undefined && (typeof category !== 'string' || !category.trim())) throw new Error('Categoria de timbre inválida: ' + raw.id);
+    if (sourceLicense !== undefined && (typeof sourceLicense !== 'string' || !sourceLicense.trim())) throw new Error('Licença de timbre inválida: ' + raw.id);
+    return {
+      id: raw.id, title: raw.title, assets,
+      ...(typeof program === 'number' ? { program } : {}),
+      ...(typeof category === 'string' ? { category } : {}),
+      ...(typeof sourceLicense === 'string' ? { sourceLicense } : {}),
+    };
   });
   const bookIds = new Set<string>();
   const books = (Array.isArray(input.books) ? input.books : []).map((raw, index): CatalogBook => {
@@ -93,11 +178,67 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
         pdf.mediaType !== 'application/pdf') {
       throw new Error('Hinário deve usar books/{id}/book.pdf: ' + raw.id);
     }
-    return { id: raw.id, title: raw.title, pdf };
+    const pageCount = raw.pageCount;
+    if (pageCount !== undefined && (!Number.isSafeInteger(pageCount) || (pageCount as number) <= 0)) {
+      throw new Error('Contagem de páginas inválida: ' + raw.id);
+    }
+    const role = raw.role;
+    const tonality = raw.tonality;
+    const rightsStatus = raw.rightsStatus;
+    if (role !== undefined && (typeof role !== 'string' || !role.trim())) throw new Error('Role inválida: ' + raw.id);
+    if (tonality !== undefined && (typeof tonality !== 'string' || !tonality.trim())) throw new Error('Tonalidade inválida: ' + raw.id);
+    if (rightsStatus !== undefined && typeof rightsStatus !== 'string') throw new Error('Direitos inválidos: ' + raw.id);
+    return {
+      id: raw.id,
+      title: raw.title,
+      pdf,
+      ...(typeof pageCount === 'number' ? { pageCount } : {}),
+      ...(typeof role === 'string' ? { role } : {}),
+      ...(typeof tonality === 'string' ? { tonality } : {}),
+      ...(typeof rightsStatus === 'string' ? { rightsStatus } : {}),
+    };
+  });
+  const hymnalIds = new Set<string>();
+  const hymnals = (Array.isArray(input.hymnals) ? input.hymnals : []).map((raw, index): CatalogHymnal => {
+    if (!record(raw) || typeof raw.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(raw.id) ||
+        typeof raw.title !== 'string' || !raw.title.trim() || typeof raw.tonality !== 'string' || !raw.tonality.trim() ||
+        typeof raw.bookId !== 'string' || !bookIds.has(raw.bookId) || !Array.isArray(raw.itemIds) || raw.itemIds.length === 0 ||
+        !Number.isSafeInteger(raw.hymnCount) || (raw.hymnCount as number) < 0 ||
+        !Number.isSafeInteger(raw.chorusCount) || (raw.chorusCount as number) < 0) {
+      throw new Error('Hinário inválido no índice ' + index);
+    }
+    if (hymnalIds.has(raw.id)) throw new Error('Hinário duplicado: ' + raw.id);
+    hymnalIds.add(raw.id);
+    const itemIds = new Set<string>();
+    for (const itemId of raw.itemIds) {
+      if (typeof itemId !== 'string' || itemIds.has(itemId)) throw new Error('Peça duplicada ou inválida no hinário ' + raw.id);
+      itemIds.add(itemId);
+      const item = hymns.find((hymn) => hymn.id === itemId);
+      if (!item || item.hymnalId !== raw.id) throw new Error('Peça fora do hinário ' + raw.id + ': ' + itemId);
+    }
+    const hymnCount = hymns.filter((item) => item.hymnalId === raw.id && item.kind !== 'chorus').length;
+    const chorusCount = hymns.filter((item) => item.hymnalId === raw.id && item.kind === 'chorus').length;
+    if (hymnCount !== raw.hymnCount || chorusCount !== raw.chorusCount || itemIds.size !== hymnCount + chorusCount) {
+      throw new Error('Contagem de peças incompatível no hinário ' + raw.id);
+    }
+    if (raw.description !== undefined && (typeof raw.description !== 'string' || !raw.description.trim())) {
+      throw new Error('Descrição inválida no hinário ' + raw.id);
+    }
+    return {
+      id: raw.id, title: raw.title, tonality: raw.tonality, bookId: raw.bookId,
+      itemIds: [...itemIds], hymnCount, chorusCount,
+      ...(typeof raw.description === 'string' ? { description: raw.description } : {}),
+      ...(typeof raw.rightsStatus === 'string' ? { rightsStatus: raw.rightsStatus } : {}),
+    };
   });
   const status = hymns.length || timbres.length || books.length ? 'available' : 'preparing';
   if (input.status !== undefined && input.status !== status) {
     throw new Error('Estado do catálogo incompatível com o conteúdo do manifesto.');
   }
-  return { schemaVersion: 1, version: input.version, generatedAt: input.generatedAt, status, hymns, timbres, books };
+  return {
+    schemaVersion: 1, version: input.version, generatedAt: input.generatedAt, status,
+    ...(input.distributionScope === 'loopback-only' || input.distributionScope === 'public'
+      ? { distributionScope: input.distributionScope } : {}),
+    hymnals, hymns, timbres, books,
+  };
 }

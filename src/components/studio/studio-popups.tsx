@@ -1,5 +1,7 @@
 import type { PropsWithChildren, ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { XIcon } from 'phosphor-react-native';
+import { Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
 import { AppText } from '@/components/app-text';
@@ -14,30 +16,84 @@ type PopupProps = PropsWithChildren<{
   onConfirm?: () => void;
   confirmDisabled?: boolean;
   footer?: ReactNode;
+  wide?: boolean;
+  bodyScrollable?: boolean;
+  fillHeight?: boolean;
 }>;
 
-export function StudioPopup({ visible, title, onClose, onConfirm, confirmLabel, confirmDisabled, footer, children }: PopupProps) {
+export function StudioPopup({
+  visible, title, onClose, onConfirm, confirmLabel, confirmDisabled, footer,
+  wide = false, bodyScrollable = true, fillHeight = false, children,
+}: PopupProps) {
   const { palette, settings } = useAppTheme();
+  const progress = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (!visible) return;
+    progress.setValue(settings.reduceMotion ? 1 : 0);
+    if (settings.reduceMotion) return;
+    const animation = Animated.timing(progress, {
+      toValue: 1,
+      duration: 280,
+      easing: Easing.bezier(0.22, 1, 0.36, 1),
+      useNativeDriver: true,
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [progress, settings.reduceMotion, visible]);
+
+  const close = () => {
+    if (settings.reduceMotion) {
+      onClose();
+      return;
+    }
+    Animated.timing(progress, {
+      toValue: 0,
+      duration: 180,
+      easing: Easing.bezier(0.4, 0, 1, 1),
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished) onClose();
+    });
+  };
+
+  const dialogMotion = {
+    opacity: progress,
+    transform: [{ scale: progress.interpolate({ inputRange: [0, 1], outputRange: [0.985, 1] }) }],
+  };
+
   return (
-    <Modal visible={visible} transparent animationType={settings.reduceMotion ? 'none' : 'fade'} onRequestClose={onClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="none" onRequestClose={close} statusBarTranslucent>
       <View style={[styles.backdrop, { backgroundColor: palette.overlay }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Fechar janela" onPress={onClose} style={StyleSheet.absoluteFill} />
-        <View accessibilityViewIsModal style={[styles.dialog, { backgroundColor: palette.surface, borderColor: palette.border }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Fechar janela" onPress={close} style={StyleSheet.absoluteFill} />
+        <Animated.View accessibilityViewIsModal style={[
+          styles.dialog, wide && styles.dialogWide, fillHeight && styles.dialogFill, dialogMotion,
+          { backgroundColor: palette.surface, borderColor: palette.border },
+        ]}>
           <View style={styles.header}>
             <AppText variant="heading" style={styles.title}>{title}</AppText>
-            <AppPressable testID="studio-popup-close" accessibilityRole="button" accessibilityLabel="Fechar" onPress={onClose} style={({ pressed }) => [styles.close, { backgroundColor: palette.surfaceMuted, opacity: pressed ? 0.75 : 1 }]}>
-              <AppText variant="button">✕</AppText>
+            <AppPressable testID="studio-popup-close" accessibilityRole="button" accessibilityLabel="Fechar" onPress={close}
+              style={({ pressed, hovered }) => [
+                styles.close,
+                { backgroundColor: pressed ? palette.surfaceAccent : hovered ? palette.surfaceMuted : 'transparent' },
+              ]}>
+              <XIcon size={21} color={palette.text} weight="regular" />
             </AppPressable>
           </View>
-          <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
-            {children}
-          </ScrollView>
+          {bodyScrollable ? (
+            <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
+              {children}
+            </ScrollView>
+          ) : (
+            <View style={styles.bodyFixed}>{children}</View>
+          )}
           {footer ?? (onConfirm ? (
-            <AppPressable testID="studio-popup-confirm" accessibilityRole="button" disabled={confirmDisabled} onPress={onConfirm} style={({ pressed }) => [styles.confirm, { backgroundColor: palette.actionPrimary, opacity: confirmDisabled ? 0.45 : pressed ? 0.82 : 1 }]}>
+            <AppPressable testID="studio-popup-confirm" accessibilityRole="button" disabled={confirmDisabled} onPress={onConfirm}
+              style={({ pressed }) => [styles.confirm, { backgroundColor: palette.actionPrimary, opacity: confirmDisabled ? 0.45 : pressed ? 0.82 : 1 }]}>
               <AppText variant="button" color={palette.actionPrimaryText}>{confirmLabel ?? 'Confirmar'}</AppText>
             </AppPressable>
           ) : null)}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -100,12 +156,15 @@ export function PlaybackPopup({ visible, onClose, repeating, onToggleRepeat, onC
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg },
-  dialog: { width: '100%', maxWidth: 560, maxHeight: '90%', borderRadius: radius.popup, borderWidth: borderWidth.thick, padding: space.lg, gap: space.md },
+  dialog: { width: '100%', maxWidth: 560, maxHeight: '92%', borderRadius: radius.popup, borderWidth: borderWidth.thick, padding: space.lg, gap: space.md },
+  dialogWide: { maxWidth: 980 },
+  dialogFill: { height: '92%' },
   title: { flex: 1, minWidth: 0 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
   body: { flexShrink: 1, minHeight: 0 },
   bodyContent: { gap: space.md, paddingBottom: space.xs },
+  bodyFixed: { flex: 1, minHeight: 0 },
   confirm: { minHeight: 48, borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', padding: space.sm },
   action: { minHeight: 48, borderRadius: radius.button, justifyContent: 'center', paddingHorizontal: space.md },
   settingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.md, flexWrap: 'wrap', paddingVertical: space.xs },

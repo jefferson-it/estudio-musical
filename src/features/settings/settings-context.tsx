@@ -104,7 +104,9 @@ export function AppThemeProvider({ children }: PropsWithChildren) {
   }, [previewIssues, themePreview, updateSettings]);
 
   const value = useMemo<AppThemeValue>(() => {
-    const choice = themePreview && previewIssues.length === 0 ? themePreview : themeChoice(settings);
+    // A prévia deve ser global mesmo quando o contraste ainda está inválido;
+    // o aviso bloqueia apenas a confirmação, não a inspeção visual do rascunho.
+    const choice = themePreview ?? themeChoice(settings);
     const scheme: ColorScheme =
       choice.themePreference === 'system'
         ? systemScheme === 'dark'

@@ -1,0 +1,41 @@
+FAIL tests/integration/app.test.tsx (7.284 s)
+FAIL tests/unit/studio.test.ts
+FAIL tests/unit/music-resolution.test.ts
+FAIL tests/unit/catalog.test.ts
+FAIL tests/unit/virtual-keyboard.test.tsx
+FAIL tests/unit/mxl.test.ts
+FAIL tests/unit/musicxml-parser.test.ts
+FAIL tests/unit/audio-port.test.ts
+FAIL tests/unit/settings.test.ts
+FAIL tests/unit/studio-layout-preferences.test.ts
+FAIL tests/unit/keyboard-shortcuts.test.ts
+PASS tests/unit/music-staff.test.ts
+PASS tests/unit/studio-settings-popup.test.tsx
+PASS tests/unit/tuner-screen.test.tsx
+PASS tests/unit/metronome.test.tsx
+PASS tests/unit/playback-engine.test.ts
+PASS tests/unit/instrument-preferences.test.ts
+PASS tests/unit/score-pages.test.ts
+PASS tests/unit/metronome-engine.test.ts
+PASS tests/unit/content.test.ts
+PASS tests/unit/terms.test.ts
+PASS tests/unit/tuner.test.ts
+PASS tests/unit/metronome-preferences.test.ts
+PASS tests/unit/music-model.test.ts
+PASS tests/unit/metronome-clock.test.ts
+PASS tests/unit/ads-consent.test.ts
+PASS tests/unit/web-microphone.test.ts
+FAIL tests/integration/app.test.tsx (7.284 s)
+FAIL tests/unit/studio.test.ts
+FAIL tests/unit/music-resolution.test.ts
+FAIL tests/unit/catalog.test.ts
+FAIL tests/unit/virtual-keyboard.test.tsx
+FAIL tests/unit/mxl.test.ts
+FAIL tests/unit/musicxml-parser.test.ts
+FAIL tests/unit/audio-port.test.ts
+FAIL tests/unit/settings.test.ts
+FAIL tests/unit/studio-layout-preferences.test.ts
+FAIL tests/unit/keyboard-shortcuts.test.ts
+Test Suites: 11 failed, 16 passed, 27 total
+Tests:       39 failed, 172 passed, 211 total
+Time:        10.46 s

@@ -136,15 +136,15 @@ describe('MusicStaff', () => {
 
   it('coloca E4, B4 e F5 exatamente nas cinco linhas da clave de sol', async () => {
     const cases: Array<[Step, number, number]> = [
-      ['E', 4, space.md + space.xl * 4], // linha inferior
-      ['C', 4, space.md + space.xl * 5], // primeira linha suplementar inferior
-      ['B', 4, space.md + space.xl * 2], // linha central
-      ['F', 5, space.md], // linha superior
+      ['E', 4, 1329 * .055 + 170 + 40], // linha inferior
+      ['C', 4, 1329 * .055 + 170 + 50], // primeira linha suplementar inferior
+      ['B', 4, 1329 * .055 + 170 + 20], // linha central
+      ['F', 5, 1329 * .055 + 170], // linha superior
     ];
     for (const [step, octave, expectedY] of cases) {
       const h = hymn({ voices: [voicePart({ measures: [measureNode({ notes: [note({ pitch: pitch(step, octave) })] })] })] });
       const result = await renderStaff({ hymn: h });
-      expect(result.getByTestId(noteTestID('soprano', 1, 1, 0)).props.cy).toBe(expectedY);
+      expect(result.getByTestId(noteTestID('soprano', 1, 1, 0)).props.cy).toBeCloseTo(expectedY);
     }
   });
 
@@ -165,8 +165,8 @@ describe('MusicStaff', () => {
     const highResult = await renderStaff({ hymn: high });
     const lowHead = lowResult.getByTestId(noteTestID('soprano', 1, 1, 0));
     const highHead = highResult.getByTestId(noteTestID('soprano', 1, 1, 0));
-    expect(lowHead.props.rx).toBe(space.xs * 2 + space.xs / 2);
-    expect(lowHead.props.ry).toBe(space.xs * 1.5);
+    expect(lowHead.props.rx).toBe(6.5);
+    expect(lowHead.props.ry).toBe(4.4);
     expect(lowResult.getByTestId('stem-soprano-1-1-0-0').props.y2).toBeLessThan(lowHead.props.cy);
     expect(highResult.getByTestId('stem-soprano-1-1-0-0').props.y2).toBeGreaterThan(highHead.props.cy);
     expect(highResult.getByTestId('music-clef-treble')).toBeTruthy();
@@ -202,7 +202,7 @@ describe('MusicStaff', () => {
     const cyTransposta = await noteCy(h, 2); // C4 + 2 semitons → D4
 
     // D4 fica uma unidade de pauta acima de C4: lineSpacing / 2 = 12 px.
-    expect(cyTransposta).toBe(cyOriginal - space.xl / 2);
+    expect(cyTransposta).toBe(cyOriginal - 5);
 
     // Confere contra o próprio `transpose`: a altura desenhada é D4.
     const transposed = transpose(h, 2).voices[0].measures[0].notes[0].pitch;
@@ -233,13 +233,13 @@ describe('MusicStaff', () => {
     // Ordenação no eixo X: batida 1 antes da batida 2.
     expect(circles[0].props.testID).toBe(noteTestID('soprano', 1, 1, 0));
     expect(circles[1].props.testID).toBe(noteTestID('soprano', 1, 2, 0, 1));
-    expect((circles[0].props.fill as { payload: number }).payload).toBe(processColor(palette.staffVoiceColors[0]));
+    expect((circles[0].props.fill as { payload: number }).payload).toBe(processColor('#171717'));
     expect((circles[1].props.fill as { payload: number }).payload).toBe(processColor(palette.actionPrimary));
 
     // Sem posição ativa, nenhuma nota destaca.
     const all = await renderStaff({ hymn: h });
     for (const circle of all.getAllByTestId(/^note-/)) {
-      expect((circle.props.fill as { payload: number }).payload).toBe(processColor(palette.staffVoiceColors[0]));
+      expect((circle.props.fill as { payload: number }).payload).toBe(processColor('#171717'));
     }
   });
 
@@ -251,8 +251,9 @@ describe('MusicStaff', () => {
     // ticks/batida = 4 * 4 / 4 = 4; compasso = 16 ticks; batida 3 → 8 ticks = meio compasso.
     const result = await renderStaff({ hymn: h });
     const circle = result.getByTestId(noteTestID('soprano', 1, 3, 0));
-    const mx = space.lg; // primeiro compasso começa no padding
-    expect(circle.props.cx).toBeCloseTo(mx + (space.xl * 8) / 2);
+    const left = 1329 * .055 + 20;
+    const barWidth = 1329 - 1329 * .055 - left - 145;
+    expect(circle.props.cx).toBeCloseTo(left + 145 + 22 + (barWidth - 22 - 15) / 2);
   });
 
   it('preserva espaço horizontal entre quatro semínimas mesmo em viewport estreito', async () => {

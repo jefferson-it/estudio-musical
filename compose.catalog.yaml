@@ -7,7 +7,7 @@ services:
       CATALOG_SOURCE_DIR: /catalog-source
       CATALOG_OUTPUT_DIR: /catalog-output
       CATALOG_VERSION: ${CATALOG_VERSION:-}
-    volumes: ["./catalog-source:/catalog-source:ro", "./.catalog-dist:/catalog-output"]
+    volumes: ["${CATALOG_SOURCE_HOST_DIR:-./catalog-source}:/catalog-source:ro", "./.catalog-dist:/catalog-output"]
     read_only: true
     tmpfs: [/tmp]
     security_opt: [no-new-privileges:true]

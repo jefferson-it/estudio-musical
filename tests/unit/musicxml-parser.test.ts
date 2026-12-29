@@ -84,6 +84,39 @@ const FIXTURES: Record<string, string> = {
   </part>
 </score-partwise>`,
 
+  'satb-acordes.hmx': `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <movement-title>Hino SATB agrupado</movement-title>
+  <part-list>
+    <score-part id="P1"><part-name>Parte I e II</part-name></score-part>
+    <score-part id="P2"><part-name>Parte III e IV</part-name></score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef number="1"><sign>G</sign><line>2</line></clef>
+      </attributes>
+      <note><voice>1</voice><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type></note>
+      <note><chord/><voice>1</voice><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type></note>
+      <note><voice>2</voice><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><type>quarter</type></note>
+    </measure>
+  </part>
+  <part id="P2">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <time><beats>4</beats><beat-type>4</beat-type></time>
+        <clef number="1"><sign>F</sign><line>4</line></clef>
+      </attributes>
+      <note><voice>1</voice><pitch><step>C</step><octave>3</octave></pitch><duration>4</duration><type>quarter</type></note>
+      <note><chord/><voice>1</voice><pitch><step>G</step><octave>3</octave></pitch><duration>4</duration><type>quarter</type></note>
+      <note><voice>2</voice><pitch><step>B</step><octave>2</octave></pitch><duration>4</duration><type>quarter</type></note>
+    </measure>
+  </part>
+</score-partwise>`,
+
   'tuplet.hmx': `<?xml version="1.0" encoding="UTF-8"?>
 <score-partwise version="3.1">
   <movement-title>Tuinhas</movement-title>
@@ -398,6 +431,18 @@ describe('parser MusicXML/MXL local (fatia 3)', () => {
 
       const outra = h.voices[2];
       expect(outra.measures[0].notes).toHaveLength(1);
+    });
+
+    it('separa pares SATB exportados como acordes no mesmo identificador de voz', () => {
+      const h = parseMusicXml(fixture('satb-acordes.hmx'));
+      expect(h.voices.map(({ voice }) => voice)).toEqual(['soprano', 'contralto', 'tenor', 'baixo']);
+      const pitches = (voice: string) => h.voices.find((part) => part.voice === voice)!.measures[0].notes
+        .filter((note) => note.kind === 'note' && note.pitch)
+        .map((note) => `${note.pitch!.step}${note.pitch!.octave}`);
+      expect(pitches('soprano')).toEqual(['G4']);
+      expect(pitches('contralto')).toEqual(['D4', 'C4']);
+      expect(pitches('tenor')).toEqual(['G3']);
+      expect(pitches('baixo')).toEqual(['B2', 'C3']);
     });
   });
 

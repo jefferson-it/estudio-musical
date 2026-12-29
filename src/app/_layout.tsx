@@ -1,6 +1,7 @@
 import { Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts, Manrope_400Regular, Manrope_500Medium, Manrope_600SemiBold } from '@expo-google-fonts/manrope';
 import { useEffect } from 'react';
 
 import { TermsGate } from '@/components/terms-gate';
@@ -24,7 +25,12 @@ export default function RootLayout() {
 function RootNavigator() {
   const { palette, settings, hydrated: settingsHydrated } = useAppTheme();
   const { hydrated: termsHydrated } = useTerms();
-  const ready = settingsHydrated && termsHydrated;
+  const [fontsLoaded, fontError] = useFonts({
+    Manrope_400Regular,
+    Manrope_500Medium,
+    Manrope_600SemiBold,
+  });
+  const ready = settingsHydrated && termsHydrated && (fontsLoaded || !!fontError);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);

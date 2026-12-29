@@ -824,7 +824,25 @@ function parseNote(
 
   const notationsNode = findDirectChild(noteNode, 'notations');
   const events = parseNotations(notationsNode, position, voice, origin);
-  const recognized = new Set(['pitch', 'rest', 'duration', 'type', 'dot', 'tie', 'time-modification', 'voice', 'staff', 'notations', 'accidental', 'chord']);
+  const engraving: NonNullable<Note['engraving']> = {};
+  const x = Number(noteNode.attrs['default-x']);
+  if (Number.isFinite(x)) engraving.x = x;
+  const stem = getDirectText(findDirectChild(noteNode, 'stem'));
+  if (stem === 'up' || stem === 'down' || stem === 'none') engraving.stem = stem;
+  engraving.chord = !!findDirectChild(noteNode, 'chord');
+  engraving.lane = (getDirectText(findDirectChild(noteNode, 'staff')) || '1') + ':' + (getDirectText(findDirectChild(noteNode, 'voice')) || '1');
+  const writtenAccidental = getDirectText(findDirectChild(noteNode, 'accidental'));
+  if (writtenAccidental) engraving.accidental = writtenAccidental;
+  const lyrics = children.filter(child => child.tag === 'lyric').map((child, index) => ({
+    verse: Number(child.attrs.number) || index + 1,
+    text: elementChildren(child).filter(item => item.tag === 'text' || item.tag === 'elision').map(item => getDirectText(item)).join(''),
+    syllabic: getDirectText(findDirectChild(child, 'syllabic')),
+    extend: !!findDirectChild(child, 'extend'),
+  }));
+  if (lyrics.length) engraving.lyrics = lyrics;
+  const beams = children.filter(child => child.tag === 'beam').map(child => ({ number: Number(child.attrs.number) || 1, type: getDirectText(child) }));
+  if (beams.length) engraving.beams = beams;
+  const recognized = new Set(['stem', 'lyric', 'beam', 'pitch', 'rest', 'duration', 'type', 'dot', 'tie', 'time-modification', 'voice', 'staff', 'notations', 'accidental', 'chord']);
   for (const child of children) {
     if (!recognized.has(child.tag)) events.push(unsupported(child, position, voice, origin));
   }
@@ -835,6 +853,7 @@ function parseNote(
     duration,
     voice,
     position,
+    engraving,
     ...(tie ? { tie } : {}),
     ...(tuplet ? { tuplet } : {}),
     traceability: traceability(grace ? 'nao-suportado' : 'identificado', `${origin}:linha ${line}`),
@@ -983,7 +1002,16 @@ export function parseMusicXml(xmlString: string, origin = 'MusicXML'): Hymn {
       const declaredNumber = Number(measureNode.attrs.number);
       const number = Number.isSafeInteger(declaredNumber) && declaredNumber > previousNumber ? declaredNumber : previousNumber + 1;
       previousNumber = number;
-      const measure: Measure = { number, notes: [], repeats: [], voltas: [] };
+      const print = findDirectChild(measureNode, 'print');
+      const staffLayout = print && findDirectChild(print, 'staff-layout');
+      const width = Number(measureNode.attrs.width);
+      const staffDistance = Number(getDirectText(staffLayout && findDirectChild(staffLayout, 'staff-distance')));
+      const measure: Measure = { number, notes: [], repeats: [], voltas: [], engraving: {
+        ...(width > 0 ? { width } : {}),
+        newSystem: print?.attrs['new-system'] === 'yes',
+        newPage: print?.attrs['new-page'] === 'yes',
+        ...(staffDistance > 0 ? { staffDistance } : {}),
+      } };
       const starts = new Map<string, number>();
       let cursor = 0;
       let maximum = 0;
@@ -1039,6 +1067,8 @@ export function parseMusicXml(xmlString: string, origin = 'MusicXML'): Hymn {
           }
           case 'barline':
             parseBarline(child, measure.repeats);
+            const barStyle = getDirectText(findDirectChild(child, 'bar-style'));
+            if (barStyle && child.attrs.location !== 'left') measure.engraving!.barStyle = barStyle;
             for (const entry of elementChildren(child)) {
               if (entry.tag === 'ending') {
                 if (!parseEnding(entry, measure.voltas)) events.push(unsupported(entry, positionAt(cursor), 'all', origin));
@@ -1080,9 +1110,69 @@ export function parseMusicXml(xmlString: string, origin = 'MusicXML'): Hymn {
       }
     }
     for (const hairpin of hairpins.values()) hairpin.traceability.status = 'nao-suportado';
-    for (const lane of partLanes.values()) voices.push({ voice: lane.voice, measures: lane.measures });
+    for (const lane of partLanes.values()) voices.push({ voice: lane.voice, staffId: (part.attrs.id || String(partIndex)) + '/' + lane.staff, measures: lane.measures });
     hymnKey ??= state.hymnKey;
     hymnSignature ??= state.hymnTimeSignature;
+  }
+
+  if (voices.length === 4 && voices.every(({ voice }) => voice.startsWith('voice-'))) {
+    const treble = voices.filter(({ measures }) => measures[0]?.clef?.sign === 'G');
+    const bass = voices.filter(({ measures }) => measures[0]?.clef?.sign === 'F');
+    if (treble.length === 2 && bass.length === 2) {
+      const satb = new Map<VoiceId, VoiceId>([
+        [treble[0].voice, 'soprano'], [treble[1].voice, 'contralto'],
+        [bass[0].voice, 'tenor'], [bass[1].voice, 'baixo'],
+      ]);
+      const diatonic: Record<Step, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+      const alteration: Record<Accidental, number> = { natural: 0, sharp: 1, flat: -1, 'double-sharp': 2, 'double-flat': -2 };
+      const pitchValue = (note: Note) => {
+        const pitch = note.pitch!;
+        return (pitch.octave + 1) * 12 + diatonic[pitch.step] + alteration[pitch.accidental];
+      };
+      const separateChordVoices = (upper: VoicePart, lower: VoicePart) => {
+        for (const upperMeasure of upper.measures) {
+          const lowerMeasure = lower.measures.find(({ number }) => number === upperMeasure.number);
+          if (!lowerMeasure) continue;
+          const simultaneous = new Map<string, Note[]>();
+          for (const note of upperMeasure.notes) {
+            if (note.kind !== 'note' || !note.pitch) continue;
+            const key = `${note.position.beat}:${note.position.offset}`;
+            const group = simultaneous.get(key) ?? [];
+            group.push(note);
+            simultaneous.set(key, group);
+          }
+          const moved = new Set<Note>();
+          for (const group of simultaneous.values()) {
+            // MuseScore exporta SATB em dois pentagramas: as duas cabeças do acorde
+            // compartilham <voice>, embora sejam linhas vocais independentes.
+            // Só separamos pares simultâneos de mesma duração; acordes maiores e
+            // sobreposições ambíguas permanecem intactos em vez de serem adivinhados.
+            if (group.length !== 2 || group[0].duration.ticks !== group[1].duration.ticks) continue;
+            const [lowerNote] = [...group].sort((a, b) => pitchValue(a) - pitchValue(b));
+            moved.add(lowerNote);
+            lowerMeasure.notes.push(lowerNote);
+          }
+          if (moved.size) upperMeasure.notes = upperMeasure.notes.filter((note) => !moved.has(note));
+        }
+      };
+      separateChordVoices(treble[0], treble[1]);
+      separateChordVoices(bass[0], bass[1]);
+      for (const part of voices) {
+        const canonical = satb.get(part.voice);
+        if (!canonical) continue;
+        part.voice = canonical;
+        for (const measure of part.measures) {
+          measure.notes = measure.notes.map((note) => ({ ...note, voice: canonical }));
+        }
+      }
+      for (let index = 0; index < events.length; index++) {
+        const event = events[index];
+        if (event.voiceScope !== 'all') {
+          const canonical = satb.get(event.voiceScope);
+          if (canonical) events[index] = { ...event, voiceScope: canonical };
+        }
+      }
+    }
   }
 
   if (voices.length === 0) throw new MusicXmlParseError('Nenhuma nota ou pausa foi encontrada na partitura.');
@@ -1090,10 +1180,25 @@ export function parseMusicXml(xmlString: string, origin = 'MusicXML'): Hymn {
     for (const measure of voice.measures) measure.durationTicks = measureSpan.get(measure.number) || undefined;
   }
 
+  const defaults = findDirectChild(root, 'defaults');
+  const pageLayout = defaults && findDirectChild(defaults, 'page-layout');
+  const margins = pageLayout && findDirectChild(pageLayout, 'page-margins');
+  const positive = (parent: XmlNode | undefined, tag: string) => {
+    const n = Number(getDirectText(parent && findDirectChild(parent, tag)));
+    return n > 0 && Number.isFinite(n) ? n : undefined;
+  };
+  const identification = findDirectChild(root, 'identification');
+  const composer = identification && elementChildren(identification).find(child => child.tag === 'creator' && child.attrs.type === 'composer');
+  const credits = elementChildren(root).filter(child => child.tag === 'credit').flatMap(child => elementChildren(child).filter(word => word.tag === 'credit-words'));
+  const author = getDirectText(composer) || getDirectText(credits.find(word => word.attrs.justify === 'right'));
+  const editorialTitle = getDirectText(credits.find(word => word.attrs.justify === 'center'));
+  const editorialNumber = Number(getDirectText(credits.find(word => word.attrs.justify === 'left')));
+  const displayTitle = editorialTitle && (title === 'Partitura sem título' || /^(hino|coro)\s*[- ]?\d+$/i.test(title)) ? editorialTitle : title;
   return {
-    id, title, key: hymnKey ?? { tonic: 'C', accidental: 'natural', mode: 'maior' },
+    engraving: { width: positive(pageLayout, 'page-width'), height: positive(pageLayout, 'page-height'), leftMargin: positive(margins, 'left-margin'), rightMargin: positive(margins, 'right-margin'), topMargin: positive(margins, 'top-margin'), bottomMargin: positive(margins, 'bottom-margin') },
+    id, title: displayTitle, ...(Number.isInteger(editorialNumber) && editorialNumber > 0 ? { number: editorialNumber } : {}), key: hymnKey ?? { tonic: 'C', accidental: 'natural', mode: 'maior' },
     timeSignature: hymnSignature ?? initialTime, divisions, voices, events,
-    metadata: { source: origin, schemaVersion: 1 },
+    metadata: { source: origin, schemaVersion: 1, ...(author ? { composer: author } : {}) },
     traceability: traceability('identificado', origin),
   };
 }

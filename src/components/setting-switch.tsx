@@ -10,6 +10,7 @@ type SettingSwitchProps = {
   value: boolean;
   onValueChange: (value: boolean) => void;
   testID: string;
+  disabled?: boolean;
 };
 
 export function SettingSwitch({
@@ -18,6 +19,7 @@ export function SettingSwitch({
   value,
   onValueChange,
   testID,
+  disabled = false,
 }: SettingSwitchProps) {
   const { palette } = useAppTheme();
 
@@ -34,6 +36,7 @@ export function SettingSwitch({
         accessibilityLabel={label}
         accessibilityHint={description}
         value={value}
+        disabled={disabled}
         onValueChange={onValueChange}
         trackColor={{ false: palette.borderMuted, true: palette.actionPrimary }}
         thumbColor={value ? palette.actionPrimaryText : palette.surface}

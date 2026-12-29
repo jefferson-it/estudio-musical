@@ -144,6 +144,17 @@ export interface Tuplet {
   normal: number;
 }
 
+/** Dados editoriais do MusicXML, independentes da execução musical. */
+export interface NoteEngraving {
+  x?: number;
+  stem?: 'up' | 'down' | 'none';
+  chord?: boolean;
+  lane?: string;
+  accidental?: string;
+  lyrics?: { verse: number; text: string; syllabic?: string; extend?: boolean }[];
+  beams?: { number: number; type: string }[];
+}
+
 export interface Note {
   /** 'note' = nota com altura; 'rest' = pausa/silêncio (não descartado). */
   kind: 'note' | 'rest';
@@ -154,6 +165,7 @@ export interface Note {
   voice: VoiceId;
   /** Posição musical onde a nota começa. */
   position: MusicalPosition;
+  engraving?: NoteEngraving;
   /** Ligação (tie) com a nota seguinte/anterior, quando houver. */
   tie?: TieType;
   /** Tuplet (tercina/quiáltera) a que a nota pertence, quando houver. */
@@ -190,8 +202,17 @@ export interface Volta {
   type: 'start' | 'stop';
 }
 
+export interface MeasureEngraving {
+  width?: number;
+  newSystem?: boolean;
+  newPage?: boolean;
+  staffDistance?: number;
+  barStyle?: string;
+}
+
 export interface Measure {
   number: number;
+  engraving?: MeasureEngraving;
   clef?: { sign: 'G' | 'F' | 'C'; line: number };
   /** Duração real escrita, inclusive em anacruses e compassos incompletos. */
   durationTicks?: number;
@@ -233,6 +254,8 @@ export interface HymnMetadata {
 export interface VoicePart {
   voice: VoiceId;
   instrument?: string;
+  /** Identidade do pentagrama original (não da voz de playback). */
+  staffId?: string;
   measures: Measure[];
 }
 
@@ -252,6 +275,7 @@ export interface Hymn {
   events: InterpretationEvent[];
   /** Indicações da partitura substituídas no mesmo ponto pela camada do Maestro. */
   interpretationOverrides?: { score: InterpretationEvent; maestro: InterpretationEvent }[];
+  engraving?: { width?: number; height?: number; leftMargin?: number; rightMargin?: number; topMargin?: number; bottomMargin?: number };
   metadata: HymnMetadata;
   traceability: MusicalTraceability;
 }

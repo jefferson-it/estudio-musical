@@ -68,15 +68,46 @@ def prepare(sources, output, converter):
         if not any("/measure/note" in key for key in result_elements):
             raise ValueError(f"Exportação sem notas ou pausas: {source.name}")
         pack_mxl(directory)
+        mxl = directory / "score.mxl"
+        interpretation = directory / "interpretation.json"
+        interpretation_data = {
+            "schemaVersion": 1,
+            "hymnId": identifier,
+            "status": "pending",
+            "rightsStatus": "pending",
+            "source": {
+                "format": "MSCX",
+                "path": str(source.relative_to(sources)),
+                "sha256": digest(source),
+                "sizeBytes": source.stat().st_size,
+            },
+            "audit": {
+                "maestroReference": "pending",
+                "pageMapping": "pending",
+                "voiceMapping": "pending",
+                "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido.",
+            },
+            "events": [],
+        }
+        interpretation.write_text(
+            json.dumps(interpretation_data, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
         records.append({
             "id": identifier,
             "source": str(source.relative_to(sources)),
+            "sourceBytes": source.stat().st_size,
             "sourceSha256": digest(source),
+            "musicXmlBytes": score.stat().st_size,
             "musicXmlSha256": digest(score),
-            "mxlSha256": digest(directory / "score.mxl"),
+            "mxlBytes": mxl.stat().st_size,
+            "mxlSha256": digest(mxl),
+            "interpretationBytes": interpretation.stat().st_size,
+            "interpretationSha256": digest(interpretation),
             "mscxElements": source_elements,
             "musicXmlElements": result_elements,
             "musicalReview": "pending",
+            "rightsReview": "pending",
         })
     (output / "inventory.json").write_text(json.dumps({
         "schemaVersion": 1,
