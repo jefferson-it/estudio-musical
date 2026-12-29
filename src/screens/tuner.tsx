@@ -1,6 +1,6 @@
 import { requestRecordingPermissionsAsync, useAudioStream, type AudioStreamBuffer } from 'expo-audio';
 import { useFocusEffect } from 'expo-router';
-import { Mic } from 'lucide-react-native';
+import { MicrophoneIcon } from 'phosphor-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 
@@ -249,7 +249,7 @@ export function TunerScreen() {
     {Platform.OS === 'web' ? <AppText variant="caption" color={palette.textMuted}>Permita o microfone no navegador. Use HTTPS ou localhost.</AppText> : null}
     {status === 'denied' || status === 'error' ? <View style={[styles.card, { backgroundColor: palette.dangerBg, borderColor: palette.error, borderWidth: palette.borderWidth }]}>
       <AppText testID={status === 'denied' ? 'tuner-permission-denied' : 'tuner-microphone-error'} variant="body" color={palette.dangerFg}>{status === 'denied' ? 'Microfone sem permissão. Autorize nas configurações do navegador ou aparelho e tente novamente.' : 'Não foi possível iniciar o microfone. No navegador, confira HTTPS ou localhost e toque em tentar novamente.'}</AppText>
-      <AppPressable testID="tuner-retry-button" accessibilityRole="button" accessibilityLabel="Tentar acessar microfone novamente" onPress={() => { void startListening(); }} style={() => [styles.listenButton, { backgroundColor: palette.actionPrimary, borderColor: palette.border, borderWidth: palette.borderWidth }]}><Mic size={22} color={palette.actionPrimaryText} /><AppText variant="button" color={palette.actionPrimaryText}>Tentar novamente</AppText></AppPressable>
+      <AppPressable testID="tuner-retry-button" accessibilityRole="button" accessibilityLabel="Tentar acessar microfone novamente" onPress={() => { void startListening(); }} style={() => [styles.listenButton, { backgroundColor: palette.actionPrimary, borderColor: palette.border, borderWidth: palette.borderWidth }]}><MicrophoneIcon size={22} color={palette.actionPrimaryText} weight="regular" /><AppText variant="button" color={palette.actionPrimaryText}>Tentar novamente</AppText></AppPressable>
     </View> : null}
     <View style={[styles.card, { backgroundColor: palette.surface, borderColor: palette.border, borderWidth: palette.borderWidth }]}>
       <AppText variant="subheading">Referência Lá4</AppText>

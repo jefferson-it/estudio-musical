@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ChevronRight, FileText, RotateCcw } from 'lucide-react-native';
+import { ArrowCounterClockwiseIcon, CaretRightIcon, FileTextIcon } from 'phosphor-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -56,7 +56,7 @@ export function TermsStatusCard() {
             styles.iconWrap,
             { backgroundColor: palette.surfaceMuted, borderColor: palette.border },
           ]}>
-          <FileText size={20} color={palette.text} strokeWidth={2.3} />
+          <FileTextIcon size={20} color={palette.text} weight="regular" />
         </View>
 
         <View style={styles.copy}>
@@ -75,7 +75,7 @@ export function TermsStatusCard() {
           </AppText>
         </View>
 
-        <ChevronRight size={22} color={palette.textMuted} strokeWidth={2.5} />
+        <CaretRightIcon size={22} color={palette.textMuted} weight="regular" />
       </AppPressable>
 
       <View style={[styles.divider, { backgroundColor: palette.borderMuted }]} />
@@ -96,7 +96,7 @@ export function TermsStatusCard() {
           },
           pressed ? { opacity: 0.8 } : null,
         ]}>
-        <RotateCcw size={18} color={palette.text} strokeWidth={2.4} />
+        <ArrowCounterClockwiseIcon size={18} color={palette.text} weight="regular" />
         <AppText variant="button" style={styles.reopenLabel}>
           {needsAcceptance ? 'Abrir aceite dos Termos' : 'Reabrir aceite dos Termos'}
         </AppText>

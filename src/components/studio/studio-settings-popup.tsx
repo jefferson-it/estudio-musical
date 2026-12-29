@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   categories: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   numeric: { minWidth: 32, textAlign: 'center', fontVariant: ['tabular-nums'] },
   choice: { minHeight: 44, minWidth: 44, maxWidth: '100%', paddingHorizontal: space.sm, alignItems: 'center', justifyContent: 'center', borderWidth: borderWidth.thin, borderRadius: radius.sm },
-  search: { minHeight: 44, borderWidth: borderWidth.thin, borderRadius: radius.md, paddingHorizontal: space.sm },
+  search: { minHeight: 44, borderWidth: borderWidth.thin, borderRadius: radius.md, paddingHorizontal: space.sm, fontFamily: 'Manrope_400Regular', fontSize: 16 },
   toggleTarget: { minHeight: 44, justifyContent: 'center' },
   toggle: { width: 52, height: 30, borderWidth: borderWidth.thin, borderRadius: radius.pill, padding: 3, justifyContent: 'center' },
   thumb: { width: 22, height: 22, borderRadius: radius.pill },

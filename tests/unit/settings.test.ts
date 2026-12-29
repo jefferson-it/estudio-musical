@@ -113,7 +113,7 @@ describe('semantic theme tokens', () => {
     });
     expect(issues.length).toBeGreaterThan(0);
     expect(issues.some((issue) => issue.includes('4.5:1'))).toBe(true);
-    expect(issues.some((issue) => issue.includes('3.0:1'))).toBe(true);
+    expect(issues.some((issue) => issue.includes('4.5:1'))).toBe(true);
   });
 
   it('exposes only one identity with light, dark and high contrast modes', () => {

@@ -50,10 +50,12 @@ describe('legal content', () => {
     expect(text).toMatch(/Expo 58\.1\.5 — MIT/);
     expect(text).toMatch(/Expo Router 58\.1\.2 — MIT/);
     expect(text).toMatch(/lucide-react-native 1\.96\.0 — ISC/);
+    expect(text).toMatch(/phosphor-react-native 3\.0\.6 — MIT/);
     expect(text).toMatch(/react-native-svg 15\.16\.0 — MIT/);
     expect(text).toMatch(/expo-linear-gradient 58\.0\.4 — MIT/);
-    expect(text).toMatch(/fonte do sistema operacional/);
-    expect(text).not.toMatch(/Fraunces|Manrope/);
+    expect(text).toMatch(/@expo-google-fonts\/manrope 0\.4\.3 — MIT/);
+    expect(text).toMatch(/Manrope — SIL Open Font License 1\.1/);
+    expect(text).toMatch(/família Manrope/);
   });
 
   it('keeps terms aligned with the acceptance behavior', () => {

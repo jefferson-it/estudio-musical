@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, ChevronUp, ExternalLink, Info, ScrollText } from 'lucide-react-native';
+import { ArrowLeftIcon, ArrowSquareOutIcon, CaretDownIcon, CaretUpIcon, InfoIcon, ScrollIcon } from 'phosphor-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -36,7 +36,7 @@ export function LegalScreen({ document }: LegalScreenProps) {
     <Screen testID={`legal-${document.id}-screen`} wide contentStyle={styles.content}>
       <View style={desktop ? styles.desktopHeading : styles.mobileHeading}>
       <AppPressable testID="legal-back" accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} style={({ pressed }) => [styles.back, { backgroundColor: palette.surface, borderColor: palette.border, opacity: pressed ? 0.75 : 1 }]}>
-        <ArrowLeft size={18} color={palette.text} /><AppText variant="button">Voltar</AppText>
+        <ArrowLeftIcon size={18} color={palette.text} weight="regular" /><AppText variant="button">Voltar</AppText>
       </AppPressable>
       <View style={[styles.heading, desktop && styles.desktopHeadingCopy]}>
         <View
@@ -44,7 +44,7 @@ export function LegalScreen({ document }: LegalScreenProps) {
             styles.badge,
             { backgroundColor: palette.warningBg, borderColor: palette.border },
           ]}>
-          <ScrollText size={14} color={palette.warningFg} strokeWidth={2.6} aria-hidden={true} />
+          <ScrollIcon size={14} color={palette.warningFg} weight="regular" />
           <AppText variant="overline" color={palette.warningFg}>
             Documento provisório
           </AppText>
@@ -67,7 +67,7 @@ export function LegalScreen({ document }: LegalScreenProps) {
             boxShadow: shadow,
           },
         ]}>
-        <Info size={22} color={palette.warningFg} strokeWidth={2.4} aria-hidden={true} />
+        <InfoIcon size={22} color={palette.warningFg} weight="regular" />
         <AppText variant="bodyStrong" color={palette.warningFg} selectable style={styles.noticeText}>
           {document.notice}
         </AppText>
@@ -92,9 +92,9 @@ export function LegalScreen({ document }: LegalScreenProps) {
                 {section.heading}
               </AppText>
               {expanded ? (
-                <ChevronUp size={20} color={palette.textMuted} aria-hidden={true} />
+                <CaretUpIcon size={20} color={palette.textMuted} weight="regular" />
               ) : (
-                <ChevronDown size={20} color={palette.textMuted} aria-hidden={true} />
+                <CaretDownIcon size={20} color={palette.textMuted} weight="regular" />
               )}
             </AppPressable>
             {expanded ? (
@@ -141,7 +141,7 @@ export function LegalScreen({ document }: LegalScreenProps) {
             },
             pressed ? { opacity: 0.86 } : null,
           ]}>
-          <ExternalLink size={20} color={palette.text} strokeWidth={2.4} aria-hidden={true} />
+          <ArrowSquareOutIcon size={20} color={palette.text} weight="regular" />
           <AppText variant="button" color={palette.link}>
             {link.label}
           </AppText>

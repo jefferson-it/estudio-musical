@@ -91,11 +91,6 @@ export function LibraryPopup({
 
   const selectedHymnal = hymnals.find((item) => item.id === selectedHymnalId) ?? hymnals[0];
 
-  useEffect(() => {
-    if (!hymnals.length || hymnals.some((item) => item.id === selectedHymnalId)) return;
-    setSelectedHymnalId(hymnals[0].id);
-  }, [hymnals, selectedHymnalId]);
-
   const filtered = useMemo(() => {
     if (!selectedHymnal) return [];
     const editionItems = (catalog?.hymns ?? [])
@@ -364,7 +359,8 @@ function SectionTab({ testID, label, selected, onPress }: { testID: string; labe
         { backgroundColor: selected ? palette.surface : hovered || pressed ? palette.surfaceAccent : 'transparent' },
         selected ? { boxShadow: `0 1px 3px ${palette.shadow}` } : null,
       ]}>
-      <AppText variant="small" numberOfLines={1} style={{ fontSize: 11, fontWeight: '600', textAlign: 'center' }}
+      <AppText variant="small" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.72}
+        style={{ fontSize: 11, fontWeight: '600', textAlign: 'center' }}
         color={selected ? palette.text : palette.textMuted}>{label}</AppText>
     </AppPressable>
   );
@@ -474,12 +470,12 @@ function QuietButton({ label, onPress }: { label: string; onPress: () => void })
 const styles = StyleSheet.create({
   libraryBody: { flex: 1, minHeight: 0, gap: space.md },
   searchBox: {
-    minHeight: 52, borderWidth: borderWidth.thin, borderRadius: radius.md, paddingHorizontal: space.md,
+    minHeight: 52, borderWidth: borderWidth.thin, borderRadius: radius.sm, paddingHorizontal: space.md,
     flexDirection: 'row', alignItems: 'center', gap: space.sm,
   },
-  search: { flex: 1, minWidth: 0, minHeight: 48, fontSize: 15, fontFamily: 'Manrope_400Regular' },
+  search: { flex: 1, minWidth: 0, minHeight: 48, fontSize: 16, fontFamily: 'Manrope_400Regular' },
   clearSearch: { width: 36, height: 36, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  tabs: { minHeight: 44, flexDirection: 'row', borderRadius: radius.md, padding: space.xxs, gap: 2 },
+  tabs: { minHeight: 44, flexDirection: 'row', borderRadius: radius.sm, padding: space.xxs, gap: 2 },
   tab: { flex: 1, minWidth: 0, minHeight: 36, borderRadius: radius.sm, paddingHorizontal: 3, alignItems: 'center', justifyContent: 'center' },
   tonesScroll: { flexGrow: 0, flexShrink: 0, minHeight: 38 },
   tones: { alignItems: 'center', gap: space.xs, paddingRight: space.xs },

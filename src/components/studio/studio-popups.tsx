@@ -1,5 +1,5 @@
 import type { PropsWithChildren, ReactNode } from 'react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { XIcon } from 'phosphor-react-native';
 import { Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -26,7 +26,7 @@ export function StudioPopup({
   wide = false, bodyScrollable = true, fillHeight = false, children,
 }: PopupProps) {
   const { palette, settings } = useAppTheme();
-  const progress = useRef(new Animated.Value(0)).current;
+  const [progress] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     if (!visible) return;

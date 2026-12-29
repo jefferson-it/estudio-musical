@@ -51,6 +51,7 @@ export const licensesDocument: LegalDocument = {
       bullets: [
         '@react-native-async-storage/async-storage 2.2.0 — MIT',
         'lucide-react-native 1.96.0 — ISC',
+        'phosphor-react-native 3.0.6 — MIT',
         'react-native-svg 15.16.0 — MIT',
       ],
     },
@@ -72,8 +73,12 @@ export const licensesDocument: LegalDocument = {
     },
     {
       heading: 'Tipografia',
+      bullets: [
+        '@expo-google-fonts/manrope 0.4.3 — MIT.',
+        'Manrope — SIL Open Font License 1.1 (OFL-1.1).',
+      ],
       paragraphs: [
-        'O app usa a fonte do sistema operacional, sem fontes embutidas, para manter o aplicativo leve e respeitar as preferências de leitura do aparelho.',
+        'A interface usa a família Manrope, com pesos Regular, Medium e SemiBold. A licença do pacote e a licença da fonte são distintas.',
       ],
     },
     {

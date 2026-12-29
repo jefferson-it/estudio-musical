@@ -215,8 +215,8 @@ describe('navegação para os quatro destinos', () => {
     const target = await screen.findByTestId('hymnals-screen');
     expect(screen).toHavePathname('/hymnals');
     expect(screen.queryByTestId('studio-screen')).toBeNull();
-    expect(within(target).getByText('Sua estante de hinários')).toBeTruthy();
-    expect(within(target).getByTestId('hymnals-empty-open-pdf')).toBeTruthy();
+    expect(within(target).getByText('Hinários')).toBeTruthy();
+    expect(within(target).getByTestId('hymnals-add-pdf')).toBeTruthy();
 
     await testRouter.navigate('/studio');
     const studio = await screen.findByTestId('studio-screen');
@@ -253,7 +253,7 @@ describe('Configurações: persistência de tema e acessibilidade', () => {
     await screen.findByTestId('settings-screen');
 
     expect(screen.getByTestId('theme-section-toggle').props.accessibilityState).toMatchObject({ expanded: false });
-    expect(screen.getByText('Atual: Sistema')).toBeTruthy();
+    expect(screen.getByText('Atual: Sistema · Clássico')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('theme-section-toggle'));
     await fireEvent.press(screen.getByTestId('theme-mode-dark'));
     expect(screen.getByTestId('theme-confirm')).toBeTruthy();
@@ -273,7 +273,7 @@ describe('Configurações: persistência de tema e acessibilidade', () => {
     });
 
     expect(screen.getByTestId('theme-section-toggle').props.accessibilityState).toMatchObject({ expanded: false });
-    expect(screen.getByText('Atual: Escuro')).toBeTruthy();
+    expect(screen.getByText('Atual: Escuro · Clássico')).toBeTruthy();
     expect(screen.getByTestId('text-size-option-large').props.accessibilityState).toMatchObject({ checked: true });
     expect(screen.getByTestId('switch-high-contrast').props.value).toBe(true);
     expect(screen.getByTestId('switch-reduce-motion').props.value).toBe(true);

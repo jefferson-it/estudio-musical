@@ -1,5 +1,5 @@
 import { createElement, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, FileText } from 'lucide-react-native';
+import { CaretLeftIcon, CaretRightIcon, FilePdfIcon } from 'phosphor-react-native';
 import { File } from 'expo-file-system';
 import { ActivityIndicator, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -55,7 +55,7 @@ export function StudioPdfPreview({ uri, name, width, zoom, pageMode }: { uri: st
       }
     };
     return <View testID="studio-pdf-preview" style={styles.center}>
-      <FileText size={28} color={palette.actionPrimary}/>
+      <FilePdfIcon size={28} color={palette.actionPrimary} weight="regular"/>
       <AppPressable accessibilityRole="button" onPress={() => { void openExternal(); }} style={() => styles.button}>
         <AppText variant="button">Abrir no leitor do aparelho</AppText>
       </AppPressable>
@@ -76,13 +76,13 @@ export function StudioPdfPreview({ uri, name, width, zoom, pageMode }: { uri: st
       <AppPressable accessibilityRole="button" accessibilityLabel="Página anterior do PDF" disabled={first === 1}
         onPress={() => setPage(Math.max(1, first - spread))}
         style={({ pressed }) => [styles.button, { backgroundColor: palette.surfaceMuted, opacity: first === 1 || pressed ? 0.5 : 1 }]}>
-        <ChevronLeft size={20} color={palette.text}/>
+        <CaretLeftIcon size={20} color={palette.text} weight="regular"/>
       </AppPressable>
       <AppText variant="caption">{first === last ? first : `${first}–${last}`}/{pageCount}</AppText>
       <AppPressable accessibilityRole="button" accessibilityLabel="Próxima página do PDF" disabled={last === pageCount}
         onPress={() => setPage(Math.min(pageCount, first + spread))}
         style={({ pressed }) => [styles.button, { backgroundColor: palette.surfaceMuted, opacity: last === pageCount || pressed ? 0.5 : 1 }]}>
-        <ChevronRight size={20} color={palette.text}/>
+        <CaretRightIcon size={20} color={palette.text} weight="regular"/>
       </AppPressable>
     </View>
     <ScrollView key={first} style={styles.viewport} nestedScrollEnabled>

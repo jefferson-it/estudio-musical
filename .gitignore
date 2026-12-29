@@ -56,3 +56,5 @@ catalog-source/books/*
 # Python publisher tooling
 __pycache__/
 *.py[cod]
+
+/modules/studio-pdf/android/build/

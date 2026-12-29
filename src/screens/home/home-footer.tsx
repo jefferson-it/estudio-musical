@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react-native';
+import { ArrowSquareOutIcon } from 'phosphor-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -19,7 +19,7 @@ export function HomeFooter({onOpenTerms,onOpenPrivacy,onOpenCookies}:HomeFooterP
       <FooterLink label="Privacidade" testID="footer-privacy-link" onPress={onOpenPrivacy}/>
       <FooterLink label="Cookies" testID="footer-cookies-link" onPress={onOpenCookies}/>
       <AppPressable testID="footer-site-link" accessibilityRole="link" accessibilityLabel={SITE_LABEL} onPress={()=>void openExternalUrl(SITE_URL)} style={()=>styles.link}>
-        <AppText variant="caption" color={palette.link}>{SITE_LABEL}</AppText><ExternalLink size={12} color={palette.link}/>
+        <AppText variant="caption" color={palette.link}>{SITE_LABEL}</AppText><ArrowSquareOutIcon size={12} color={palette.link} weight="regular"/>
       </AppPressable>
     </View>
     <View style={styles.credits}>

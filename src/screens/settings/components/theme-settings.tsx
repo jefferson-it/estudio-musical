@@ -79,7 +79,10 @@ export function ThemeSettings() {
               return (
                 <AppPressable key={value} testID={`theme-option-${value}`} accessibilityRole="radio"
                   accessibilityState={{ checked: selected }} accessibilityLabel={`Tema ${label}`}
-                  onPress={() => change({ themeId: value, ...(value === 'gold' ? { goldKeys: true } : {}) })}
+                  onPress={() => change({
+                    themeId: value,
+                    goldKeys: value === 'gold' ? true : draft.themeId === 'gold' ? false : draft.goldKeys,
+                  })}
                   style={({ pressed, hovered }) => [
                     styles.option,
                     { backgroundColor: selected ? palette.surfaceAccent : pressed || hovered ? palette.surfaceMuted : palette.surface,
@@ -200,7 +203,7 @@ const styles = StyleSheet.create({
   colorFields: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   field: { flexGrow: 1, flexBasis: '46%', minWidth: 136, flexDirection: 'row', alignItems: 'center', gap: space.xs },
   fieldCopy: { flex: 1, minWidth: 0, gap: 1 },
-  input: { width: 88, minHeight: layout.minTouchTarget, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.xs, fontFamily: 'Manrope_500Medium', fontSize: 12 },
+  input: { width: 88, minHeight: layout.minTouchTarget, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.xs, fontFamily: 'Manrope_500Medium', fontSize: 16 },
   warning: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, padding: space.md, borderRadius: radius.md },
   warningCopy: { flex: 1, gap: space.xs },
   valid: { flexDirection: 'row', alignItems: 'center', gap: space.xs, padding: space.sm, borderRadius: radius.md },

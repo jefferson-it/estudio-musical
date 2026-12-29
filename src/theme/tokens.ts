@@ -144,8 +144,8 @@ export function themeContrastIssues(colors: ThemeColors): string[] {
   const pairs = [
     ['Texto e fundo', colors.text, colors.background, 4.5],
     ['Texto e superfície', colors.text, colors.surface, 4.5],
-    ['Cor principal e fundo', colors.primary, colors.background, 3],
-    ['Cor principal e superfície', colors.primary, colors.surface, 3],
+    ['Cor principal e fundo', colors.primary, colors.background, 4.5],
+    ['Cor principal e superfície', colors.primary, colors.surface, 4.5],
   ] as const;
   return pairs.flatMap(([label, foreground, background, minimum]) => {
     const ratio = contrastRatio(foreground, background);
@@ -231,7 +231,7 @@ export const space = {
   xxs: 4, xs: 8, sm: 12, md: 16, lg: 24, xl: 32, xxl: 40, xxxl: 48, section: 64,
 } as const;
 export const radius = {
-  xs: 4, sm: 8, md: 12, lg: 16, xl: 20, pill: 999, chip: 8, button: 10, card: 16, popup: 18,
+  xs: 4, sm: 8, md: 12, lg: 16, xl: 20, pill: 999, chip: 8, button: 10, card: 16, popup: 32,
 } as const;
 export const borderWidth = { hairline: 1, thin: 1, thick: 2, heavy: 2 } as const;
 export const shadowOffset = { x: 0, y: 2 } as const;

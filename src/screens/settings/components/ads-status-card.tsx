@@ -1,4 +1,4 @@
-import { Megaphone } from 'lucide-react-native';
+import { MegaphoneIcon } from 'phosphor-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -49,7 +49,7 @@ export function AdsStatusCard() {
             styles.iconWrap,
             { backgroundColor: palette.surfaceMuted, borderColor: palette.border },
           ]}>
-          <Megaphone size={20} color={palette.text} strokeWidth={2.3} />
+          <MegaphoneIcon size={20} color={palette.text} weight="regular" />
         </View>
         <View style={styles.headerCopy}>
           <AppText variant="subheading">

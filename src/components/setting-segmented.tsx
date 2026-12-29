@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react-native';
+import { CheckIcon } from 'phosphor-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -46,7 +46,7 @@ export function SettingSegmented<T extends string>({
                 opacity: pressed ? 0.8 : 1,
               },
             ]}>
-            {selected ? <Check size={16} color={palette.actionPrimary} strokeWidth={2.8} /> : null}
+            {selected ? <CheckIcon size={16} color={palette.actionPrimary} weight="regular" /> : null}
             <AppText variant="button" color={selected ? palette.actionPrimary : palette.text} style={styles.optionLabel}>
               {option.label}
             </AppText>

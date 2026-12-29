@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ExternalLink, X } from 'lucide-react-native';
+import { ArrowSquareOutIcon, XIcon } from 'phosphor-react-native';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -74,7 +74,7 @@ export function TermsGate() {
                 { borderColor: palette.border, backgroundColor: palette.surface },
                 pressed ? { opacity: 0.7 } : null,
               ]}>
-              <X size={22} color={palette.text} strokeWidth={2.6} />
+              <XIcon size={22} color={palette.text} weight="regular" />
             </AppPressable>
           </View>
 
@@ -114,7 +114,7 @@ export function TermsGate() {
               <AppText variant="label" color={palette.link} style={styles.underline}>
                 Ler os Termos de Uso completos
               </AppText>
-              <ExternalLink size={17} color={palette.link} strokeWidth={2.5} />
+              <ArrowSquareOutIcon size={17} color={palette.link} weight="regular" />
             </AppPressable>
           </ScrollView>
 

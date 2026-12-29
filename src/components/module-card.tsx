@@ -1,4 +1,4 @@
-import { ArrowUpRight, type LucideIcon } from 'lucide-react-native';
+import { ArrowUpRightIcon, type Icon } from 'phosphor-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
@@ -9,7 +9,7 @@ import { layout, motion, radius, shadowFor, space, type CardTone } from '@/theme
 type ModuleCardProps = {
   title: string;
   subtitle: string;
-  icon: LucideIcon;
+  icon: Icon;
   tone: CardTone;
   onPress: () => void;
   testID: string;
@@ -34,13 +34,13 @@ export function ModuleCard({ title, subtitle, icon: Icon, onPress, testID }: Mod
         pressed && settings.reduceMotion ? { opacity: 0.82 } : null,
       ]}>
       <View style={[styles.iconBadge, { backgroundColor: palette.surfaceAccent }]}>
-        <Icon size={24} color={palette.actionPrimary} strokeWidth={2.1} />
+        <Icon size={24} color={palette.actionPrimary} weight="regular" />
       </View>
       <View style={styles.copy}>
         <AppText variant="cardTitle" numberOfLines={1} ellipsizeMode="tail">{title}</AppText>
         <AppText variant="caption" color={palette.textMuted}>{subtitle}</AppText>
       </View>
-      <ArrowUpRight size={20} color={palette.textMuted} />
+      <ArrowUpRightIcon size={20} color={palette.textMuted} weight="regular" />
     </AppPressable>
   );
 }

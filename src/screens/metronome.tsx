@@ -1,4 +1,4 @@
-import { Pause, Play } from 'lucide-react-native';
+import { PauseIcon, PlayIcon } from 'phosphor-react-native';
 import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -328,17 +328,9 @@ export function MetronomeScreen() {
             ]}
           >
             {isPlaying ? (
-              <Pause
-                size={26}
-                color={palette.actionPrimaryText}
-                strokeWidth={2.6}
-              />
+              <PauseIcon size={26} color={palette.actionPrimaryText} weight="regular" />
             ) : (
-              <Play
-                size={26}
-                color={palette.actionPrimaryText}
-                strokeWidth={2.6}
-              />
+              <PlayIcon size={26} color={palette.actionPrimaryText} weight="regular" />
             )}
             <AppText variant="button" color={palette.actionPrimaryText}>
               {isPlaying ? 'Parar' : 'Iniciar'}

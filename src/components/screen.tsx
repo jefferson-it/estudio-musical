@@ -1,5 +1,14 @@
 import { usePathname, useRouter, type Href } from 'expo-router';
-import { AudioLines, BookOpen, Home, Moon, Music2, Settings, Sun, Timer } from 'lucide-react-native';
+import {
+  BookOpenIcon,
+  GearIcon,
+  HouseIcon,
+  MetronomeIcon,
+  MoonIcon,
+  MusicNotesIcon,
+  SunIcon,
+  WaveformIcon,
+} from 'phosphor-react-native';
 import type { PropsWithChildren } from 'react';
 import {
   ScrollView,
@@ -27,11 +36,11 @@ type ScreenProps = PropsWithChildren<{
 }>;
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Início', icon: Home },
-  { href: '/studio', label: 'Estúdio', icon: Music2 },
-  { href: '/hymnals', label: 'Hinários', icon: BookOpen },
-  { href: '/metronome', label: 'Metrônomo', icon: Timer },
-  { href: '/tuner', label: 'Afinador', icon: AudioLines },
+  { href: '/', label: 'Início', icon: HouseIcon },
+  { href: '/studio', label: 'Estúdio', icon: MusicNotesIcon },
+  { href: '/hymnals', label: 'Hinários', icon: BookOpenIcon },
+  { href: '/metronome', label: 'Metrônomo', icon: MetronomeIcon },
+  { href: '/tuner', label: 'Afinador', icon: WaveformIcon },
 ] as const;
 
 /** Estrutura responsiva comum. O Estúdio usa a área integral, sem navegação lateral. */
@@ -121,7 +130,7 @@ export function Screen({
             onPress={() => navigate('/') }
             style={() => styles.brand}>
             <View style={[styles.logo, { backgroundColor: palette.actionPrimary }]}>
-              <Music2 size={22} color={palette.actionPrimaryText} strokeWidth={2.2} />
+              <MusicNotesIcon size={22} color={palette.actionPrimaryText} weight="regular" />
             </View>
             <View style={styles.brandCopy}>
               <AppText variant="label">{APP_NAME}</AppText>
@@ -145,7 +154,7 @@ export function Screen({
                       opacity: pressed ? 0.78 : 1,
                     },
                   ]}>
-                  <Icon size={19} color={active ? palette.actionPrimary : palette.textMuted} strokeWidth={2} />
+                  <Icon size={19} color={active ? palette.actionPrimary : palette.textMuted} weight="regular" />
                   <AppText variant="bodyStrong" color={active ? palette.actionPrimary : palette.textMuted}>
                     {item.label}
                   </AppText>
@@ -166,7 +175,7 @@ export function Screen({
                   opacity: pressed ? 0.78 : 1,
                 },
               ]}>
-              <Settings size={19} color={palette.textMuted} />
+              <GearIcon size={19} color={palette.textMuted} weight="regular" />
               <AppText variant="bodyStrong" color={palette.textMuted}>Configurações</AppText>
             </AppPressable>
             <AppText variant="small" color={palette.textMuted}>Estúdio Musical · 0.1.0</AppText>
@@ -193,7 +202,7 @@ export function Screen({
                 onPress={() => navigate('/')}
                 style={() => styles.mobileBrand}>
                 <View style={[styles.mobileLogo, { backgroundColor: palette.actionPrimary }]}>
-                  <Music2 size={19} color={palette.actionPrimaryText} />
+                  <MusicNotesIcon size={19} color={palette.actionPrimaryText} weight="regular" />
                 </View>
                 <AppText variant="label">{APP_NAME}</AppText>
               </AppPressable>
@@ -212,7 +221,7 @@ export function Screen({
                   styles.headerButton,
                   { backgroundColor: palette.surface, opacity: pressed ? 0.75 : 1 },
                 ]}>
-                {scheme === 'dark' ? <Sun size={19} color={palette.text} /> : <Moon size={19} color={palette.text} />}
+                {scheme === 'dark' ? <SunIcon size={19} color={palette.text} weight="regular" /> : <MoonIcon size={19} color={palette.text} weight="regular" />}
               </AppPressable>
               {!desktop ? (
                 <AppPressable
@@ -224,7 +233,7 @@ export function Screen({
                     styles.headerButton,
                     { backgroundColor: palette.surface, opacity: pressed ? 0.75 : 1 },
                   ]}>
-                  <Settings size={19} color={palette.text} />
+                  <GearIcon size={19} color={palette.text} weight="regular" />
                 </AppPressable>
               ) : null}
             </View>
@@ -251,7 +260,7 @@ export function Screen({
                   accessibilityState={{ selected: active }}
                   onPress={() => navigate(item.href)}
                   style={({ pressed }) => [styles.bottomItem, { opacity: pressed ? 0.72 : 1 }]}>
-                  <Icon size={19} color={active ? palette.actionPrimary : palette.textMuted} strokeWidth={2} />
+                  <Icon size={19} color={active ? palette.actionPrimary : palette.textMuted} weight="regular" />
                   <AppText variant="small" color={active ? palette.actionPrimary : palette.textMuted} numberOfLines={1}>
                     {item.label}
                   </AppText>
