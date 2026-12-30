@@ -1,7 +1,11 @@
 export interface CatalogRuntime {
   ensureDirectory(uri: string): Promise<void>;
-  fileInfo(uri: string): Promise<{ exists: boolean; size?: number }>;
-  download(url: string, destination: string): Promise<void>;
+  fileInfo(uri: string): Promise<{ exists: boolean; size?: number; modifiedAtMs?: number }>;
+  download(
+    url: string,
+    destination: string,
+    options?: { signal?: AbortSignal; onProgress?: (bytesWritten: number, totalBytes: number) => void },
+  ): Promise<void>;
   chunks?(uri: string): AsyncIterable<Uint8Array>;
   readBytes?(uri: string): Promise<Uint8Array>;
   /** Compatibilidade com adaptadores injetados. Os adaptadores do aplicativo usam chunks. */

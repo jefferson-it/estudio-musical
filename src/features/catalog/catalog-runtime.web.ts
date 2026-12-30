@@ -36,17 +36,36 @@ export function createExpoCatalogRuntime(): CatalogRuntime {
     },
     async fileInfo(uri) {
       try {
-        return { exists: true, size: (await file(uri)).size };
+        const stored = await file(uri);
+        return { exists: true, size: stored.size, modifiedAtMs: stored.lastModified };
       } catch (error) {
         if (!missing(error)) throw error;
         return { exists: false };
       }
     },
-    async download(url, destination) {
-      const result = await fetch(url);
+    async download(url, destination, options) {
+      const result = await fetch(url, { signal: options?.signal });
       if (!result.ok) throw new Error('Download HTTP ' + result.status);
       if (!result.body) throw new Error('Resposta da CDN sem conteúdo.');
-      await result.body.pipeTo(await (await fileHandle(destination, true)).createWritable());
+      const totalBytes = Number(result.headers.get('content-length')) || -1;
+      const reader = result.body.getReader();
+      const writable = await (await fileHandle(destination, true)).createWritable();
+      let bytesWritten = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          await writable.write(value);
+          bytesWritten += value.byteLength;
+          options?.onProgress?.(bytesWritten, totalBytes);
+        }
+        await writable.close();
+      } catch (error) {
+        await writable.abort();
+        throw error;
+      } finally {
+        reader.releaseLock();
+      }
     },
     async *chunks(uri) {
       const reader = (await file(uri)).stream().getReader();

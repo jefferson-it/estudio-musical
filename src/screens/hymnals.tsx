@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { File } from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 import { BookOpen, ChevronLeft, ChevronRight, FilePlus2, FileText, Minus, Pause, Play, Plus, Rows2, Scan } from 'lucide-react-native';
-import { Platform, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
+import { Alert, FlatList, Platform, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 
 import { AppPressable } from '@/components/app-pressable';
 import { AppText } from '@/components/app-text';
@@ -16,6 +16,11 @@ import { layout, radius, space } from '@/theme/tokens';
 import nativeReader from '../../modules/studio-pdf/src/StudioPdfModule';
 
 type ReaderDocument = { uri: string; name: string; pageCount: number | null; deviceReader: boolean };
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 export function HymnalsScreen() {
   const { palette } = useAppTheme();
@@ -31,10 +36,12 @@ export function HymnalsScreen() {
   const [slideshow, setSlideshow] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(0);
   const [pending, setPending] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState<{ bytesWritten: number; totalBytes: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const preferencesChanged = useRef(false);
   const preferenceWrites = useRef(Promise.resolve());
   const openVersion = useRef(0);
+  const downloadController = useRef<AbortController | null>(null);
   const cancelLoad = useCallback(() => { openVersion.current++; }, []);
 
   useEffect(() => {
@@ -62,13 +69,23 @@ export function HymnalsScreen() {
     };
   }, [document?.uri]);
 
-  async function openDocument(load: () => Promise<{ uri: string; name: string; demo?: boolean } | null>) {
+  async function openDocument(load: (options: {
+    signal: AbortSignal;
+    onProgress: (bytesWritten: number, totalBytes: number) => void;
+  }) => Promise<{ uri: string; name: string; demo?: boolean } | null>) {
     const version = ++openVersion.current;
+    const controller = new AbortController();
+    downloadController.current?.abort();
+    downloadController.current = controller;
     let uri: string | undefined;
     setPending(true);
+    setDownloadProgress(null);
     setError(null);
     try {
-      const source = await load();
+      const source = await load({
+        signal: controller.signal,
+        onProgress: (bytesWritten, totalBytes) => setDownloadProgress({ bytesWritten, totalBytes }),
+      });
       if (!source) return;
       uri = source.uri;
       let count: number | null = source.demo ? 1 : null;
@@ -85,12 +102,24 @@ export function HymnalsScreen() {
       setPage(1);
       setZoom(100);
     } catch {
-      if (openVersion.current === version) setError('Não foi possível abrir este PDF. Verifique o arquivo ou a conexão.');
+      if (openVersion.current === version && !controller.signal.aborted) setError('Não foi possível abrir este PDF. Verifique o arquivo ou a conexão.');
     } finally {
       if (Platform.OS === 'web' && uri?.startsWith('blob:')) URL.revokeObjectURL(uri);
-      if (openVersion.current === version) setPending(false);
+      if (openVersion.current === version) {
+        setPending(false);
+        setDownloadProgress(null);
+        downloadController.current = null;
+      }
     }
   }
+
+  const cancelDocumentLoad = () => {
+    openVersion.current++;
+    downloadController.current?.abort();
+    downloadController.current = null;
+    setPending(false);
+    setDownloadProgress(null);
+  };
 
   const openLocal = () => void openDocument(async () => {
     const result = await DocumentPicker.getDocumentAsync({ type: 'application/pdf', copyToCacheDirectory: true, multiple: false });
@@ -105,20 +134,35 @@ export function HymnalsScreen() {
     return [...(catalog?.hymnals ?? [])].sort((a, b) => (order[a.id] ?? 99) - (order[b.id] ?? 99));
   }, [catalog]);
   const selectedHymnal = hymnals.find((item) => item.id === selectedHymnalId) ?? hymnals[0];
+  const indexedPieces = useMemo(() => (catalog?.hymns ?? []).map((item) => {
+    const kind = item.kind === 'chorus' ? 'coro' : 'hino';
+    return {
+      item,
+      normalized: `${item.number ?? ''} ${kind} ${item.title} ${item.id}`
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+    };
+  }).sort((a, b) => {
+    const kindOrder = (a.item.kind === 'chorus' ? 1 : 0) - (b.item.kind === 'chorus' ? 1 : 0);
+    if (kindOrder) return kindOrder;
+    return (a.item.number ?? Number.MAX_SAFE_INTEGER) - (b.item.number ?? Number.MAX_SAFE_INTEGER)
+      || a.item.id.localeCompare(b.item.id, 'pt-BR', { numeric: true });
+  }), [catalog]);
+  const indexedByHymnal = useMemo(() => {
+    const byHymnal = new Map<string, typeof indexedPieces>();
+    for (const entry of indexedPieces) {
+      const id = entry.item.hymnalId ?? '';
+      const entries = byHymnal.get(id) ?? [];
+      entries.push(entry);
+      byHymnal.set(id, entries);
+    }
+    return byHymnal;
+  }, [indexedPieces]);
   const catalogPieces = useMemo(() => {
     const term = query.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-    return (catalog?.hymns ?? []).filter((item) => {
-      if (selectedHymnal && item.hymnalId !== selectedHymnal.id) return false;
-      const kind = item.kind === 'chorus' ? 'coro' : 'hino';
-      return `${item.number ?? ''} ${kind} ${item.title} ${item.id}`
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(term);
-    }).sort((a, b) => {
-      const kindOrder = (a.kind === 'chorus' ? 1 : 0) - (b.kind === 'chorus' ? 1 : 0);
-      if (kindOrder) return kindOrder;
-      return (a.number ?? Number.MAX_SAFE_INTEGER) - (b.number ?? Number.MAX_SAFE_INTEGER)
-        || a.id.localeCompare(b.id, 'pt-BR', { numeric: true });
-    });
-  }, [catalog, query, selectedHymnal]);
+    return (selectedHymnal ? indexedByHymnal.get(selectedHymnal.id) ?? [] : [])
+      .filter(({ normalized }) => normalized.includes(term))
+      .map(({ item }) => item);
+  }, [indexedByHymnal, query, selectedHymnal]);
   const step = pageMode === 'double' ? 2 : 1;
   const pageCount = document?.pageCount;
   const visibleSecond = pageMode === 'double' && (pageCount == null || page < pageCount);
@@ -170,7 +214,7 @@ export function HymnalsScreen() {
   }
 
   return (
-    <Screen testID="hymnals-screen" wide contentStyle={styles.content}>
+    <Screen testID="hymnals-screen" wide scroll={document !== null} contentStyle={[styles.content, document === null && styles.catalogContent]}>
       <View style={styles.header}>
         <View style={styles.title}>
           <BookOpen size={25} color={palette.actionPrimary} />
@@ -183,7 +227,16 @@ export function HymnalsScreen() {
         </AppPressable>
       </View>
 
-      {pending ? <AppText variant="caption" accessibilityLiveRegion="polite">Abrindo PDF…</AppText> : null}
+      {pending ? <View style={styles.downloadStatus}>
+        <AppText variant="caption" accessibilityLiveRegion="polite">
+          {downloadProgress && downloadProgress.totalBytes > 0
+            ? `Baixando PDF · ${Math.min(100, Math.round(downloadProgress.bytesWritten / downloadProgress.totalBytes * 100))}% (${formatBytes(downloadProgress.bytesWritten)} / ${formatBytes(downloadProgress.totalBytes)})`
+            : 'Abrindo PDF…'}
+        </AppText>
+        <AppPressable accessibilityRole="button" onPress={cancelDocumentLoad} style={() => styles.cancelDownload}>
+          <AppText variant="caption">Cancelar</AppText>
+        </AppPressable>
+      </View> : null}
       {error ? <AppText variant="caption" accessibilityLiveRegion="polite" color={palette.dangerFg}>{error}</AppText> : null}
       {document ? (
         <View style={styles.content}>
@@ -265,15 +318,25 @@ export function HymnalsScreen() {
             <View style={styles.books}>
               {catalog.books.map((book) => (
                 <AppPressable key={book.id} accessibilityRole="button" accessibilityLabel={`Abrir ${book.title}`} disabled={pending}
-                  onPress={() => { void openDocument(async () => {
-                    if (!catalog) return null;
-                    const uri = await getCatalogService().downloadBookPdf(catalog, book.id);
-                    return { uri, name: book.title };
-                  }); }}
+                  onPress={() => Alert.alert(
+                    'Baixar hinário completo',
+                    `${book.title}\nTamanho: ${formatBytes(book.pdf.sizeBytes)}. O download começa somente após confirmar.`,
+                    [
+                      { text: 'Cancelar', style: 'cancel' },
+                      { text: 'Baixar e abrir', onPress: () => { void openDocument(async ({ signal, onProgress }) => {
+                        if (!catalog) return null;
+                        const uri = await getCatalogService().downloadBookPdf(catalog, book.id, {
+                          signal,
+                          onProgress: ({ bytesWritten, totalBytes }) => onProgress(bytesWritten, totalBytes),
+                        });
+                        return { uri, name: book.title };
+                      }); } },
+                    ],
+                  )}
                   style={() => [styles.book, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
                   <BookOpen size={27} color={palette.actionPrimary} />
                   <AppText variant="label" numberOfLines={2}>{book.title}</AppText>
-                  <AppText variant="small" color={palette.textMuted}>{book.pageCount ? `${book.pageCount} páginas · PDF` : 'PDF completo'}</AppText>
+                  <AppText variant="small" color={palette.textMuted}>{book.pageCount ? `${book.pageCount} páginas · ` : ''}PDF · {formatBytes(book.pdf.sizeBytes)}</AppText>
                 </AppPressable>
               ))}
             </View>
@@ -304,8 +367,17 @@ export function HymnalsScreen() {
               <TextInput value={query} onChangeText={setQuery} placeholder="Ex.: 12 ou Cristo, meu Mestre"
                 placeholderTextColor={palette.textMuted} accessibilityLabel="Buscar hino ou coro" style={[styles.searchInput, { color: palette.text }]}/>
             </View>
-            <View style={styles.pieces}>
-              {catalogPieces.map((item) => (
+            <FlatList
+              style={styles.pieces}
+              data={catalogPieces}
+              keyExtractor={(item) => item.id}
+              keyboardShouldPersistTaps="handled"
+              initialNumToRender={12}
+              maxToRenderPerBatch={12}
+              windowSize={7}
+              removeClippedSubviews={Platform.OS !== 'web'}
+              contentContainerStyle={styles.pieceList}
+              renderItem={({ item }) => (
                 <View key={item.id} style={[styles.piece, { backgroundColor: palette.surface, borderColor: palette.borderMuted }]}>
                   <View style={styles.pieceText}>
                     <AppText variant="caption" color={palette.textMuted}>
@@ -320,18 +392,26 @@ export function HymnalsScreen() {
                       <AppText variant="caption" color={palette.actionPrimaryText}>Partitura</AppText>
                     </AppPressable>
                     {item.pdf ? <AppPressable accessibilityRole="button" disabled={pending}
-                      onPress={() => router.push({
-                        pathname: '/studio',
-                        params: { source: 'catalog', hymnalId: selectedHymnal?.id ?? '', hymnId: item.id, openPdf: '1' },
-                      })}
+                      accessibilityLabel={`Baixar PDF de ${item.title}, ${formatBytes(item.pdf.sizeBytes)}`}
+                      onPress={() => Alert.alert(
+                        'Baixar PDF',
+                        `${item.title}\nTamanho: ${formatBytes(item.pdf!.sizeBytes)}. O PDF será baixado agora.`,
+                        [
+                          { text: 'Cancelar', style: 'cancel' },
+                          { text: 'Baixar e abrir', onPress: () => router.push({
+                            pathname: '/studio',
+                            params: { source: 'catalog', hymnalId: selectedHymnal?.id ?? '', hymnId: item.id, openPdf: '1' },
+                          }) },
+                        ],
+                      )}
                       style={() => [styles.pieceButton, { borderColor: palette.borderMuted, borderWidth: 1, opacity: pending ? 0.45 : 1 }]}>
-                      <AppText variant="caption">PDF</AppText>
+                      <AppText variant="caption">PDF · {formatBytes(item.pdf.sizeBytes)}</AppText>
                     </AppPressable> : null}
                   </View>
                 </View>
-              ))}
-              {!catalogPieces.length ? <AppText variant="caption" color={palette.textMuted}>Nenhum hino ou coro encontrado nesta busca.</AppText> : null}
-            </View>
+              )}
+              ListEmptyComponent={<AppText variant="caption" color={palette.textMuted}>Nenhum hino ou coro encontrado nesta busca.</AppText>}
+            />
           </> : null}
           {Platform.OS === 'web' ? <AppPressable accessibilityRole="button" disabled={pending}
             onPress={() => { void openDocument(async () => ({ uri: '/studio-music-pdf-example.pdf', name: 'Documento demonstrativo', demo: true })); }}
@@ -347,6 +427,9 @@ export function HymnalsScreen() {
 
 const styles = StyleSheet.create({
   content: { gap: space.md },
+  catalogContent: { flex: 1, minHeight: 0 },
+  downloadStatus: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  cancelDownload: { minHeight: layout.minTouchTarget, justifyContent: 'center', paddingHorizontal: space.sm },
   header: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: space.sm },
   title: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   button: { minHeight: layout.minTouchTarget, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start',
@@ -367,7 +450,8 @@ const styles = StyleSheet.create({
   searchRow: { gap: space.xxs },
   searchBox: { minHeight: 46, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.sm, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   searchInput: { flex: 1, minHeight: 42, fontSize: 15 },
-  pieces: { gap: space.xs },
+  pieces: { flex: 1, minHeight: 180 },
+  pieceList: { gap: space.xs, paddingBottom: space.md },
   piece: { borderWidth: 1, borderRadius: radius.md, padding: space.sm, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
   pieceText: { flex: 1, minWidth: 0, gap: 2 },
   pieceActions: { flexDirection: 'row', alignItems: 'center', gap: space.xs },

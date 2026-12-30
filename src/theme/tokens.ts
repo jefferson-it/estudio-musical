@@ -65,14 +65,14 @@ const light: Palette = {
 
 const dark: Palette = {
   scheme: 'dark', highContrast: false,
-  background: '#101713', surface: '#19231D', surfaceRaised: '#202C25', surfaceMuted: '#24332A', surfaceAccent: '#203C30',
-  text: '#F0F6F1', textMuted: '#B4C2B8', border: '#35483C', borderMuted: '#29382F', borderWidth: 1,
-  actionPrimary: '#79C9A9', actionPrimaryText: '#102219', actionSecondary: '#244A39', actionSecondaryText: '#D7F2E4',
-  accent: '#79C9A9', accentSoft: '#244A39', link: '#91D8B9', focusRing: '#A1E6C8', overlay: 'rgba(0, 0, 0, 0.76)', shadow: 'rgba(0, 0, 0, 0.30)',
-  success: '#62C79B', warning: '#F1C36D', warningBg: '#49391B', warningFg: '#FFE7B2', error: '#FF8B83', dangerBg: '#4D2523', dangerFg: '#FFE0DE',
-  scoreSurface: '#171F1A', scoreText: '#F1F6F2', scoreMuted: '#AEBEB3', staffLine: '#AEBEB3',
-  staffVoiceColors: ['#F1F6F2', '#91D8B9', '#D0B9F2', '#F2CD8C'],
-  keyboardWhiteKey: '#F2F5F2', keyboardWhiteText: '#1C2B22', keyboardBlackKey: '#26332B', keyboardBlackText: '#FFFFFF',
+  background: '#101216', surface: '#191C22', surfaceRaised: '#22262E', surfaceMuted: '#292E37', surfaceAccent: '#273039',
+  text: '#F3F4F6', textMuted: '#B7BDC7', border: '#3B424D', borderMuted: '#2E343E', borderWidth: 1,
+  actionPrimary: '#82C8D8', actionPrimaryText: '#07191D', actionSecondary: '#273039', actionSecondaryText: '#E2E7EC',
+  accent: '#82C8D8', accentSoft: '#273039', link: '#82C8D8', focusRing: '#A2DFEC', overlay: 'rgba(0, 0, 0, 0.78)', shadow: 'rgba(0, 0, 0, 0.32)',
+  success: '#79CDA4', warning: '#EAC77D', warningBg: '#403721', warningFg: '#F5DEA5', error: '#F28E8E', dangerBg: '#42292C', dangerFg: '#FFDADD',
+  scoreSurface: '#1B1E24', scoreText: '#F3F4F6', scoreMuted: '#B7BDC7', staffLine: '#9BA3AF',
+  staffVoiceColors: ['#F3F4F6', '#82C8D8', '#B8C6D8', '#E6C788'],
+  keyboardWhiteKey: '#F1F3F5', keyboardWhiteText: '#191C22', keyboardBlackKey: '#303640', keyboardBlackText: '#FFFFFF',
 };
 
 const highContrastLight: Palette = {
@@ -117,26 +117,6 @@ const presetAccents = {
   rose: { light: '#8A305C', dark: '#E7A0C2' },
 } as const;
 
-const presetAccentsSoft = {
-  classic: { light: '#DCEFE6', dark: '#203C30' },
-  gold: { light: '#F5EBD1', dark: '#41351E' },
-  ita: { light: '#E4F1E8', dark: '#203A2D' },
-  ocean: { light: '#E1F0F6', dark: '#193541' },
-  violet: { light: '#EEE7F7', dark: '#332745' },
-  forest: { light: '#E8F0E2', dark: '#2B3823' },
-  rose: { light: '#F5E5EC', dark: '#402936' },
-} as const;
-
-const presetAccentSecondary = {
-  classic: { light: '#58675F', dark: '#B4C2B8' },
-  gold: { light: '#9A6A13', dark: '#E4BE69' },
-  ita: { light: '#A36B0C', dark: '#EDBC55' },
-  ocean: { light: '#29758F', dark: '#8CCFE2' },
-  violet: { light: '#75569E', dark: '#D3B9F4' },
-  forest: { light: '#617B43', dark: '#B7D59A' },
-  rose: { light: '#9B5575', dark: '#E8AFC8' },
-} as const;
-
 export function themeContrastIssues(colors: ThemeColors): string[] {
   if (Object.values(colors).some((color) => typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color))) {
     return ['Use cores no formato #RRGGBB.'];
@@ -172,8 +152,8 @@ export function paletteFor(
   if (themeId in presetAccents) {
     const id = themeId as keyof typeof presetAccents;
     const primary = presetAccents[id][scheme];
-    const accent = presetAccentSecondary[id][scheme];
-    const accentSoft = presetAccentsSoft[id][scheme];
+    const accent = primary;
+    const accentSoft = scheme === 'dark' ? '#273039' : '#E9EDF1';
     return {
       ...base,
       ...gold,

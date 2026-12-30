@@ -26,6 +26,7 @@ import { LEGAL_VERSION_LABEL } from '@/content/legal/version';
 import { useAppTheme } from '@/features/settings/settings-context';
 import { TEXT_SIZE_OPTIONS } from '@/features/settings/settings-types';
 import { AdsStatusCard } from '@/screens/settings/components/ads-status-card';
+import { CatalogPdfCacheSettings } from '@/screens/settings/components/catalog-pdf-cache-settings';
 import { SettingsSection } from '@/screens/settings/components/settings-section';
 import { TermsStatusCard } from '@/screens/settings/components/terms-status-card';
 import { ThemeSettings } from '@/screens/settings/components/theme-settings';
@@ -135,6 +136,10 @@ export function SettingsScreen() {
             onValueChange={(reduceMotion) => updateSettings({ reduceMotion })}
           />
         </View>
+      </SettingsSection>
+
+      <SettingsSection title="Armazenamento" description="Gerencie os PDFs completos baixados por escolha sua.">
+        <CatalogPdfCacheSettings />
       </SettingsSection>
 
       <SettingsSection title="Termos e privacidade" description="Aceite e documentos institucionais.">

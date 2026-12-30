@@ -91,7 +91,8 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
     const musicxml = raw.musicxml === undefined ? undefined : asset(raw.musicxml, raw.id + '/score.musicxml');
     const interpretation = asset(raw.interpretation, raw.id + '/interpretation.json');
     const expectedRoot = 'versions/' + input.version + '/hymns/' + raw.id + '/';
-    if (score.path !== expectedRoot + 'score.mxl' || (musicxml && musicxml.path !== expectedRoot + 'score.musicxml') ||
+    if ((score.path !== expectedRoot + 'score.mxl' && score.path !== expectedRoot + 'score-mxl.mxl') ||
+        (musicxml && musicxml.path !== expectedRoot + 'score.musicxml') ||
         interpretation.path !== expectedRoot + 'interpretation.json') {
       throw new Error('Cada hino deve usar score.mxl e interpretation.json em hymns/{id}/: ' + raw.id);
     }
@@ -107,7 +108,7 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
     const tonality = raw.tonality;
     if (tonality !== undefined && (typeof tonality !== 'string' || !tonality.trim())) throw new Error('Tonalidade inválida: ' + raw.id);
     const pdf = raw.pdf === undefined ? undefined : asset(raw.pdf, raw.id + '/score.pdf');
-    if (pdf && (pdf.path !== expectedRoot + 'score.pdf' || pdf.mediaType !== 'application/pdf')) {
+    if (pdf && ((pdf.path !== expectedRoot + 'score.pdf' && pdf.path !== expectedRoot + 'score-pdf.pdf') || pdf.mediaType !== 'application/pdf')) {
       throw new Error('PDF deve usar hymns/{id}/score.pdf: ' + raw.id);
     }
     return {
@@ -174,7 +175,8 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
     if (bookIds.has(raw.id)) throw new Error('ID de hinário duplicado: ' + raw.id);
     bookIds.add(raw.id);
     const pdf = asset(raw.pdf, raw.id + '/book.pdf');
-    if (pdf.path !== 'versions/' + input.version + '/books/' + raw.id + '/book.pdf' ||
+    if ((pdf.path !== 'versions/' + input.version + '/books/' + raw.id + '/book.pdf' &&
+        pdf.path !== 'versions/' + input.version + '/books/' + raw.id + '/book-pdf.pdf') ||
         pdf.mediaType !== 'application/pdf') {
       throw new Error('Hinário deve usar books/{id}/book.pdf: ' + raw.id);
     }

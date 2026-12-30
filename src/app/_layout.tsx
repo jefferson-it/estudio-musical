@@ -7,12 +7,17 @@ import { useEffect } from 'react';
 import { TermsGate } from '@/components/terms-gate';
 import { ThemePreviewActions } from '@/components/theme-preview-actions';
 import { AppThemeProvider, useAppTheme } from '@/features/settings/settings-context';
+import { getCatalogService } from '@/features/catalog';
 import { TermsProvider, useTerms } from '@/features/terms/terms-context';
 import { buildNavigationTheme } from '@/theme/navigation';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
+  useEffect(() => {
+    void getCatalogService().fetchManifestResult().catch(() => undefined);
+  }, []);
+
   return (
     <AppThemeProvider>
       <TermsProvider>

@@ -92,7 +92,7 @@ describe('semantic theme tokens', () => {
     },
   );
 
-  it('keeps Dourado keys gold and ITA green with amber accents', () => {
+  it('keeps Dourado keys gold and uses one accessible accent color per theme', () => {
     const goldLight = paletteFor('light', false, 'gold');
     const goldDark = paletteFor('dark', false, 'gold');
     const ita = paletteFor('light', false, 'ita');
@@ -100,7 +100,7 @@ describe('semantic theme tokens', () => {
     expect(goldDark.keyboardBlackKey).toBe('#D8AC47');
     expect(contrastRatio(goldLight.keyboardBlackText, goldLight.keyboardBlackKey)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(goldDark.keyboardBlackText, goldDark.keyboardBlackKey)).toBeGreaterThanOrEqual(4.5);
-    expect(ita.actionPrimary).not.toBe(ita.accent);
+    expect(ita.actionPrimary).toBe(ita.accent);
     expect(contrastRatio(ita.accent, ita.background)).toBeGreaterThanOrEqual(3);
   });
 

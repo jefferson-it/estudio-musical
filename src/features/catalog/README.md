@@ -1,15 +1,17 @@
-# Catálogo offline do Estúdio Musical
+# Catálogo e cache do Estúdio Musical
 
-O aplicativo não depende de CDN, VPN ou conexão de rede para iniciar e utilizar seus recursos locais. O manifesto mínimo de catálogo é embarcado em `bundled-manifest.ts`; sem `EXPO_PUBLIC_HYMN_CDN_BASE_URL`, `CatalogService` retorna esse manifesto local com `offline: true` e não faz requisições de rede.
+O manifesto é consultado em segundo plano ao abrir o aplicativo pela URL HTTPS `https://sm-cdn.jefferson.app.br/manifest.json`. `EXPO_PUBLIC_HYMN_CDN_BASE_URL` pode substituir a URL em uma configuração de build. O catálogo esperado tem sete tonalidades, 480 hinos e seis coros por tonalidade, com tamanho e SHA-256 por asset. O pacote do aplicativo guarda apenas um manifesto vazio de contingência; partituras e PDFs não são empacotados.
 
-Os timbres locais e suas amostras ficam em `assets/audio/instruments/` e são empacotados pelo Metro/Android junto com o aplicativo. O motor usa essas amostras sem consultar a CDN.
+## Partituras e cache
 
-## Conteúdo musical
+MSCX/MXL e a interpretação são obtidos ao abrir a peça. O cache fica separado por versão do manifesto e caminho do asset, que identifica tonalidade e número. Tamanho e SHA-256 são conferidos antes do uso. Um asset usado tem sua validade renovada por 30 dias. Depois de expirado, a peça é buscada na CDN; sem rede, a abertura retorna uma mensagem explícita e preserva os demais arquivos.
 
-O manifesto versionado em `bundled-manifest.json` e os assets sob `assets/catalog/versions/` são empacotados no aplicativo. O bundle contém sete tonalidades com 480 hinos e seis coros em cada uma, oito PDFs completos, PDFs individuais disponíveis e os seis timbres. A ordem na estante é numérica para os hinos e coloca os coros depois do hino 480.
+O download de PDF de hinário completo é iniciado somente após uma ação explícita, mostra o tamanho do manifesto antes de começar, reporta progresso e aceita cancelamento. Configurações informa o espaço usado e permite apagar os PDFs baixados sem remover partituras ou manifestos. No Web, o cache usa OPFS; a limpeza gerenciada está disponível no aplicativo instalado.
 
-O catálogo embutido funciona sem rede e verifica tamanho e SHA-256 dos assets quando são extraídos do bundle. O MXL contém o MusicXML comprimido, por isso o bundle não duplica os mesmos dados como XML descompactado. Em builds de produção, o serviço usa o catálogo embutido; a configuração remota existente fica restrita ao desenvolvimento.
+## Cache do manifesto
 
-## API de runtime
+O manifesto remoto é validado estruturalmente e seus assets carregados são verificados por tamanho e SHA-256. A última versão verificada fica em cache local para inicializações offline. A interface da estante permanece responsiva enquanto a verificação remota ocorre e mantém uma mensagem honesta quando não existe cópia utilizável.
 
-`getCatalogService()` aceita configuração sem URL. Nesse modo, `fetchManifestResult()` devolve o manifesto embarcado, `offline: true`, sem tocar em fetch, filesystem ou CDN. Com uma URL HTTPS explicitamente configurada, o serviço remoto legado continua disponível e conserva seu cache versionado e sua verificação de integridade.
+## Assets essenciais
+
+As amostras CC0 dos timbres continuam em `assets/audio/instruments/` e são empacotadas pelo Metro. Os arquivos musicais e PDFs são servidos como conteúdo estático e baixados sob demanda; nenhum serviço de escrita ou API proprietária é necessário no aplicativo.

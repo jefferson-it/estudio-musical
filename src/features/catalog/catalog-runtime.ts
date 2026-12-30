@@ -13,11 +13,16 @@ export function createExpoCatalogRuntime(): CatalogRuntime {
     },
     async fileInfo(uri) {
       const info = await FileSystem.getInfoAsync(uri);
-      return info.exists ? { exists: true, size: info.size } : { exists: false };
+      return info.exists
+        ? { exists: true, size: info.size, ...(info.modificationTime ? { modifiedAtMs: info.modificationTime * 1000 } : {}) }
+        : { exists: false };
     },
-    async download(url, destination) {
-      const result = await FileSystem.downloadAsync(url, destination);
-      if (result.status < 200 || result.status >= 300) throw new Error('Download HTTP ' + result.status);
+    async download(url, destination, options) {
+      await File.downloadFileAsync(url, new File(destination), {
+        idempotent: true,
+        signal: options?.signal,
+        onProgress: ({ bytesWritten, totalBytes }) => options?.onProgress?.(bytesWritten, totalBytes),
+      });
     },
     async *chunks(uri) {
       const handle = new File(uri).open(FileMode.ReadOnly);

@@ -1,22 +1,26 @@
 import type { CatalogAsset, CatalogHymn, CatalogManifest } from './manifest';
 import { parseCatalogManifest } from './manifest';
 import { BUNDLED_CATALOG_MANIFEST } from './bundled-manifest';
-import BUNDLED_ASSET_MODULES from './bundled-assets';
-import { Asset } from 'expo-asset';
 import { parseCatalogInterpretation, type CatalogInterpretation } from './interpretation';
 import { decodeBase64, Sha256, sha256 } from './sha256';
 import { createExpoCatalogRuntime, getCatalogCacheRoot, type CatalogRuntime } from './catalog-runtime';
 
 export interface CatalogConfig { baseUrl?: string }
 export interface CatalogManifestResult { manifest: CatalogManifest; offline: boolean }
+export interface CatalogDownloadProgress { bytesWritten: number; totalBytes: number }
+export interface CatalogDownloadOptions {
+  signal?: AbortSignal;
+  onProgress?: (progress: CatalogDownloadProgress) => void;
+}
+const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '10.0.2.2']);
 const WEB_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function getCatalogConfig(): CatalogConfig {
-  if (!__DEV__) return {};
-  const baseUrl = process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL?.trim().replace(/\/+$/, '');
-  if (!baseUrl) return {};
+  const configured = process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL?.trim();
+  if (process.env.NODE_ENV === 'test' && !configured) return {};
+  const baseUrl = (configured || 'https://sm-cdn.jefferson.app.br').replace(/\/+$/, '');
   let parsed: URL;
   try {
     parsed = new URL(baseUrl);
@@ -62,6 +66,7 @@ export class CatalogService {
   private readonly root: string;
   private readonly downloads = new Map<string, Promise<string>>();
   private manifestRequest?: Promise<CatalogManifestResult>;
+  private lastManifestResult?: CatalogManifestResult;
   private readonly request: typeof fetch;
 
   constructor(
@@ -88,15 +93,18 @@ export class CatalogService {
   }
 
   fetchManifestResult(): Promise<CatalogManifestResult> {
+    if (this.lastManifestResult) return Promise.resolve(this.lastManifestResult);
     this.manifestRequest ??= this.lock(this.root + 'manifest', () => this.refreshManifest())
+      .then((result) => {
+        this.lastManifestResult = result;
+        return result;
+      })
       .finally(() => { this.manifestRequest = undefined; });
     return this.manifestRequest;
   }
 
   private async refreshManifest(): Promise<CatalogManifestResult> {
-    if (!this.config.baseUrl) {
-      return { manifest: parseCatalogManifest(BUNDLED_CATALOG_MANIFEST), offline: true };
-    }
+    if (!this.config.baseUrl) return { manifest: parseCatalogManifest(BUNDLED_CATALOG_MANIFEST), offline: true };
     const active = this.root + 'active-version.txt';
     const previous = this.root + 'previous-version.txt';
     const cachedManifestUri = (version: string) => this.root + 'manifest-' + encodeURIComponent(version) + '.json';
@@ -179,24 +187,20 @@ export class CatalogService {
 
   async loadHymnInterpretation(manifest: CatalogManifest, id: string): Promise<CatalogInterpretation> {
     const interpretation = hymnById(manifest, id).interpretation;
-    const bundledModule = BUNDLED_ASSET_MODULES[interpretation.path];
-    if (bundledModule !== undefined && typeof bundledModule !== 'number') {
-      return parseCatalogInterpretation(bundledModule, id);
-    }
     const path = await this.ensureAsset(manifest, interpretation);
     return parseCatalogInterpretation(JSON.parse(await this.runtime.readText(path)), id);
   }
 
-  async downloadHymnPdf(manifest: CatalogManifest, id: string): Promise<string> {
+  async downloadHymnPdf(manifest: CatalogManifest, id: string, options?: CatalogDownloadOptions): Promise<string> {
     const hymn = hymnById(manifest, id);
     if (!hymn.pdf) throw new Error('PDF não disponível para o hino ' + id);
-    return this.downloadAsset(manifest, hymn.pdf, false);
+    return this.downloadAsset(manifest, hymn.pdf, false, options);
   }
 
-  async downloadBookPdf(manifest: CatalogManifest, id: string): Promise<string> {
+  async downloadBookPdf(manifest: CatalogManifest, id: string, options?: CatalogDownloadOptions): Promise<string> {
     const book = manifest.books?.find(item => item.id === id);
     if (!book) throw new Error('Hinário PDF não encontrado: ' + id);
-    return this.downloadAsset(manifest, book.pdf, false);
+    return this.downloadAsset(manifest, book.pdf, false, options);
   }
 
   async downloadTimbreAsset(manifest: CatalogManifest, id: string, path: string): Promise<string> {
@@ -213,55 +217,63 @@ export class CatalogService {
     return uris;
   }
 
-  private async downloadAsset(manifest: CatalogManifest, asset: CatalogAsset, reuse = true): Promise<string> {
-    const path = await this.ensureAsset(manifest, asset);
+  private async downloadAsset(
+    manifest: CatalogManifest,
+    asset: CatalogAsset,
+    reuse = true,
+    options?: CatalogDownloadOptions,
+  ): Promise<string> {
+    const path = await this.ensureAsset(manifest, asset, options);
     return this.runtime.assetUri ? this.runtime.assetUri(path, asset.mediaType, reuse) : path;
   }
 
-  private ensureAsset(manifest: CatalogManifest, asset: CatalogAsset): Promise<string> {
+  private ensureAsset(manifest: CatalogManifest, asset: CatalogAsset, options?: CatalogDownloadOptions): Promise<string> {
     const destination = fileUri(this.root, manifest.version, asset.path);
     const existing = this.downloads.get(destination);
     if (existing) return existing;
-    const pending = this.lock(destination, () => this.resolveAsset(asset, destination))
+    const pending = this.lock(destination, () => this.resolveAsset(asset, destination, options))
       .finally(() => { this.downloads.delete(destination); });
     this.downloads.set(destination, pending);
     return pending;
   }
 
-  private async resolveAsset(asset: CatalogAsset, destination: string): Promise<string> {
-    const bundledModule = BUNDLED_ASSET_MODULES[asset.path];
-    if (bundledModule !== undefined) {
-      if (typeof bundledModule !== 'number') {
-        throw new Error('Asset embutido tem tipo inválido: ' + asset.path);
-      }
-      const bundled = await Asset.fromModule(bundledModule as number).downloadAsync();
-      if (!bundled.localUri) throw new Error('Asset embutido indisponível: ' + asset.path);
-      const bundledInfo = await this.runtime.fileInfo(bundled.localUri);
-      if (!bundledInfo.exists || bundledInfo.size !== asset.sizeBytes || !(await this.checkDigest(bundled.localUri, asset))) {
-        throw new Error('Integridade divergente no asset embutido: ' + asset.path);
-      }
-      return bundled.localUri;
-    }
+  private async resolveAsset(asset: CatalogAsset, destination: string, options?: CatalogDownloadOptions): Promise<string> {
     const directory = destination.slice(0, destination.lastIndexOf('/') + 1);
     await this.runtime.ensureDirectory(directory);
     const cached = await this.runtime.fileInfo(destination);
-    if (cached.exists) {
-      if (cached.size === asset.sizeBytes && await this.checkDigest(destination, asset)) return destination;
-      await this.runtime.remove(destination);
+    let expiredCache = false;
+    if (cached.exists && cached.size === asset.sizeBytes && await this.checkDigest(destination, asset)) {
+      const usedAtPath = destination + '.used-at';
+      const marker = await this.runtime.readText(usedAtPath).catch(() => '');
+      const usedAt = marker ? Number(marker) : cached.modifiedAtMs ?? 0;
+      if (Number.isFinite(usedAt) && usedAt > 0 && Date.now() - usedAt < CACHE_TTL_MS) {
+        await this.runtime.writeText(usedAtPath, String(Date.now()));
+        return destination;
+      }
+      expiredCache = true;
     }
 
     const partial = destination + '.part';
     try {
       await this.runtime.remove(partial);
       const url = this.config.baseUrl + '/' + asset.path.split('/').map(encodeURIComponent).join('/');
-      await this.runtime.download(url, partial);
+      await this.runtime.download(url, partial, {
+        signal: options?.signal,
+        onProgress: (bytesWritten, totalBytes) => options?.onProgress?.({ bytesWritten, totalBytes }),
+      });
       const info = await this.runtime.fileInfo(partial);
       if (!info.exists || info.size !== asset.sizeBytes) throw new Error('Tamanho divergente em ' + asset.path + '.');
       if (!(await this.checkDigest(partial, asset))) throw new Error('SHA-256 divergente em ' + asset.path + '.');
+      const oldFile = await this.runtime.fileInfo(destination);
+      if (oldFile.exists) await this.runtime.remove(destination);
       await this.runtime.move(partial, destination);
+      await this.runtime.writeText(destination + '.used-at', String(Date.now()));
       return destination;
     } catch (error) {
       await this.runtime.remove(partial);
+      if (expiredCache && !(error instanceof Error && error.name === 'AbortError')) {
+        throw new Error('Este arquivo expirou no cache e a rede está indisponível. Conecte-se para renová-lo.');
+      }
       throw error;
     }
   }
