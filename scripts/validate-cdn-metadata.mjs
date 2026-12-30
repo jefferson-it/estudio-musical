@@ -35,7 +35,23 @@ const cname = await readFile(path.join(root, 'CNAME'), 'utf8').catch(() => fail(
 if (cname.trim() !== 'sm-cdn.jefferson.app.br') fail('CNAME must be sm-cdn.jefferson.app.br.');
 await lstat(path.join(root, '.nojekyll')).catch(() => fail('.nojekyll is missing.'));
 
-const allowed = new Set(['CNAME', '.nojekyll', 'manifest.json']);
+const legalPages = [
+  'privacidade/index.html',
+  'termos/index.html',
+  'cookies/index.html',
+  'sobre/index.html',
+];
+for (const page of legalPages) {
+  const html = await readFile(path.join(root, page), 'utf8').catch(() => fail(`legal page is missing: ${page}`));
+  if (!html.includes('<!doctype html>') || !html.includes('Estúdio Musical')) {
+    fail(`legal page is not a valid Estúdio Musical HTML document: ${page}`);
+  }
+}
+
+const allowed = new Set([
+  'CNAME', '.nojekyll', 'manifest.json',
+  ...legalPages,
+]);
 const scan = async (directory, prefix = '') => {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -48,4 +64,4 @@ const scan = async (directory, prefix = '') => {
   }
 };
 await scan(root);
-console.log(`Validated safe metadata-only manifest ${manifest.version}; no catalog records or assets will be published.`);
+console.log(`Validated safe metadata-only manifest ${manifest.version}; catalog arrays are empty and four legal pages are present.`);

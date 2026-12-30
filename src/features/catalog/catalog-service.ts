@@ -1,10 +1,11 @@
 import type { CatalogAsset, CatalogHymn, CatalogManifest } from './manifest';
 import { parseCatalogManifest } from './manifest';
+import { BUNDLED_CATALOG_MANIFEST } from './bundled-manifest';
 import { parseCatalogInterpretation, type CatalogInterpretation } from './interpretation';
 import { decodeBase64, Sha256, sha256 } from './sha256';
 import { createExpoCatalogRuntime, getCatalogCacheRoot, type CatalogRuntime } from './catalog-runtime';
 
-export interface CatalogConfig { baseUrl: string }
+export interface CatalogConfig { baseUrl?: string }
 export interface CatalogManifestResult { manifest: CatalogManifest; offline: boolean }
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '10.0.2.2']);
@@ -12,9 +13,7 @@ const WEB_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function getCatalogConfig(): CatalogConfig {
   const baseUrl = process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL?.trim().replace(/\/+$/, '');
-  if (!baseUrl) {
-    throw new Error('Catálogo não configurado: defina EXPO_PUBLIC_HYMN_CDN_BASE_URL com a URL HTTPS da CDN.');
-  }
+  if (!baseUrl) return {};
   let parsed: URL;
   try {
     parsed = new URL(baseUrl);
@@ -73,7 +72,7 @@ export class CatalogService {
       ? request.bind(globalThis) as typeof fetch
       : globalThis.fetch.bind(globalThis);
     this.runtime = runtime ?? createExpoCatalogRuntime();
-    const urlBytes = Uint8Array.from(encodeURIComponent(config.baseUrl), char => char.charCodeAt(0));
+    const urlBytes = Uint8Array.from(encodeURIComponent(config.baseUrl ?? 'bundled://catalog'), char => char.charCodeAt(0));
     this.root = cacheRoot ?? getCatalogCacheRoot() + sha256(urlBytes) + '/';
   }
 
@@ -92,6 +91,9 @@ export class CatalogService {
   }
 
   private async refreshManifest(): Promise<CatalogManifestResult> {
+    if (!this.config.baseUrl) {
+      return { manifest: parseCatalogManifest(BUNDLED_CATALOG_MANIFEST), offline: true };
+    }
     const active = this.root + 'active-version.txt';
     const previous = this.root + 'previous-version.txt';
     const cachedManifestUri = (version: string) => this.root + 'manifest-' + encodeURIComponent(version) + '.json';

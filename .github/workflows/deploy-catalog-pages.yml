@@ -1,6 +1,15 @@
 name: Deploy catalog CDN to GitHub Pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-catalog-pages.yml'
+      - 'cdn-public/**'
+      - 'scripts/build-legal-pages.mjs'
+      - 'scripts/validate-cdn-metadata.mjs'
+      - 'src/content/legal/**'
+      - 'src/constants/identity.ts'
   workflow_dispatch:
     inputs:
       publication_mode:
@@ -28,17 +37,17 @@ concurrency:
 
 jobs:
   validate-and-deploy:
-    if: ${{ inputs.publication_mode == 'metadata-only' || (inputs.publication_mode == 'full-catalog' && inputs.confirm_publication == true) }}
+    if: ${{ github.event_name == 'push' || inputs.publication_mode == 'metadata-only' || (inputs.publication_mode == 'full-catalog' && inputs.confirm_publication == true) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout publication files
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate rights-safe metadata-only manifest
-        if: ${{ inputs.publication_mode == 'metadata-only' }}
+        if: ${{ github.event_name == 'push' || inputs.publication_mode == 'metadata-only' }}
         run: node scripts/validate-cdn-metadata.mjs cdn-public
 
       - name: Require repository-level publication authorization
@@ -57,14 +66,32 @@ jobs:
           CATALOG_PUBLICATION_AUTHORIZED: ${{ vars.CATALOG_PUBLICATION_AUTHORIZED }}
         run: node scripts/validate-public-catalog.mjs cdn-public
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Generate legal pages from the app's current legal documents
+        run: node scripts/build-legal-pages.mjs
 
-      - name: Upload only the static CDN directory
-        uses: actions/upload-pages-artifact@v3
+      - name: Verify stable legal routes
+        run: |
+          test -s cdn-public/privacidade/index.html
+          test -s cdn-public/termos/index.html
+          test -s cdn-public/cookies/index.html
+          test -s cdn-public/sobre/index.html
+          test -s cdn-public/CNAME
+          grep -q 'Política de Privacidade' cdn-public/privacidade/index.html
+          grep -q 'Termos de Uso' cdn-public/termos/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload unique Pages artifact for this run attempt
+        id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: cdn-public
+          retention-days: 1
 
       - name: Deploy catalog CDN
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

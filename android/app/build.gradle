@@ -82,17 +82,6 @@ def enableMinifyInReleaseBuilds = (findProperty('android.enableMinifyInReleaseBu
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
 android {
-    flavorDimensions "distribution"
-    productFlavors {
-        play {
-            dimension "distribution"
-        }
-        qa {
-            dimension "distribution"
-            applicationIdSuffix ".teste"
-        }
-    }
-
     ndkVersion rootProject.ext.ndkVersion
 
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -107,6 +96,16 @@ android {
         versionName "0.1.0"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
+    }
+    flavorDimensions "distribution"
+    productFlavors {
+        play {
+            dimension "distribution"
+        }
+        qa {
+            dimension "distribution"
+            applicationIdSuffix ".teste"
+        }
     }
     def uploadSigningReady = [
         'STUDIO_MUSIC_UPLOAD_STORE_FILE', 'STUDIO_MUSIC_UPLOAD_STORE_PASSWORD',
@@ -134,8 +133,10 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            // Caution! In production, you need to generate your own keystore file.
+            // see https://reactnative.dev/docs/signed-apk-android.
             if (!uploadSigningReady) {
-                throw new GradleException('Studio Music upload signing credentials are not configured.')
+                throw new GradleException('Studio Music upload signing credentials are not configured.');
             }
             signingConfig signingConfigs.upload
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'

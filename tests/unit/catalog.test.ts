@@ -2,7 +2,7 @@ import { parseCatalogManifest } from '@/features/catalog/manifest';
 import { CatalogService, getCatalogConfig } from '@/features/catalog/catalog-service';
 import { sha256, decodeBase64 } from '@/features/catalog/sha256';
 import type { CatalogRuntime } from '@/features/catalog/catalog-runtime';
-const score='MXL score bytes', interpretation='{"schemaVersion":1,"hymnId":"hino-001","events":[]}', pdf='PDF bytes';
+const score='MXL score bytes', musicxml='<score-partwise/>', interpretation='{"schemaVersion":1,"hymnId":"hino-001","events":[]}', pdf='PDF bytes';
 const utf8=(value:string)=>new TextEncoder().encode(value);
 const b64=(value:string)=>{
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',bytes=utf8(value);let out='';
@@ -10,7 +10,7 @@ const b64=(value:string)=>{
  return out;
 };
 const hash=(value:string)=>sha256(utf8(value));
-function makeManifest(){return parseCatalogManifest({schemaVersion:1,version:'2026.12.29.1',generatedAt:'2026-12-29T10:00:00Z',hymns:[{id:'hino-001',number:1,title:'Hino teste',score:{path:'versions/2026.12.29.1/hymns/hino-001/score.mxl',sizeBytes:utf8(score).length,sha256:hash(score),mediaType:'application/vnd.recordare.musicxml'},interpretation:{path:'versions/2026.12.29.1/hymns/hino-001/interpretation.json',sizeBytes:utf8(interpretation).length,sha256:hash(interpretation),mediaType:'application/json'},pdf:{path:'versions/2026.12.29.1/hymns/hino-001/score.pdf',sizeBytes:utf8(pdf).length,sha256:hash(pdf),mediaType:'application/pdf'}}]});}
+function makeManifest(){return parseCatalogManifest({schemaVersion:1,version:'2026.12.29.1',generatedAt:'2026-12-29T10:00:00Z',hymns:[{id:'hino-001',number:1,title:'Hino teste',score:{path:'versions/2026.12.29.1/hymns/hino-001/score.mxl',sizeBytes:utf8(score).length,sha256:hash(score),mediaType:'application/vnd.recordare.musicxml'},musicxml:{path:'versions/2026.12.29.1/hymns/hino-001/score.musicxml',sizeBytes:utf8(musicxml).length,sha256:hash(musicxml),mediaType:'application/vnd.recordare.musicxml+xml'},interpretation:{path:'versions/2026.12.29.1/hymns/hino-001/interpretation.json',sizeBytes:utf8(interpretation).length,sha256:hash(interpretation),mediaType:'application/json'},pdf:{path:'versions/2026.12.29.1/hymns/hino-001/score.pdf',sizeBytes:utf8(pdf).length,sha256:hash(pdf),mediaType:'application/pdf'}}]});}
 function fakeRuntime():CatalogRuntime&{files:Map<string,string>;downloads:string[]}{
  const files=new Map<string,string>(),downloads:string[]=[];
  return {files,downloads,async ensureDirectory(){},async fileInfo(uri){const v=files.get(uri);return {exists:v!==undefined,...(v===undefined?{}:{size:decodeBase64(v).length})};},
@@ -22,6 +22,21 @@ function fakeRuntime():CatalogRuntime&{files:Map<string,string>;downloads:string
  async remove(uri){files.delete(uri);}};
 }
 describe('catálogo remoto',()=>{
+ it('abre com manifesto embutido sem consultar CDN nem exigir rede',async()=>{
+  const previous=process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL;
+  delete process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL;
+  const request=jest.fn();
+  const runtime=fakeRuntime();
+  const service=new CatalogService({},runtime,'/bundled/',request as unknown as typeof fetch);
+  const result=await service.fetchManifestResult();
+  expect(result.offline).toBe(true);
+  expect(result.manifest.status).toBe('preparing');
+  expect(result.manifest.hymns).toEqual([]);
+  expect(result.manifest.books).toEqual([]);
+  expect(request).not.toHaveBeenCalled();
+  expect(runtime.downloads).toHaveLength(0);
+  if(previous!==undefined)process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL=previous;
+ });
  it('permite HTTP apenas para o preview local em desenvolvimento',()=>{
   const previous=process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL;
   process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL='http://127.0.0.1:8787';
@@ -63,7 +78,7 @@ describe('catálogo remoto',()=>{
  });
  it('baixa score e interpretação sob demanda, valida integridade e reutiliza cache',async()=>{
   const runtime=fakeRuntime(),service=new CatalogService({baseUrl:'https://cdn.example.invalid/catalog'},runtime,'/cache/'),m=makeManifest();
-  const first=await service.downloadHymnAssets(m,'hino-001');expect(first.scoreUri).toContain('/2026.12.29.1/hino-001/score.mxl');expect(first.interpretationUri).toContain('interpretation.json');expect(runtime.downloads).toHaveLength(2);
+  const first=await service.downloadHymnAssets(m,'hino-001');expect(first.scoreUri).toContain('/2026.12.29.1/hymns/hino-001/score.mxl');expect(first.interpretationUri).toContain('interpretation.json');expect(runtime.downloads).toHaveLength(2);
   expect(await service.downloadHymnAssets(m,'hino-001')).toEqual(first);expect(runtime.downloads).toHaveLength(2);
  });
  it('não promove arquivo parcial com tamanho ou hash divergente',async()=>{

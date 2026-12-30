@@ -5,7 +5,7 @@
     "scheme": "studiomusic",
     "version": "0.1.0",
     "orientation": "default",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/source/studio-music-02-partitura-1024.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.studiomusic.guaratech",
@@ -16,9 +16,8 @@
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#F6EFE2",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "foregroundImage": "./assets/source/studio-music-02-partitura-1024.png",
+        "backgroundImage": "./assets/images/android-icon-background.png"
       },
       "blockedPermissions": [
         "com.google.android.gms.permission.AD_ID",
@@ -47,7 +46,8 @@
           }
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "./plugins/with-android-upload-signing"
     ],
     "experiments": {
       "typedRoutes": true,
