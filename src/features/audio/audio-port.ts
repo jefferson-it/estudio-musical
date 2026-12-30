@@ -27,7 +27,6 @@ type NoteRequest = {
 };
 
 const TIMBRE_URL_TTL = 60_000;
-const MAX_REQUEST_LATENCY_MS = 200;
 const TAP_MS = 45;
 
 function sampleForFrequency(instrument: InstrumentDefinition, frequency: number): VoiceSample {
@@ -130,7 +129,10 @@ export class ExpoAudioPort implements AudioPort {
         const sample = sampleForFrequency(instrument, midiFrequency(note));
         return [sample.key, sample];
       }));
-      await Promise.all([...warmSamples.values()].map((sample) => this.output.prepare(sample, 2)));
+      // Reserve a complete four voice chord for each warmed pitch zone. The
+      // first notes after an instrument change must not construct players on
+      // the native side while the keys are already being pressed.
+      await Promise.all([...warmSamples.values()].map((sample) => this.output.prepare(sample, 4)));
       if (!this.disposed) this.definitions.set(base.id, instrument);
     })().finally(() => this.preparing.delete(base.id));
     this.preparing.set(base.id, task);
@@ -166,8 +168,7 @@ export class ExpoAudioPort implements AudioPort {
     const request: NoteRequest = { endAt: null, cancelled: false };
     this.requests.set(voiceId, request);
     this.pending.add(request);
-    const canStart = () => !this.disposed && !request.cancelled
-      && (request.endAt === null || performance.now() - startedAt < MAX_REQUEST_LATENCY_MS);
+    const canStart = () => !this.disposed && !request.cancelled;
 
     void this.output.unlock().then(() => this.output.start(sample, Math.min(2, ratio), {
       attack: Math.max(.008, envelope.attack),
