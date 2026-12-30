@@ -129,10 +129,10 @@ export class ExpoAudioPort implements AudioPort {
         const sample = sampleForFrequency(instrument, midiFrequency(note));
         return [sample.key, sample];
       }));
-      // Reserve a complete four voice chord for each warmed pitch zone. The
-      // first notes after an instrument change must not construct players on
-      // the native side while the keys are already being pressed.
-      await Promise.all([...warmSamples.values()].map((sample) => this.output.prepare(sample, 4)));
+      // Keep room for a chord and overlapping release tails in each warmed
+      // pitch zone. The first notes after an instrument change must not wait
+      // for native players to be constructed while the keys are being pressed.
+      await Promise.all([...warmSamples.values()].map((sample) => this.output.prepare(sample, 6)));
       if (!this.disposed) this.definitions.set(base.id, instrument);
     })().finally(() => this.preparing.delete(base.id));
     this.preparing.set(base.id, task);

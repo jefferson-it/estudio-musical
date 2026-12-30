@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import {
   BookOpenIcon,
   BooksIcon,
@@ -103,6 +104,7 @@ export function StudioScreen() {
   const [catalogSelection, setCatalogSelection] = useState<{ id: string; title: string; hasPdf: boolean; number?: number; kind?: 'hymn' | 'chorus' } | null>(null);
   const [opening, setOpening] = useState(false);
   const [startingPlayback, setStartingPlayback] = useState(false);
+  const [orientationReady, setOrientationReady] = useState(Platform.OS === 'web');
   const playbackRequest = useRef(0);
   const openBusy = useRef(false);
   const catalogBusy = useRef(false);
@@ -537,6 +539,24 @@ export function StudioScreen() {
     ? `${scoreNumber ? `${catalogSelection?.kind === 'chorus' ? 'Coro' : 'Hino'} ${scoreNumber} · ` : ''}${hino.title}`
     : 'Estúdio Musical';
 
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS === 'web') return;
+    let active = true;
+    setOrientationReady(false);
+    void ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE)
+      .then(() => { if (active) setOrientationReady(true); })
+      .catch(() => {
+        if (active) {
+          setError('Não foi possível aplicar a orientação paisagem. Reinstale o build de desenvolvimento do Estúdio.');
+          setOrientationReady(true);
+        }
+      });
+    return () => {
+      active = false;
+      void ScreenOrientation.unlockAsync().catch(() => undefined);
+    };
+  }, []));
+
   const togglePlayback = async () => {
     if (playback.isPlaying) {
       pause();
@@ -564,6 +584,8 @@ export function StudioScreen() {
       if (playbackRequest.current === request) setStartingPlayback(false);
     }
   };
+
+  if (!orientationReady) return <View style={{ flex: 1, backgroundColor: palette.background }} />;
 
   return (
     <Screen testID="studio-screen" wide shell={false} scroll={false} contentStyle={styles.screen}>

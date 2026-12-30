@@ -47,6 +47,7 @@
         }
       ],
       "expo-audio",
+      "expo-screen-orientation",
       "./plugins/with-android-upload-signing"
     ],
     "experiments": {
