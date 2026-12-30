@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-191-mib-2s",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-mib-2s-master/mib-2s/musescore/xml/hino-191.mscx",
+    "sha256": "ad99a2876f16450416f6a640769f5fa203882e3cb630fdb0265b106428a0bb8a",
+    "sizeBytes": 89607
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vem, vem consolar-me",
+  "number": 191,
+  "hymnalId": "mib-2s",
+  "kind": "hymn",
+  "tonality": "Mi♭ (2ª clave de Sol)"
+}

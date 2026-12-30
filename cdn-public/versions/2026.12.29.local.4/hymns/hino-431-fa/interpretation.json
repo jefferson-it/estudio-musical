@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-431-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-431.mscx",
+    "sha256": "2c6a7fe25bbef28eee6fb02fb7a92ddbd7553d3634d951c5627b3ca8d00c845a",
+    "sizeBytes": 91345
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó meninos, estamos reunidos",
+  "number": 431,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

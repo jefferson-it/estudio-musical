@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-102-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-102.mscx",
+    "sha256": "d40f760f1923b31e311040504d84b95e468b0fccff96d66072b656cdf6603595",
+    "sizeBytes": 128741
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sinto a voz divina do meu fiel Pastor",
+  "number": 102,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

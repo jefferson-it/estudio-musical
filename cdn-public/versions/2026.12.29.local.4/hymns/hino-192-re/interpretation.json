@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-192-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-192.mscx",
+    "sha256": "b7af6fc5b6b4ee4b4e124145f48756aefaae9183a343fe47f7e3e87e4d149c4d",
+    "sizeBytes": 90860
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Quão fiel promessa Jesus nos fez",
+  "number": 192,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

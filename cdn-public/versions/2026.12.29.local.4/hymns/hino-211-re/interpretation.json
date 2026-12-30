@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-211-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-211.mscx",
+    "sha256": "d5550545a237a6d8866a68165480869fa45156c119f84bb13eebb04e7654634d",
+    "sizeBytes": 101816
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor Jesus passava...",
+  "number": 211,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

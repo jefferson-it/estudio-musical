@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-412-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-412.mscx",
+    "sha256": "e21040cf7e6693fa4b2b1ffd73f141313cd1bc95986571855e0e34efa5358172",
+    "sizeBytes": 57910
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, recordamos aqui...",
+  "number": 412,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

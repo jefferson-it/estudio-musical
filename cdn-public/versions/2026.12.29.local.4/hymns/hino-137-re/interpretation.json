@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-137-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-137.mscx",
+    "sha256": "4ebf13430c57ba2de7e40ef698e222cd7f6d836b54196fd25bccc75a065b481d",
+    "sizeBytes": 74527
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, vem selar-nos",
+  "number": 137,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

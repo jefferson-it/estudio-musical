@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-340-mib-2s",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-mib-2s-master/mib-2s/musescore/xml/hino-340.mscx",
+    "sha256": "e4edcf58bfa3639678302eaf71c7d7ff27b69a4661cc386663079da05b2e47a3",
+    "sizeBytes": 109452
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "No mundo sou peregrino",
+  "number": 340,
+  "hymnalId": "mib-2s",
+  "kind": "hymn",
+  "tonality": "Mi♭ (2ª clave de Sol)"
+}

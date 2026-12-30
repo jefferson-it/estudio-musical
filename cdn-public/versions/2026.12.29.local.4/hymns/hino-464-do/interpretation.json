@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-464-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-464.mscx",
+    "sha256": "98d0efe136e241d7aa705dc4ac783e2fe92b5373c8da26e6a8382b4aa47be14c",
+    "sizeBytes": 84602
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Reunidos nós estamos",
+  "number": 464,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

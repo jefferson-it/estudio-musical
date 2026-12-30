@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-400-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-400.mscx",
+    "sha256": "a2edce29ddd3f9dfec135943f6a0b0e34f576b413b3c3e8d4cd5e14bd46b4120",
+    "sizeBytes": 86070
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Divina Fonte é Jesus",
+  "number": 400,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

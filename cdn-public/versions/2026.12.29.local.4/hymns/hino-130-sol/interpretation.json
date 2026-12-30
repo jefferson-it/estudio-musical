@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-130-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-130.mscx",
+    "sha256": "fabc8fde803f144455c776b3b68a4c10fb1fdb14e33c7a15f9de59ed605185dd",
+    "sizeBytes": 105490
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A minha alma",
+  "number": 130,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

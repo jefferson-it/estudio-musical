@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-30-sib",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-30.mscx",
+    "sha256": "df1bc83db4ef3112e72bd0d8854bd687609bda91bf6b77d51a94f12e23d555e9",
+    "sizeBytes": 87343
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Confiarei sempre no Senhor",
+  "number": 30,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭"
+}

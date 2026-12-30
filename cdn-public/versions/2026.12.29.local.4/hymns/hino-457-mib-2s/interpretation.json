@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-457-mib-2s",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-mib-2s-master/mib-2s/musescore/xml/hino-457.mscx",
+    "sha256": "4495a9287693295c96b92c116e9fceda5633f493c3f4837b4f6e11e0ff94492f",
+    "sizeBytes": 147762
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Comigo está Jesus",
+  "number": 457,
+  "hymnalId": "mib-2s",
+  "kind": "hymn",
+  "tonality": "Mi♭ (2ª clave de Sol)"
+}

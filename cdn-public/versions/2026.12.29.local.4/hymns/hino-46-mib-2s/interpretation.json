@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-46-mib-2s",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-mib-2s-master/mib-2s/musescore/xml/hino-46.mscx",
+    "sha256": "652fa00e55425499c51dfaf55837614e4423790df61e1d8013d62e2df06befd6",
+    "sizeBytes": 90331
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Grandioso é o nosso Deus",
+  "number": 46,
+  "hymnalId": "mib-2s",
+  "kind": "hymn",
+  "tonality": "Mi♭ (2ª clave de Sol)"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-370-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-370.mscx",
+    "sha256": "42955d56ddcdfe824e0ccb2b99532c2aafb58fa55d42e3577d8e7ee02e010b79",
+    "sizeBytes": 123467
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Têm os santos do Senhor",
+  "number": 370,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

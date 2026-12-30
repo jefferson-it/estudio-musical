@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-410-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-410.mscx",
+    "sha256": "e69fb53bc587899cc04515367621c4c322f02a4b23d55b6d6d36c26df8177259",
+    "sizeBytes": 68818
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O sangue precioso",
+  "number": 410,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

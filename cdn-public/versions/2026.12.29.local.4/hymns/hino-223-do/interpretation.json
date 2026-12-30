@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-223-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-223.mscx",
+    "sha256": "c8d3a96ec70b9e9c63855911a6bb841ea04ba650c50beec8233325dc8f76c05c",
+    "sizeBytes": 80936
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Muitos, por fé, aceitaram Jesus",
+  "number": 223,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

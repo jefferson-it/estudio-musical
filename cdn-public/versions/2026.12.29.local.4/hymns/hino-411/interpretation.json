@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-411",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-411.mscx",
+    "sha256": "5039e7ab55e60c353ea2e1c0c1aadd2731e8d99688820c64cbca1bf85359cf68",
+    "sizeBytes": 101023
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O vitupério de Jesus",
+  "number": 411,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "sourcePdf": "hino-411-412.pdf"
+}

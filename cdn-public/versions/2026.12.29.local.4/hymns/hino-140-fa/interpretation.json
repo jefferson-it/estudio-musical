@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-140-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-140.mscx",
+    "sha256": "297c8236334cf0942c1fa321e5519210bccc5863ab589c110d903f0bc151a7a2",
+    "sizeBytes": 88434
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sou feliz",
+  "number": 140,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

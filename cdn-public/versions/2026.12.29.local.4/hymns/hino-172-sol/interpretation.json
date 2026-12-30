@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-172-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-172.mscx",
+    "sha256": "c411e97c64192a2d31a0622eadd582c89b3ca4259046193ad392295d2c602918",
+    "sizeBytes": 49053
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Um culto santo ao Senhor",
+  "number": 172,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

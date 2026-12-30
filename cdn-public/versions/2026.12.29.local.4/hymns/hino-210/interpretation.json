@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-210",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-210.mscx",
+    "sha256": "df050ea66c4ed612b22d5d61b59db5b7ca80fd1cf9a26c26a6806f33257cd7a4",
+    "sizeBytes": 89628
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Grandes promessas",
+  "number": 210,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "sourcePdf": "hino-210.pdf"
+}

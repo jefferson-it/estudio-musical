@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-20-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-20.mscx",
+    "sha256": "8fa9069e8ff7eb4d84c0e1562d8501961042292fc1f9a347754565ae63b18b97",
+    "sizeBytes": 77050
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Teu Espírito derrama",
+  "number": 20,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

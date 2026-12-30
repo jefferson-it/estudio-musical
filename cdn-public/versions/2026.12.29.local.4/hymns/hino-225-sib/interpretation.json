@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-225-sib",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-225.mscx",
+    "sha256": "4c295dc8a3684ac6b9be123b0d1aa51cc33079b75f8e41a391345153eede41f9",
+    "sizeBytes": 91884
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, com Tua voz me chamas",
+  "number": 225,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭"
+}

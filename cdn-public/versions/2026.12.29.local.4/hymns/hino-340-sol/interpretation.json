@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-340-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-340.mscx",
+    "sha256": "8e6a0ca163dfc00bf87ec5bfb0854ffcfcd482cc82af98b3d01a79a67ab48ec3",
+    "sizeBytes": 109226
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "No mundo sou peregrino",
+  "number": 340,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

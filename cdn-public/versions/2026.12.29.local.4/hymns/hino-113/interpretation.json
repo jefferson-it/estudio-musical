@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-113",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-113.mscx",
+    "sha256": "eb17f243ec621ad28cd0a8f2cf4a063c5b2ec79fb99e6724e918cad3df89b9cf",
+    "sizeBytes": 82085
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor seja louvado",
+  "number": 113,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "sourcePdf": "hino-113.pdf"
+}

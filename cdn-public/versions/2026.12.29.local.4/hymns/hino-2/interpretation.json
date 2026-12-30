@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-2",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-2.mscx",
+    "sha256": "897afdd532867521f3822bef702f99a63a58f6dfa0f770dbee3e391c57e7c0f6",
+    "sizeBytes": 78613
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "De Deus tu és eleita",
+  "number": 2,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "sourcePdf": "hino-430-2.pdf"
+}

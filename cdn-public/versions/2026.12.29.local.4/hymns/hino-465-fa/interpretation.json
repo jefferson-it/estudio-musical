@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-465-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-465.mscx",
+    "sha256": "2e7ad87df466f0f70075eae26cfcaf3d17707f5ed8c012a70847e995d782d53d",
+    "sizeBytes": 131079
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Deus tem por nós imenso amor",
+  "number": 465,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

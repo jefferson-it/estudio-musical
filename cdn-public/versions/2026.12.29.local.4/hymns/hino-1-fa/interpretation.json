@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-1-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-1.mscx",
+    "sha256": "63acd03c15e6e253853ebf436fe8bb870cfa7c88d70bdb9427d03185995d6ba6",
+    "sizeBytes": 82876
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cristo, meu Mestre...",
+  "number": 1,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-480-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-480.mscx",
+    "sha256": "de8dc9ffeb42d27844eed14000c86f5acdcd227899181e1e3e45508364cc1fdd",
+    "sizeBytes": 85041
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jovens, amai o conselho",
+  "number": 480,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

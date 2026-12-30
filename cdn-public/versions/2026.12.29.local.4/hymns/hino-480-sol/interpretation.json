@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-480-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-480.mscx",
+    "sha256": "c356e82c1c6bf60f704f82c3bf23f39ae2f9676dc3d6a2b9c43bb1ecff52a4fa",
+    "sizeBytes": 85066
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jovens, amai o conselho",
+  "number": 480,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

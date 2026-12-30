@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-432-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-432.mscx",
+    "sha256": "3de89a991b7cf0b975341fcbb36fed926919a89ca99cbab138ad21dd3afd9dfd",
+    "sizeBytes": 72750
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vem, ó divino Mestre",
+  "number": 432,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

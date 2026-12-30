@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-86-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-86.mscx",
+    "sha256": "acc30b3c448090eceb2f66073e66ca5ee4084111193e5f2792b86f9c141c233d",
+    "sizeBytes": 113282
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Grande Tu és, ó Pai",
+  "number": 86,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

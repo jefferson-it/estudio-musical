@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-72-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-72.mscx",
+    "sha256": "9bc323ad43cd85729ec14d5c6312cca2ebe9afece2bec2b08107035115a1fa2b",
+    "sizeBytes": 84102
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nome glorioso, o de Jesus!",
+  "number": 72,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

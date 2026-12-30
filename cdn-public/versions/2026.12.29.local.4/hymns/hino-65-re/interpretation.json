@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-65-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-65.mscx",
+    "sha256": "bc0144a7d173f50a4405cdc191f0168c778688a5ddfa7f02d0329389e7ad159d",
+    "sizeBytes": 121914
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Igual ao Mestre!",
+  "number": 65,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

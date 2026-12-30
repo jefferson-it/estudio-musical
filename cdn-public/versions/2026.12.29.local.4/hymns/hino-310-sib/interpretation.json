@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-310-sib",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-310.mscx",
+    "sha256": "3f3b562bcb7b6e40ecfd03eb0cae3d2289db7acb7e6dc5fd55b13675e827753e",
+    "sizeBytes": 64933
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nós Te louvamos, ó Rei dos reis",
+  "number": 310,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭"
+}

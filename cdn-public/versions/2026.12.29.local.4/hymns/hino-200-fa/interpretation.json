@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-200-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-200.mscx",
+    "sha256": "cc98d56db83435d785b984d0b8b50d9dfdc971f64f469b6042daf98ec9f86606",
+    "sizeBytes": 121799
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Não se turbe o vosso coração\"",
+  "number": 200,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

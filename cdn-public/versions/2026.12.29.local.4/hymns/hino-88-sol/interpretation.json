@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-88-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-88.mscx",
+    "sha256": "d593564095140702c0d2fc33a6ccbab720aeb7104071c7356b7b87628fd1c981",
+    "sizeBytes": 110064
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Minha oração",
+  "number": 88,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

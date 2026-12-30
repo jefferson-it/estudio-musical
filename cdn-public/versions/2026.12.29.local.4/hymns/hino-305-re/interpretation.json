@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-305-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-305.mscx",
+    "sha256": "25985cb68fda3adaef9964e9a404a471400de2dae304b2949547c74b7d4eb7af",
+    "sizeBytes": 106795
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Oh! Que fundamento",
+  "number": 305,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-23-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-23.mscx",
+    "sha256": "27b64b622f8155916ba1fdad7ea55159ccf96e34c9fdd902e9e90f03151d4174",
+    "sizeBytes": 85758
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor é o meu Pastor",
+  "number": 23,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

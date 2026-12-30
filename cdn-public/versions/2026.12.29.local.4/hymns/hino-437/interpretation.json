@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-437",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-437.mscx",
+    "sha256": "296a9cf7865da3c64cc9213ec2b58d7c30f91056f5f5f3a103b6e5055050d2dd",
+    "sizeBytes": 70476
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Os meninos viram Jesus passar",
+  "number": 437,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "sourcePdf": "hino-436-437.pdf"
+}

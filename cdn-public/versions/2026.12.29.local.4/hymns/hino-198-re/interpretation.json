@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-198-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-198.mscx",
+    "sha256": "b36d3db0cd612ec1162450fb88eaf6b88ae0e191900d43053d3620c256fc58a3",
+    "sizeBytes": 118115
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nosso Pai celeste sabe e provê",
+  "number": 198,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

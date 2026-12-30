@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-60-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-60.mscx",
+    "sha256": "c208ad4927e8a94bee1ba6364d72fd3986fa5b4e0424c04550168e360ba790a5",
+    "sizeBytes": 94996
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Oh! Vem a Jesus",
+  "number": 60,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

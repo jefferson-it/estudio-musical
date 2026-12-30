@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-30-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-30.mscx",
+    "sha256": "78a534ff37f3b64f8ef77dd3dc6f0abe1d22e45204b29334d08e85316506a65f",
+    "sizeBytes": 87501
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Confiarei sempre no Senhor",
+  "number": 30,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

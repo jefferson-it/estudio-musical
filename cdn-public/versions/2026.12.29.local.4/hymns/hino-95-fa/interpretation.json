@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-95-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-95.mscx",
+    "sha256": "690a1a935e5e60ca1956c6b4b8cf34bcaf5990d98d5a89553328997944338e59",
+    "sizeBytes": 114783
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Vinde, ó benditos de Meu Pai\"",
+  "number": 95,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

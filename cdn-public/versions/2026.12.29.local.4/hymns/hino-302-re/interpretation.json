@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-302-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-302.mscx",
+    "sha256": "b43badeaae2ab782eb3d0776204941d49b6a7c1bc8f814d1d31f61d8119305cb",
+    "sizeBytes": 124950
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Que gloriosa Esperança é Jesus!",
+  "number": 302,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

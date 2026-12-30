@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-152-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-152.mscx",
+    "sha256": "32edd57aa994e4906612c5fcf860d2bfe02a42630d9483ad112ee8de9615b6ff",
+    "sizeBytes": 88857
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Venho à casa do Senhor",
+  "number": 152,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-88-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-88.mscx",
+    "sha256": "5f154e0935137527702754fd0583afc0006203a9384c1f907fa59727e25b863a",
+    "sizeBytes": 110421
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Minha oração",
+  "number": 88,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

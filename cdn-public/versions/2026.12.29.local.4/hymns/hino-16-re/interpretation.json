@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-16-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-16.mscx",
+    "sha256": "a95476f3fa3ed604962f1a6c224181225ce3c7db335d1783e22662aab55aab27",
+    "sizeBytes": 104546
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Promessa excelente",
+  "number": 16,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

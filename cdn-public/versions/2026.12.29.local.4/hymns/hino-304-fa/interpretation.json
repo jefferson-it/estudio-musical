@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-304-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-304.mscx",
+    "sha256": "5a88fb0dcfd38fac302cf8a126be9ed296050e7c82cfa38d30f3510fd403f761",
+    "sizeBytes": 100420
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cristo é a Esperança",
+  "number": 304,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

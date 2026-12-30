@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-322-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-322.mscx",
+    "sha256": "9527233fd01a57e3d082e13b8fa22237e7e526ef15b67050461d38f92c041f4d",
+    "sizeBytes": 118312
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vem, Rei eterno",
+  "number": 322,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

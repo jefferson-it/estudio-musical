@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-20-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-20.mscx",
+    "sha256": "4cafbf26015db6518b487eae94729681b49b5cc14e9037ab1d82ba7a4316e83e",
+    "sizeBytes": 76881
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Teu Espírito derrama",
+  "number": 20,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

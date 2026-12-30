@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-433-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-433.mscx",
+    "sha256": "1b7b28b54b26060d185ca8ec35d747de9241ab3b45fd9ad60ad113aeb96d913a",
+    "sizeBytes": 78000
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Na santa escola",
+  "number": 433,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

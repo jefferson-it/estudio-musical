@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-262-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-262.mscx",
+    "sha256": "5c7d255d2c283d87f5ad483ad8417a48b5f94b03a3444caadd5d1b9ef5f86d68",
+    "sizeBytes": 64875
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, a Tua igreja",
+  "number": 262,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

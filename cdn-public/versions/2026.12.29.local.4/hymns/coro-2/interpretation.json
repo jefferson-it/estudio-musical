@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-2",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "coro-2.mscx",
+    "sha256": "d28c63e08792396e64bb043b726522eb86afee798d2b145c4a33d8afb6db000b",
+    "sizeBytes": 44347
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Toda a glória a Jesus",
+  "number": 2,
+  "hymnalId": "la",
+  "kind": "chorus",
+  "tonality": "Lá",
+  "sourcePdf": "coro-2-3.pdf"
+}

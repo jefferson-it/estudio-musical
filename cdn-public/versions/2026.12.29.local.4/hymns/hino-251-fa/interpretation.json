@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-251-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-251.mscx",
+    "sha256": "15cd0889bf16e8bbffdafa72f82622e3935c2879aa63605c0c5b89c737eb77a7",
+    "sizeBytes": 120066
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Firme nas mãos de Cristo",
+  "number": 251,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-92-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-92.mscx",
+    "sha256": "8e1bfa4d7988864efad4b985eb1d67cae8b8e23d9150ff6e96c69248690637b1",
+    "sizeBytes": 120169
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O santo Evangelho",
+  "number": 92,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

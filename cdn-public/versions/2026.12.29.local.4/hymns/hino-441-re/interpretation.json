@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-441-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-441.mscx",
+    "sha256": "a6e040e3bf9593cd29693a1067fe4edb40b8485349f4fc86143f6922b07e95cb",
+    "sizeBytes": 77109
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eu sou um cordeirinho",
+  "number": 441,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

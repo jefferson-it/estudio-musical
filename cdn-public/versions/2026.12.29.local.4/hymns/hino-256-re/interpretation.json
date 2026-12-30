@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-256-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-256.mscx",
+    "sha256": "e774fd4818dc0f904ea3cec701dd1726cc7598b3f44a8e8baa3e9a56f7153e1e",
+    "sizeBytes": 66831
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sem Deus Pai, vivi no mundo",
+  "number": 256,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-3-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-3.mscx",
+    "sha256": "55484c26c9eac616697ba164e9ccce30f9df3577f2fb570a41c33a0b290d9195",
+    "sizeBytes": 82866
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Faz-nos ouvir Tua voz",
+  "number": 3,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

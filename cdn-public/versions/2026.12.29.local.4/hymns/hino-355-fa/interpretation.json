@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-355-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-355.mscx",
+    "sha256": "d25783d24635b4f71e71d3caa07e054d254dca37fb84b3a61e40508075926b6f",
+    "sizeBytes": 99424
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A Ti, Deus, eu consagrei-me",
+  "number": 355,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

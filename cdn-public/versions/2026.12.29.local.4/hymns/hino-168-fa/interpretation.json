@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-168-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-168.mscx",
+    "sha256": "b2568347b7efd4592590b1f2b54923fca9a389b2a2e280f51b686732da49a45c",
+    "sizeBytes": 114306
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A Palavra do Senhor",
+  "number": 168,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

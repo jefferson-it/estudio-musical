@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-32-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-32.mscx",
+    "sha256": "23b3bc8aa1e47eb34d01c7de9f4b9fd103b84fe43f70780ec557cc8023404595",
+    "sizeBytes": 61099
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eu me escondo em Ti, Senhor",
+  "number": 32,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

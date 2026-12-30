@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-106-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-106.mscx",
+    "sha256": "80f400e81905872f15fcd1a52b370f3247a0634d2aa80b5f0bce4a0b3366c944",
+    "sizeBytes": 51190
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Em nome do nosso Redentor",
+  "number": 106,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

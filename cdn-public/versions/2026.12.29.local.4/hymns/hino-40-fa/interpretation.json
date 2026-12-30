@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-40-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-40.mscx",
+    "sha256": "e2418f7c6e1bdf04e3e906407949686a12a7813e48b334afa67c47b67efc19e9",
+    "sizeBytes": 84282
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Quando em mim Tu operaste",
+  "number": 40,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

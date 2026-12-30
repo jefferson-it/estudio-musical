@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-303-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-303.mscx",
+    "sha256": "9545d37bc630353da1b72a80bd4a11d92634e82310422c1bc0e3684ba73a74ac",
+    "sizeBytes": 72855
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor não mudará",
+  "number": 303,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

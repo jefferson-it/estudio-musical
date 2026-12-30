@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-324-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-324.mscx",
+    "sha256": "978d538ee8bc30247a6c65e07fa3a093dab3d654f0b8fb8cd65866dc56ee0481",
+    "sizeBytes": 121337
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Do mal o Salvador veio me tirar",
+  "number": 324,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

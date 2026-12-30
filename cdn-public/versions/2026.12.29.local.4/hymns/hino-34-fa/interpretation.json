@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-34-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-34.mscx",
+    "sha256": "d06c42fcf24ac8f281719c0db196f8f0bba1a3bb871305a59414048479a4524c",
+    "sizeBytes": 50173
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Mestre que desceu dos ceús",
+  "number": 34,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-48-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-48.mscx",
+    "sha256": "696fc6759a7951cc731fdc091f4246b4ef2c2194fa8736fd75f5ac66ba8d57d3",
+    "sizeBytes": 70176
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Creio no Senhor",
+  "number": 48,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

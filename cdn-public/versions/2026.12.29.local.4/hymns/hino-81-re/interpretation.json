@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-81-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-81.mscx",
+    "sha256": "063b8020c8a405cc3b667624961400ea4d9f2376cf1c4b27a56c2402b520efc7",
+    "sizeBytes": 88847
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A vida deu por ti",
+  "number": 81,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

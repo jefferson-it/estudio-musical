@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-126-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-126.mscx",
+    "sha256": "35db1f7aebd9335a2f833e0ab2393e8a3acd6d1f8612574ae93db6c6b99c9c99",
+    "sizeBytes": 106771
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Levemos a mensagem de amor",
+  "number": 126,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

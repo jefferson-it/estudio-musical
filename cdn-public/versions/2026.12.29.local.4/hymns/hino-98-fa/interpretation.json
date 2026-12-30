@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-98-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-98.mscx",
+    "sha256": "255e0f5c96948828b64974499b59c8d3c2fa9a4ddd19216c0bf7070ea4547f31",
+    "sizeBytes": 98207
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cristo Jesus tudo pode",
+  "number": 98,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

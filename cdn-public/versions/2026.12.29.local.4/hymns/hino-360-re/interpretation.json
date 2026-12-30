@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-360-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-360.mscx",
+    "sha256": "09353f2fed209e6ba459c036c4765e44f46f6a36fa9d47b11558a1380101e4a8",
+    "sizeBytes": 107259
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Do mal apartados devemos estar",
+  "number": 360,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

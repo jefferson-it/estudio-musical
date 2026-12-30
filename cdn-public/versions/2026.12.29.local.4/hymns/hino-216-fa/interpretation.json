@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-216-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-216.mscx",
+    "sha256": "e78c7c212173a93dd02f4dead01ea91c72ea14b2b69de973b51142ad3cb88b2a",
+    "sizeBytes": 89558
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Irmãos, amemos ao Senhor",
+  "number": 216,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

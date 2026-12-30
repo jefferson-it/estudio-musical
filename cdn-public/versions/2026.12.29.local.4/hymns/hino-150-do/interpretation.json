@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-150-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-150.mscx",
+    "sha256": "f40be9bbeb64f87eaab7949876f09dd577cf0addf52dbc71b536d2257002cbda",
+    "sizeBytes": 51605
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jesus Cristo, meu Senhor",
+  "number": 150,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

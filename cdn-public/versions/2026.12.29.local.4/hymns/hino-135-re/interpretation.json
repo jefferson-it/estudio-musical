@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-135-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-135.mscx",
+    "sha256": "f0c537c10cda83909e1bdbb38d4f62ee15bc675a06a3b64c4b7988e6b23d1682",
+    "sizeBytes": 81214
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Bendito o Rei que veio do céu!",
+  "number": 135,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

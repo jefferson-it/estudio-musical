@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-310-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-310.mscx",
+    "sha256": "0c745d95d679ac1b534652849d7d9993bc95f8b0ac994292170060c43432757b",
+    "sizeBytes": 65096
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nós Te louvamos, ó Rei dos reis",
+  "number": 310,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

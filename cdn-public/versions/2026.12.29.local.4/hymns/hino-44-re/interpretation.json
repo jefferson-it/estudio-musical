@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-44-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-44.mscx",
+    "sha256": "5c49aaaabdbecbafd6b57eb4129febf96ddded025bffd594659269c6738bc603",
+    "sizeBytes": 97856
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sol da justiça",
+  "number": 44,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

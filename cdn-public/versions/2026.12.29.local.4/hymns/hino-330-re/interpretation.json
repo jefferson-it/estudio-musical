@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-330-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-330.mscx",
+    "sha256": "348b76149fb18eb3468415d656943dc22b576034654c00130b24d07c38f3b9b9",
+    "sizeBytes": 99312
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ao findar a jornada",
+  "number": 330,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

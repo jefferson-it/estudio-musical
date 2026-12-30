@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-424-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-424.mscx",
+    "sha256": "b162a487b0f717c83d3dff1599ba4728ae17f3ad3c4135d287cbef28db080ac0",
+    "sizeBytes": 111416
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó Jesus, por nós morreste",
+  "number": 424,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

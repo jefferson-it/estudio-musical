@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-88-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-88.mscx",
+    "sha256": "586a64fe589cb6253002e507a1d29075777fc14307034d9969deac308cce659a",
+    "sizeBytes": 102365
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Minha oração",
+  "number": 88,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

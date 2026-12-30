@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-24-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-24.mscx",
+    "sha256": "acea1e30beadd2c04a92ef00d0880e8e56d4addd7c6fb9822ccf045b6f43ea77",
+    "sizeBytes": 120740
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Dá-me graça, Senhor",
+  "number": 24,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

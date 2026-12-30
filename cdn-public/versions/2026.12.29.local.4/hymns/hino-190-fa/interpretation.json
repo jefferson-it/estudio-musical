@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-190-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-190.mscx",
+    "sha256": "c5cf5539b1125c817dd325a63ab72600e2fe276b712cf316de3ca94adcd1fcf2",
+    "sizeBytes": 121576
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Amados, não temamos",
+  "number": 190,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

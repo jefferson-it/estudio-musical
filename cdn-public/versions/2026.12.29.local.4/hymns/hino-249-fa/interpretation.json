@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-249-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-249.mscx",
+    "sha256": "fa2dd13a5745946972aa61869cec1e9c029f5c0aa586ffba8edb8f6cc535bb90",
+    "sizeBytes": 117098
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A Caridade",
+  "number": 249,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

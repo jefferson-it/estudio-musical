@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-395-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-395.mscx",
+    "sha256": "d22c613b7872de0583b2bf4bf838c130b55ca6b37ca1798f3f35b2a8f9a0d150",
+    "sizeBytes": 69323
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Eis-Me aqui\", dirá o Criador",
+  "number": 395,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

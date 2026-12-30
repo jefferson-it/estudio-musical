@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-59-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-59.mscx",
+    "sha256": "dbffbd992568a725186b3ab342219914f6b12d214ae343dcfe21699ef8d9ed57",
+    "sizeBytes": 76789
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Faz-me mais perseverante",
+  "number": 59,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

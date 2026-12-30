@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-111-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-111.mscx",
+    "sha256": "992f6cb5f1e25867becda698a1b89fce978f35680df72d92c4d1f6f0aa8b3d8c",
+    "sizeBytes": 117007
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Do sepulcro ressurgiu triunfante",
+  "number": 111,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

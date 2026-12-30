@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-400-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-400.mscx",
+    "sha256": "cd30c1b708004c747c8a69e237b7cb6906982dae25f211bd442ab2e42157d476",
+    "sizeBytes": 86056
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Divina Fonte é Jesus",
+  "number": 400,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

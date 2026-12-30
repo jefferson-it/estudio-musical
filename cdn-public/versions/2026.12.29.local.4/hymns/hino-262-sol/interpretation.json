@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-262-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-262.mscx",
+    "sha256": "6f7d97bcc26d5b9f2d46ae7129871b93cba7de1d6f191440cb829424753ed4fe",
+    "sizeBytes": 64895
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, a Tua igreja",
+  "number": 262,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

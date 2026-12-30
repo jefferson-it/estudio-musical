@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-89-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-89.mscx",
+    "sha256": "de0b43486c507f3f62462d3984d69078dbb5912c83bb2e086bc94bf2931f9af0",
+    "sizeBytes": 71947
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Oh! Grande Deus",
+  "number": 89,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

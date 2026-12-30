@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-101-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-101.mscx",
+    "sha256": "65899b06625d7e36d13101f8d2eba5c0286f372a2bb4eaf6b629216a2b7b2e58",
+    "sizeBytes": 67026
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cantemos, juntos, louvores a Deus",
+  "number": 101,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

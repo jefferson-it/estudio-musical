@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-450-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-450.mscx",
+    "sha256": "d4e6a66db3fab1db9949d08632d8268e1f13cff6eb198a61fb9f456c2d9dff48",
+    "sizeBytes": 70544
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vamos, queridos, escolher a boa parte",
+  "number": 450,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

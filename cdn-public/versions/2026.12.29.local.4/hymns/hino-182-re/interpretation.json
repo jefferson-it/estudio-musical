@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-182-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-182.mscx",
+    "sha256": "4b06a739332df01747f23bc3128026fa1d356a2abbaa5625f14d3d6b00b8003c",
+    "sizeBytes": 70210
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Brevemente retornará Jesus Cristo",
+  "number": 182,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

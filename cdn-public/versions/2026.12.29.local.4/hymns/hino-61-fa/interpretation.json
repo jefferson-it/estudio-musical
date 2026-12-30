@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-61-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-61.mscx",
+    "sha256": "fbc23bdc33b0b97976b54d20fc4b42d9f4f3f199c32721a0a081f6261e121439",
+    "sizeBytes": 111411
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A minha alma deseja ver-Te",
+  "number": 61,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

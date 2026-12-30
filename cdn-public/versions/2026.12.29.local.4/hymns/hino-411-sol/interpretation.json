@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-411-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-411.mscx",
+    "sha256": "ad51cf14786d466b325334306e1ca3200eeaaa5b5991e4778526026755fec993",
+    "sizeBytes": 101177
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O vitupério de Jesus",
+  "number": 411,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

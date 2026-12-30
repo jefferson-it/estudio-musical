@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-126-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-126.mscx",
+    "sha256": "4b850c8c099c4233bcf048ea4db4741dc3f50dc64db1a8345e471787eb29ed65",
+    "sizeBytes": 106642
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Levemos a mensagem de amor",
+  "number": 126,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-402-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-402.mscx",
+    "sha256": "5734c5795f750e3deda186173238a19a84a7e4dfb1aa55c01524d31d90b53eea",
+    "sizeBytes": 89479
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó irmãos, a Deus devemos...",
+  "number": 402,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

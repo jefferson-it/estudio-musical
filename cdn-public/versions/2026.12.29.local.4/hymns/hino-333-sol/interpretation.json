@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-333-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-333.mscx",
+    "sha256": "baed14e8adf287bba8e878e11f1470d2bf7ec01cb604b97c99bf6fd81963ee4d",
+    "sizeBytes": 111706
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Peregrino sou no mundo",
+  "number": 333,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

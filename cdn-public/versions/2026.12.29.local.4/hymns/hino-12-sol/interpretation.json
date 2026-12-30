@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-12-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-12.mscx",
+    "sha256": "fba19ac3581e7f71d45543235d7cd99a0ac6f6c17371bc18284eedf460ee2ccd",
+    "sizeBytes": 88311
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sempre em Jesus confiarei",
+  "number": 12,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

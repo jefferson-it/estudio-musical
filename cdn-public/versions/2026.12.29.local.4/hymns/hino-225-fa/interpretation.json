@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-225-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-225.mscx",
+    "sha256": "4d58c4dbaa6cbf96aea956125c09e46426c342e240923efc2913111dbee014ce",
+    "sizeBytes": 91871
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, com Tua voz me chamas",
+  "number": 225,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

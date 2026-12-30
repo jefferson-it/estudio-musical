@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-411-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-411.mscx",
+    "sha256": "3cc52a6fa8d283ebf804025ca30f5e347992967e562aac21c05dcd0b03837dd9",
+    "sizeBytes": 101191
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O vitupério de Jesus",
+  "number": 411,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

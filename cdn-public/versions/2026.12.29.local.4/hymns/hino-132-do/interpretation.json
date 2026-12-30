@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-132-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-132.mscx",
+    "sha256": "0d8974dbcf363a6d50511e70ab14804024bb25baaabf0853f5b7852e34b416d3",
+    "sizeBytes": 66654
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eis-me, Senhor, aos Teus pés",
+  "number": 132,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

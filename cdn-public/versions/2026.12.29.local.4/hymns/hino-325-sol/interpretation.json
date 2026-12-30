@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-325-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-325.mscx",
+    "sha256": "f041bf164558dc61b60c754fc94f6f3634c20878628c3ac0d6077d2846717063",
+    "sizeBytes": 101973
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Louvemos ao Rei dos reis",
+  "number": 325,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

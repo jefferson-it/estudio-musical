@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-432-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-432.mscx",
+    "sha256": "d4e80c76eb9b0c5150eceee0ae594d09287e7c26d01a927f0a52ee9f35cffafa",
+    "sizeBytes": 72690
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vem, ó divino Mestre",
+  "number": 432,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

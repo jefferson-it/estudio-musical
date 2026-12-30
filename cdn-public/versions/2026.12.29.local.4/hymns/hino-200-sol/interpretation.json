@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-200-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-200.mscx",
+    "sha256": "28750794f5ec915e92035e82c7635bc3096959298e0201f82da4e5e0b6f8e1ee",
+    "sizeBytes": 121819
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Não se turbe o vosso coração\"",
+  "number": 200,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

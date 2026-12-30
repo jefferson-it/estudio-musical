@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-413-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-413.mscx",
+    "sha256": "d4df9d9b8cd83115c05781d19f135949896dfa72a20d744a522d534ff264b63a",
+    "sizeBytes": 105011
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Foi por mim que morreste",
+  "number": 413,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-23-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-23.mscx",
+    "sha256": "8d6df0d58b8dad338dffbc5f8278f621919757e02860702ea3a803ba408a4472",
+    "sizeBytes": 85889
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor é o meu Pastor",
+  "number": 23,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

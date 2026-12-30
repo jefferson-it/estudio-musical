@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-21-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-21.mscx",
+    "sha256": "2fb74ce7c9c5ce55f8f30e460b760d28fb950b1d8fee7c7a115685b4363815f2",
+    "sizeBytes": 178903
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Não mais oprimidos seremos",
+  "number": 21,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

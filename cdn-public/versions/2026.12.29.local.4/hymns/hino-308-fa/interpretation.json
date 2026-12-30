@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-308-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-308.mscx",
+    "sha256": "ca077de594293c205a80149968ef63fb6fa219d5ebec0aefc475fb015b190cdd",
+    "sizeBytes": 93266
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Soa a trombeta",
+  "number": 308,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

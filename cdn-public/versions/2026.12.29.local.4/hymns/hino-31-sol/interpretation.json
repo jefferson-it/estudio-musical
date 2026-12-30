@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-31-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-31.mscx",
+    "sha256": "cfb6de37dc3de344d0556635f8cb45bf79649e6fc63942085f582b009d06b8ec",
+    "sizeBytes": 109576
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Forte Rocha",
+  "number": 31,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-385-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-385.mscx",
+    "sha256": "13b13ff58dff79c9b71d85fd02c0c9e3a1fc094084eb2b92d042016b5c47520e",
+    "sizeBytes": 57191
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Vinde após Mim\"",
+  "number": 385,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

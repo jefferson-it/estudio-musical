@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-17-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-17.mscx",
+    "sha256": "d74f70b9b0ae086847ab2d09e1eba49c1570deacdd5b8de14bb4d2ad5b7b8209",
+    "sizeBytes": 92157
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó Senhor, vem visitar-me",
+  "number": 17,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

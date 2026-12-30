@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-48-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-48.mscx",
+    "sha256": "0bc4c13c1915311c50446c0d2fdbd97de49b918ec16bf25895eb5fb486fc105d",
+    "sizeBytes": 70171
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Creio no Senhor",
+  "number": 48,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

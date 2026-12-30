@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-210-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-210.mscx",
+    "sha256": "ec5b1bec2139f5dde510f59026ad3b5c695ea14c910a4b7999078e53cc0e7d2f",
+    "sizeBytes": 89773
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Grandes promessas",
+  "number": 210,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

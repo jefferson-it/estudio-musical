@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-350-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-350.mscx",
+    "sha256": "13fd2752c115656daf2b9daedb179ec31ba79488cadba8d998379611d39a9614",
+    "sizeBytes": 142113
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A jornada farei",
+  "number": 350,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-443-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-443.mscx",
+    "sha256": "6fbb73c404b30d578eb9eba9d8fa2ce2ba61166945327b556dcdb2fd7753d8d6",
+    "sizeBytes": 94727
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó meninos, Deus vos convida",
+  "number": 443,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

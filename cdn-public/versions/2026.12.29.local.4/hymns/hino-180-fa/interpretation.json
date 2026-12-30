@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-180-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-180.mscx",
+    "sha256": "c2a407ad6cdddd3414f0e0ade918cadfd6a127ff426482695a029feb4b6d06fe",
+    "sizeBytes": 112901
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jesus é a Luz que veio ao mundo...",
+  "number": 180,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

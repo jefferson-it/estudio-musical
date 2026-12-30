@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-201-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-201.mscx",
+    "sha256": "1fcb493eda609bf771e5311e8532ac29d0de8a54d3cad50ccc9555164719e7db",
+    "sizeBytes": 92288
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Deus nos guarde...",
+  "number": 201,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

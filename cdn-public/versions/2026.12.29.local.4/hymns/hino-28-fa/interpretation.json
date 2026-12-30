@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-28-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-28.mscx",
+    "sha256": "86b5988aee47713f004a940ac7b00c234b3b21c19e40e89eb115848e8c81aa78",
+    "sizeBytes": 114355
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Para o ceú marchemos",
+  "number": 28,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

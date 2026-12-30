@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-85-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-85.mscx",
+    "sha256": "11042c0bbcc1c7d5e29dd6f2238740d242dc47649ba1f723b1830cb5a3741185",
+    "sizeBytes": 97819
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Anunciai o santo Evangelho",
+  "number": 85,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

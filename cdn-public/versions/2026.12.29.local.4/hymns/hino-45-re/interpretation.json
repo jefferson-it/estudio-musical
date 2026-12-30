@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-45-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-45.mscx",
+    "sha256": "943b4cb676d51d17e5be4215bcd5c7caf23a95cf0b32cd4280d992f9d9a01157",
+    "sizeBytes": 94303
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Oh! Quanto nos amaste!",
+  "number": 45,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

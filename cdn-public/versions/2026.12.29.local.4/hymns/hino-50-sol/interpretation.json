@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-50-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-50.mscx",
+    "sha256": "942de6f8ed1ce8f71c911bfc2e27b86ac1e4a83dd9acccc85f952e778cb023e2",
+    "sizeBytes": 152499
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Glória a Jesus! Aleluia!",
+  "number": 50,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

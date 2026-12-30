@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-211-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-211.mscx",
+    "sha256": "ce76ed7e632f1a3ed929d31ed791abda4e4c6db7cfe28205210128e2dad9f50b",
+    "sizeBytes": 101613
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor Jesus passava...",
+  "number": 211,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

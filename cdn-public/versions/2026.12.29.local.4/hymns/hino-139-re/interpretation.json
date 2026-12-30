@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-139-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-139.mscx",
+    "sha256": "e2adde65a33ccca3c319edcb315962666ab3211028c47057989c568d8d3c4c02",
+    "sizeBytes": 92170
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó Senhor, Tu me conheces",
+  "number": 139,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

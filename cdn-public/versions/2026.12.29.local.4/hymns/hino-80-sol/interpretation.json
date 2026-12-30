@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-80-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-80.mscx",
+    "sha256": "0f1e16d6e947f7039268dbff054b14fb7f4ca757250a696724a1f33ca383acfb",
+    "sizeBytes": 83189
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Por Cristo, resgatado",
+  "number": 80,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

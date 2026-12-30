@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-164-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-164.mscx",
+    "sha256": "b26b21927e629fdfe993a4dc091d1b7690bf901ab75472a8b03c59109ce4143d",
+    "sizeBytes": 78052
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Louvemos sempre alegres",
+  "number": 164,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

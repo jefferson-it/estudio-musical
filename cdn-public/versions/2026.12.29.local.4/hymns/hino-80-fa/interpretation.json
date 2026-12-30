@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-80-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-80.mscx",
+    "sha256": "1c1e480b278ed306c358a2f2f86ebcd9ad04235cbf4fee21a56fdd24a0a2246b",
+    "sizeBytes": 83227
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Por Cristo, resgatado",
+  "number": 80,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

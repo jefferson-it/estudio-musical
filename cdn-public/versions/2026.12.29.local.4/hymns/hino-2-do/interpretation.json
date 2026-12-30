@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-2-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-2.mscx",
+    "sha256": "6497cc6eb314a0dc7524382ef2725634809eab79180612ba19ebd48de3ebef52",
+    "sizeBytes": 72543
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "De Deus tu és eleita",
+  "number": 2,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

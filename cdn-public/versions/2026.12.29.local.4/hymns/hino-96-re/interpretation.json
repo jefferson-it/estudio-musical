@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-96-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-96.mscx",
+    "sha256": "cec77329888634c35f4a62ac23fc50a9d0822ac382f5aab5d2d37d711a8baee8",
+    "sizeBytes": 62607
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vinde, adoremos a Deus",
+  "number": 96,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

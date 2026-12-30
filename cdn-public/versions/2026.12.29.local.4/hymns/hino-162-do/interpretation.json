@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-162-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-162.mscx",
+    "sha256": "b50b9a66e1e9b8a09e57bd82fce3713f39a19486309df024878d9c6064719e0e",
+    "sizeBytes": 92170
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cristo salvou-me",
+  "number": 162,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

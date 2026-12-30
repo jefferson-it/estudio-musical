@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-386-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-386.mscx",
+    "sha256": "cf433bae5f5789f371fddb8e3f2fe3f272c5d78f809986b8311bcfdc75048187",
+    "sizeBytes": 90366
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Pela morte de Jesus",
+  "number": 386,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

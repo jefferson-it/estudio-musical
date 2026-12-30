@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-163-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-163.mscx",
+    "sha256": "ebc4f1bfc5187a3152101fda0efe45b3638535a7221b9d4215a8900ab26cabaa",
+    "sizeBytes": 120804
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Neste mundo de ilusão",
+  "number": 163,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

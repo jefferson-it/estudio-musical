@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-429-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-429.mscx",
+    "sha256": "5b9dd6cfd9dbe59676c5e96f271c475e92c3f5837697c824e1e2eb1b95640a07",
+    "sizeBytes": 77004
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A trombeta soará",
+  "number": 429,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-116-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-116.mscx",
+    "sha256": "538edd7fb7f4307ebe7356c351fc24b433f8ac78d108cd1d3e1db13159a1a09f",
+    "sizeBytes": 74965
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Amo ao Senhor",
+  "number": 116,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

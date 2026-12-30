@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-301-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-301.mscx",
+    "sha256": "045bac4bce2519682b1086ab22df2e0f5d8e59a347ef6963fa3120d733a18bf7",
+    "sizeBytes": 79644
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nossa Esperança é Jesus",
+  "number": 301,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

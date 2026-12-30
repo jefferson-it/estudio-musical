@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-365-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-365.mscx",
+    "sha256": "a21357201f833080dd09cccb627ee6254bd91b3551137bf300cd24da432f1824",
+    "sizeBytes": 75059
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Contrito, venho a Ti",
+  "number": 365,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-122-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-122.mscx",
+    "sha256": "8ca32957fc3772af62ae538cc1975acf007ae05491386a32c9e6820a4f89d180",
+    "sizeBytes": 110607
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Alegrei-me quando me disseram...",
+  "number": 122,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

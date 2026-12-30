@@ -75,7 +75,17 @@ for (const asset of assets) {
 }
 
 const forbidden = /(^|\/)(\.env(?:\.|$)|.*\.(?:pem|key|p8|p12|jks|mobileprovision)|id_rsa|id_ed25519)$/i;
-const allowedFiles = new Set(['CNAME', '.nojekyll', 'manifest.json', ...seen]);
+const legalPages = [
+  'privacidade/index.html',
+  'termos/index.html',
+  'cookies/index.html',
+  'sobre/index.html',
+];
+const allowedFiles = new Set([
+  'CNAME', '.nojekyll', 'manifest.json', ...legalPages,
+  `versions/${manifest.version}/manifest.json`,
+  ...seen,
+]);
 let publishedBytes = 0;
 async function scan(directory, prefix = '') {
   for (const entry of await readdir(directory, { withFileTypes: true })) {

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-178-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-178.mscx",
+    "sha256": "c688a7775604c66b46de623f5126d130fabbd9d253f2704a4d6236cf6693f8c0",
+    "sizeBytes": 81523
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Philip Paul Bliss",
+  "number": 178,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

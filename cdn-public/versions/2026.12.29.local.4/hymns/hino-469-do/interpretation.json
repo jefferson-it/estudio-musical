@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-469-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-469.mscx",
+    "sha256": "95979648c718d48fbbc5275ba2331fff844050e41577ba8bdb5e120f5db39c30",
+    "sizeBytes": 90625
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Pai nosso, que estás nos céus",
+  "number": 469,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

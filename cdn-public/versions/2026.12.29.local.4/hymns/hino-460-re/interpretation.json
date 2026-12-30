@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-460-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-460.mscx",
+    "sha256": "b1a8e0eaf3f53a286da5c71f4e29a0e4e9c173ce8d6675541005694563c5e529",
+    "sizeBytes": 77495
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vamos todos juntos cantar",
+  "number": 460,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

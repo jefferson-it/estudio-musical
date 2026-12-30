@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-106-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-106.mscx",
+    "sha256": "a173288fc8d132b0d0d18bd65588d0080064427c559e44d2a7979904cad0351d",
+    "sizeBytes": 55047
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Em nome do nosso Redentor",
+  "number": 106,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

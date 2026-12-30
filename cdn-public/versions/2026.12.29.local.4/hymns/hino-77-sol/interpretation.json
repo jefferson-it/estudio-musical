@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-77-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-77.mscx",
+    "sha256": "0f255ce4d12d5d3a64e25a29b89ef1b089f5826e12ffd39de56e93450092a5ad",
+    "sizeBytes": 78049
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vamos lançar a semente",
+  "number": 77,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

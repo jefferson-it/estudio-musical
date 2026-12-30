@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-22-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-22.mscx",
+    "sha256": "d2bd0a09bb6c416e47784da4ae5d6032e42593953b573be7bb1b44bb6f652fc3",
+    "sizeBytes": 60797
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Guia-me, ó Senhor",
+  "number": 22,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

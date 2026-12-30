@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-311-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-311.mscx",
+    "sha256": "d45712c6bd6f001e4435cdaff25a04080d13422cf1801e5bf638aebf2cc7ead4",
+    "sizeBytes": 116707
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Teus tesouros revelaste",
+  "number": 311,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

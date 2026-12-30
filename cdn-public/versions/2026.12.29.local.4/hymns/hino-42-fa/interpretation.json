@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-42-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-42.mscx",
+    "sha256": "4730a76433518461440d01b3b68dab83c8e977065caa7687ad63269d7213b5b5",
+    "sizeBytes": 146723
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó minha alma, por que te abates?",
+  "number": 42,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

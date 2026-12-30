@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-209-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-209.mscx",
+    "sha256": "882523c2d3d8ef551c2bd47458466f0c7be02d4c964a3c997d5893ec9c72db10",
+    "sizeBytes": 102034
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Oh! Marchai, soldados",
+  "number": 209,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

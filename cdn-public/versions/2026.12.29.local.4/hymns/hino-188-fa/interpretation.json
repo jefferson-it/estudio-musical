@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-188-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-188.mscx",
+    "sha256": "08868e13cc4268260454d995f54b3b19e04d6a46ac99dfe7a92c86047faa6eb1",
+    "sizeBytes": 103629
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Mestre habita em mim",
+  "number": 188,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

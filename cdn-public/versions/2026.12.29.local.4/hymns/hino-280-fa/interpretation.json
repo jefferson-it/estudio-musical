@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-280-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-280.mscx",
+    "sha256": "c5ce8b1a9470ae708a1f637e5bd38261b65f31540a1eea5e77f8646c075eea0c",
+    "sizeBytes": 110690
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "De Deus a armadura",
+  "number": 280,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

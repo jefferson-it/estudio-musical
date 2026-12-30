@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-384-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-384.mscx",
+    "sha256": "71434c353aa90f4a5c11fa99fb49ee70532c622090f37f2a990142f2784f5a6e",
+    "sizeBytes": 139988
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nos resgatou e nos lavou",
+  "number": 384,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-353-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-353.mscx",
+    "sha256": "bca520e289a50fd725c108d9983b16409d25a44eef9c4730c8d601be62c03e11",
+    "sizeBytes": 97398
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eleitos nós somos",
+  "number": 353,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

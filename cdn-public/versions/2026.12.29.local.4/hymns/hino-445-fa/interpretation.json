@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-445-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-445.mscx",
+    "sha256": "26a3c788ec2415694c53a85661e57999d75f09b185f27cbb3aabce0a1a2a1e5e",
+    "sizeBytes": 88869
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ajuntemos um tesouro eterno",
+  "number": 445,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

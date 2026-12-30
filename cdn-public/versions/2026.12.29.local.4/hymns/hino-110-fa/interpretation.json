@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-110-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-110.mscx",
+    "sha256": "30191a455411a05d7d1cecfabc1c89fcec135095295f97c16fa58953f9953e66",
+    "sizeBytes": 102959
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Vigiai, irmãos",
+  "number": 110,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

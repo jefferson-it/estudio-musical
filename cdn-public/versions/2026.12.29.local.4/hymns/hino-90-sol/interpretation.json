@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-90-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-90.mscx",
+    "sha256": "b705e462b9689df938146b9d2a52309ce61c6f114a086292541ec9e1e11ccd76",
+    "sizeBytes": 85202
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Teu destino é a glória",
+  "number": 90,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

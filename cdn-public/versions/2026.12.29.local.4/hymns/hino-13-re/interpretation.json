@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-13-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-13.mscx",
+    "sha256": "c5aa741a5db4f76ea832289a95a67d789a89136def6a551fc3848a6391bb7d35",
+    "sizeBytes": 100753
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Confiemos em Deus",
+  "number": 13,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

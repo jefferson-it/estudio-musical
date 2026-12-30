@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-43-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-43.mscx",
+    "sha256": "51fbc7e60ab13f8fb526ec9b1839006fa9a5aa54610b33c8a25953d9ac26b974",
+    "sizeBytes": 85584
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Trema o céu, a terra, o mar",
+  "number": 43,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

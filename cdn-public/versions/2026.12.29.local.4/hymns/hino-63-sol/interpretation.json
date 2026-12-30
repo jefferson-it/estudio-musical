@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-63-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-63.mscx",
+    "sha256": "1da6e81e73615353df43e24af3f15d63f6d075883c8e87429c57b7243ee14daf",
+    "sizeBytes": 138666
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Se vós baterdes, Ele vos abre",
+  "number": 63,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-55-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-55.mscx",
+    "sha256": "14be50b9820b8bd5e9f8619825c99d5965c502505ed96c329a42a234a869b62e",
+    "sizeBytes": 162398
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Paz seja em vós",
+  "number": 55,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-100-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-100.mscx",
+    "sha256": "141807577ebc8ae3ea0ba382e7b366bc732566dd94b2d80e0f313ffcb3248cd0",
+    "sizeBytes": 129427
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Todos juntos, jubilemos",
+  "number": 100,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-150-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-150.mscx",
+    "sha256": "ac38bb96b058945da4f2544ebdbb8984f29660b57197e09b06e1135686b0e926",
+    "sizeBytes": 55349
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jesus Cristo, meu Senhor",
+  "number": 150,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

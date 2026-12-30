@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-25-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-25.mscx",
+    "sha256": "d9277df28abd3dfe176696a7f13b626af4040904ea5949b41ec74a8084ba8cac",
+    "sizeBytes": 113891
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Um grande bem, precioso bem",
+  "number": 25,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

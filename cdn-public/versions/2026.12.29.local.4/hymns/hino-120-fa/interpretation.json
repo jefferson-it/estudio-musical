@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-120-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-120.mscx",
+    "sha256": "75affc725a315953c320c02d3680a31f856e9932cf9f0360b2672f99ed2c1441",
+    "sizeBytes": 99893
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nossa cruz tomemos",
+  "number": 120,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-144-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-144.mscx",
+    "sha256": "55c5247d4f4b0edeb3e3b61edd8d392c625a464a812d40a5b5f479ebdedc2230",
+    "sizeBytes": 61779
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A vida eterna",
+  "number": 144,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

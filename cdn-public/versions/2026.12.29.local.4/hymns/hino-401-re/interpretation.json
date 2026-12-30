@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-401-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-401.mscx",
+    "sha256": "88041f7a0b39a2c35cb522d82d449ef0ed8c8543d152e01621349d3bdc414131",
+    "sizeBytes": 110691
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Revela Teu querer",
+  "number": 401,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

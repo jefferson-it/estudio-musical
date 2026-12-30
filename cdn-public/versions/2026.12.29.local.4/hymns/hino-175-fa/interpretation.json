@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-175-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-175.mscx",
+    "sha256": "043f3cee7fac6529836cd9382dd22cc022e84c25eb1a8d8d071a2c1971c2080d",
+    "sizeBytes": 82655
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O Senhor Jesus te chama",
+  "number": 175,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

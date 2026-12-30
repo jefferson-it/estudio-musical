@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-336-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-336.mscx",
+    "sha256": "cab0aa849894e03f9e5c02e83e008e0dfc679e01eefd2f78f252b7ba83318235",
+    "sizeBytes": 81042
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sempre bilhar devemos",
+  "number": 336,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-112-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-112.mscx",
+    "sha256": "c7909d61ed80fadb6eef93f6547d6726da25c1a596fa9394ce713834f122f1f1",
+    "sizeBytes": 88899
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sigamos sempre ao Senhor",
+  "number": 112,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-149-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-149.mscx",
+    "sha256": "f1451bd36c8be3ae085f8e1d73d07fae271b334fffd3a4b80eac629683c75248",
+    "sizeBytes": 140759
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó irmãos, por fé, louvemos a Jesus",
+  "number": 149,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

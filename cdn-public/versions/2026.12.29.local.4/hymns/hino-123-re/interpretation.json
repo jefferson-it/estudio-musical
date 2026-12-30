@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-123-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-123.mscx",
+    "sha256": "b1b5438505ffd69dc1aedcfccc4ac36b60c3b932a73b5df70970bf70ef450175",
+    "sizeBytes": 56011
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó Jesus, és meu Guardião",
+  "number": 123,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

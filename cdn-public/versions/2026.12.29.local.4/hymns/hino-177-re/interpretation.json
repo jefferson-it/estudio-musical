@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-177-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-177.mscx",
+    "sha256": "6a0e091309dd3958cf7782453ae2c2e8d552027a945de9c3d37d006753639ba6",
+    "sizeBytes": 109368
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eu necessito achegar-me",
+  "number": 177,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-12-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-12.mscx",
+    "sha256": "817c2ac5b39fb3e44ccc164b5110987b7ebf7d337bd7020f32731ef31f786133",
+    "sizeBytes": 88281
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sempre em Jesus confiarei",
+  "number": 12,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

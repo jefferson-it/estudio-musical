@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-335-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-335.mscx",
+    "sha256": "02d965848669002bc6add9e4a5c6bd8943b197d9cbc5c4472d7b2813b3adb62c",
+    "sizeBytes": 115005
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eu almejo nessa pátria entrar",
+  "number": 335,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

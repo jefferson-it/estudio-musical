@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-246-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-246.mscx",
+    "sha256": "302e1c1ec5c936289800baf77ffc7c9891dd45e9872f70863e063b0602feaa0b",
+    "sizeBytes": 88563
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Irmãos, já resgatados",
+  "number": 246,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

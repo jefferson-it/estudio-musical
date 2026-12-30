@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-99-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-99.mscx",
+    "sha256": "b32817827a99bd0421d4bf930b8fd416555562ff8e93a7265df23d18b3789cd5",
+    "sizeBytes": 92024
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jesus Cristo é o Amigo celestial",
+  "number": 99,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

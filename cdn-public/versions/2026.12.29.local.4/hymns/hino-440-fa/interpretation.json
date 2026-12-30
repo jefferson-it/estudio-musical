@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-440-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-440.mscx",
+    "sha256": "989a9996d44be0717114438bc6a540b2135f2a28c3d32fcc28eee5b35ea36114",
+    "sizeBytes": 103242
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Lembra-te do teu Criador!",
+  "number": 440,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

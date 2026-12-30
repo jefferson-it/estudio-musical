@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-10-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-10.mscx",
+    "sha256": "2cb21a78168f18489779160cd547a283d017573d5d2d0fb43a834437d41e8eea",
+    "sizeBytes": 97970
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Prossegui vitoriosos em Cristo",
+  "number": 10,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-111-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-111.mscx",
+    "sha256": "16f275fb431fb7bedcd761f8db28422ceaec0d333c73f87b34f3d2673838cf82",
+    "sizeBytes": 116979
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Do sepulcro ressurgiu triunfante",
+  "number": 111,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

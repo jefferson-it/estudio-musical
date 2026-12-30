@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-87-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-87.mscx",
+    "sha256": "2632090b932b99173c1d2b2e6969eedbb776f1a676baa030a8ff2bb6d2e45445",
+    "sizeBytes": 103362
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eis que vem Jesus",
+  "number": 87,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

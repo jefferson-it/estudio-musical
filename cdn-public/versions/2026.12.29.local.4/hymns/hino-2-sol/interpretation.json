@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-2-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-2.mscx",
+    "sha256": "74b3aaa91d92d9f443c5749ee6ced4b7b92a04a7701bb189bc65c72b9e042be5",
+    "sizeBytes": 78721
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "De Deus tu és eleita",
+  "number": 2,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

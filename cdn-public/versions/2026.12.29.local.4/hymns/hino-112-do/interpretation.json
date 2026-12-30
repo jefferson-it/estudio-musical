@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-112-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-112.mscx",
+    "sha256": "33cd73ce46727bfb74512cda1dfb7cf67997efec38bd9ff89cb53acfccfdb690",
+    "sizeBytes": 80793
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Sigamos sempre ao Senhor",
+  "number": 112,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

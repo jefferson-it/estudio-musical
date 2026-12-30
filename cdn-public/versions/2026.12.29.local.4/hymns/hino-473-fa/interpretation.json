@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-473-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-473.mscx",
+    "sha256": "da8ece779938fe7d286599d71d76d00989af82bbf00dae84951995706a6b47d6",
+    "sizeBytes": 92592
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Forasteiro sou no mundo",
+  "number": 473,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

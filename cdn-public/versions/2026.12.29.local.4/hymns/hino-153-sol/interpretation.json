@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-153-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-153.mscx",
+    "sha256": "1996218d936adb458becdaff2fd4fc974f4db524fe79edba73e8b235cf8f60ab",
+    "sizeBytes": 80207
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "O divinal Cordeiro",
+  "number": 153,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

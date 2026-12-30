@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-183-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-183.mscx",
+    "sha256": "5507ad0f98f08b6debdd640de0545355786aedba3313e9be7312c19712741e5a",
+    "sizeBytes": 123256
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Cristo Jesus é a Porta dos céus",
+  "number": 183,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

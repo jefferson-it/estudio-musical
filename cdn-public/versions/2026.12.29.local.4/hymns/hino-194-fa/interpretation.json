@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-194-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-194.mscx",
+    "sha256": "5499287ec472c6d5641b852bd74dc94df1367e61a023850c77fc443cc88b3838",
+    "sizeBytes": 81317
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "\"Vós chorareis e vos lamentareis\"",
+  "number": 194,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

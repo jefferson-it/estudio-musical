@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-239-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-239.mscx",
+    "sha256": "307f085a7cecfdb151b8e05be6d83e5f2005828e3168bc15729ecfb3903b4856",
+    "sizeBytes": 107904
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Eis que a noite é passada",
+  "number": 239,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

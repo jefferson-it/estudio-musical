@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-105-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-105.mscx",
+    "sha256": "06cc5b373f52ddc9b199e5c3e26456ecd62aa437943b6d1fe6723f43a6f87d13",
+    "sizeBytes": 132401
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Volta ao teu lar Paternal!",
+  "number": 105,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

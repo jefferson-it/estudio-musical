@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-142-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-142.mscx",
+    "sha256": "5877e93282d417ec84a22591f0d58771c480d3933e16248812f85b4cdaa27498",
+    "sizeBytes": 116480
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Ó Pai celestial",
+  "number": 142,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

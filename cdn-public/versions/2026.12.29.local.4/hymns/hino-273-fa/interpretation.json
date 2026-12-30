@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-273-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-273.mscx",
+    "sha256": "3946bb453b1c0c2643fa4ff35dd9820011d7a914042603eb930682b5fcda6425",
+    "sizeBytes": 93704
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Jesus me deu celeste hino",
+  "number": 273,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-115-re",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-115.mscx",
+    "sha256": "458dc49c2e831696da977158e7ff705925de187d1391d6e94bbbce4c9ee3308c",
+    "sizeBytes": 100574
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Minha alma engrandece...",
+  "number": 115,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré"
+}

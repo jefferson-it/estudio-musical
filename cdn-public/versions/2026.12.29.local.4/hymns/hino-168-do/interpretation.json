@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-168-do",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-168.mscx",
+    "sha256": "ec078aaa5c6e2f862a3464e58048dcf7585e3b6971dbb3771747053de2aa3f10",
+    "sizeBytes": 104540
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "A Palavra do Senhor",
+  "number": 168,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó"
+}

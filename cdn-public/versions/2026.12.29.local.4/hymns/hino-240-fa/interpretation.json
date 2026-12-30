@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-240-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-240.mscx",
+    "sha256": "7881b5730f748488de11580d2418710740d0b1277bc59b98084df6901c421362",
+    "sizeBytes": 93076
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Não me cansarei de cantar",
+  "number": 240,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-70-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-70.mscx",
+    "sha256": "11db9ab0e1ddebf4a6680ce77f99b982037576358376d92b4f6f4f84fd349a39",
+    "sizeBytes": 101750
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Senhor, Tu és a minha Esperança",
+  "number": 70,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}

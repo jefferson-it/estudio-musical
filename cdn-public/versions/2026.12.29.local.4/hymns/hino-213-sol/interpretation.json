@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-213-sol",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-213.mscx",
+    "sha256": "e603d51e09d69adcccfc3ccfc75801b009e509339444bb958c3fa9df63b8301d",
+    "sizeBytes": 71395
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Quando vier do céu",
+  "number": 213,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-72-fa",
+  "status": "pending",
+  "rightsStatus": "authorized",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-72.mscx",
+    "sha256": "ae3496dd1ec7af2c0005f4344cf7d19c22475d8578fa05157d8267b870ebcb55",
+    "sizeBytes": 84186
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Revisão da interpretação do Hinário do Maestro pendente; eventos não inferidos."
+  },
+  "events": [],
+  "title": "Nome glorioso, o de Jesus!",
+  "number": 72,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá"
+}
