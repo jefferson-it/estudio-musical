@@ -1,6 +1,6 @@
 # Catálogo e cache do Estúdio Musical
 
-O manifesto é consultado em segundo plano ao abrir o aplicativo pela URL HTTPS `https://sm-cdn.jefferson.app.br/manifest.json`. `EXPO_PUBLIC_HYMN_CDN_BASE_URL` pode substituir a URL em uma configuração de build. O catálogo esperado tem sete tonalidades, 480 hinos e seis coros por tonalidade, com tamanho e SHA-256 por asset. O pacote do aplicativo guarda apenas um manifesto vazio de contingência; partituras e PDFs não são empacotados.
+O manifesto é consultado em segundo plano ao abrir o aplicativo pela URL HTTPS `https://sm-cdn.jefferson.app.br/manifest.json`. `EXPO_PUBLIC_HYMN_CDN_BASE_URL` pode substituir a URL em uma configuração de build. O catálogo contém sete tonalidades, 3.402 hinos, oito PDFs e seis timbres, com tamanho e SHA-256 por asset. O pacote não inclui manifesto local nem catálogo de contingência; partituras e PDFs não são empacotados. Se não houver rede nem manifesto previamente validado em cache, a estante informa o erro e não abre vazia.
 
 ## Partituras e cache
 

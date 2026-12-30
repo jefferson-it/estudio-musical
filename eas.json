@@ -10,14 +10,20 @@
     },
     "preview": {
       "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_HYMN_CDN_BASE_URL": "https://sm-cdn.jefferson.app.br"
+      },
       "android": {
-        "buildType": "apk"
+        "gradleCommand": ":app:assembleQaRelease"
       }
     },
     "production": {
       "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_HYMN_CDN_BASE_URL": "https://sm-cdn.jefferson.app.br"
+      },
       "android": {
-        "buildType": "app-bundle"
+        "gradleCommand": ":app:bundlePlayRelease"
       }
     }
   }

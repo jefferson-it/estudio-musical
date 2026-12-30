@@ -1,6 +1,5 @@
 import type { CatalogAsset, CatalogHymn, CatalogManifest } from './manifest';
 import { parseCatalogManifest } from './manifest';
-import { BUNDLED_CATALOG_MANIFEST } from './bundled-manifest';
 import { parseCatalogInterpretation, type CatalogInterpretation } from './interpretation';
 import { decodeBase64, Sha256, sha256 } from './sha256';
 import { createExpoCatalogRuntime, getCatalogCacheRoot, type CatalogRuntime } from './catalog-runtime';
@@ -19,7 +18,6 @@ const WEB_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function getCatalogConfig(): CatalogConfig {
   const configured = process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL?.trim();
-  if (process.env.NODE_ENV === 'test' && !configured) return {};
   const baseUrl = (configured || 'https://sm-cdn.jefferson.app.br').replace(/\/+$/, '');
   let parsed: URL;
   try {
@@ -80,7 +78,8 @@ export class CatalogService {
       ? request.bind(globalThis) as typeof fetch
       : globalThis.fetch.bind(globalThis);
     this.runtime = runtime ?? createExpoCatalogRuntime();
-    const urlBytes = Uint8Array.from(encodeURIComponent(config.baseUrl ?? 'bundled://catalog'), char => char.charCodeAt(0));
+    if (!config.baseUrl) throw new Error('A URL da CDN do catálogo não foi configurada.');
+    const urlBytes = Uint8Array.from(encodeURIComponent(config.baseUrl), char => char.charCodeAt(0));
     this.root = cacheRoot ?? getCatalogCacheRoot() + sha256(urlBytes) + '/';
   }
 
@@ -104,7 +103,6 @@ export class CatalogService {
   }
 
   private async refreshManifest(): Promise<CatalogManifestResult> {
-    if (!this.config.baseUrl) return { manifest: parseCatalogManifest(BUNDLED_CATALOG_MANIFEST), offline: true };
     const active = this.root + 'active-version.txt';
     const previous = this.root + 'previous-version.txt';
     const cachedManifestUri = (version: string) => this.root + 'manifest-' + encodeURIComponent(version) + '.json';

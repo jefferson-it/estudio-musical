@@ -27,6 +27,9 @@ module.exports = function withAndroidUploadSigning(config) {
         'STUDIO_MUSIC_UPLOAD_STORE_FILE', 'STUDIO_MUSIC_UPLOAD_STORE_PASSWORD',
         'STUDIO_MUSIC_UPLOAD_KEY_ALIAS', 'STUDIO_MUSIC_UPLOAD_KEY_PASSWORD'
     ].every { findProperty(it) }
+    if (!uploadSigningReady && gradle.startParameter.taskNames.any { it.toLowerCase().contains('playrelease') }) {
+        throw new GradleException('Studio Music upload signing credentials are not configured.');
+    }
 
     signingConfigs {
         debug {
@@ -58,11 +61,20 @@ module.exports = function withAndroidUploadSigning(config) {
       }
     } else {
       contents = contents.slice(0, signingPosition) +
-        `            if (!uploadSigningReady) {
-                throw new GradleException('Studio Music upload signing credentials are not configured.');
-            }
-            signingConfig signingConfigs.upload` +
+        `            signingConfig uploadSigningReady ? signingConfigs.upload : signingConfigs.debug` +
         contents.slice(signingPosition + debugSigning.length);
+    }
+
+    if (!contents.includes('Studio Music upload signing credentials are not configured.')) {
+      const buildTypesEnd = /    buildTypes \{[\s\S]*?\n    \}\n    packagingOptions \{/;
+      const guard = `    android.applicationVariants.all { variant ->
+        if (variant.buildType.name == 'release' && variant.flavorName == 'play' && !uploadSigningReady) {
+            throw new GradleException('Studio Music upload signing credentials are not configured.');
+        }
+    }
+    packagingOptions {`;
+      if (!buildTypesEnd.test(contents)) throw new Error('Generated buildTypes/packagingOptions boundary not found.');
+      contents = contents.replace(buildTypesEnd, (match) => match.replace('    packagingOptions {', guard));
     }
 
     config.modResults.contents = contents;

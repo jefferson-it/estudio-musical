@@ -22,19 +22,18 @@ function fakeRuntime():CatalogRuntime&{files:Map<string,string>;downloads:string
  async remove(uri){files.delete(uri);}};
 }
 describe('catálogo remoto',()=>{
- it('abre com manifesto embutido sem consultar CDN nem exigir rede',async()=>{
+ it('usa a CDN pública por padrão e não abre um catálogo embutido vazio',async()=>{
   const previous=process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL;
   delete process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL;
-  const request=jest.fn();
+  expect(getCatalogConfig().baseUrl).toBe('https://sm-cdn.jefferson.app.br');
+  const manifest=makeManifest();
+  const request=jest.fn().mockResolvedValue({ok:true,json:async()=>manifest});
   const runtime=fakeRuntime();
-  const service=new CatalogService({},runtime,'/bundled/',request as unknown as typeof fetch);
+  const service=new CatalogService(getCatalogConfig(),runtime,'/bundled/',request as unknown as typeof fetch);
   const result=await service.fetchManifestResult();
-  expect(result.offline).toBe(true);
-  expect(result.manifest.status).toBe('preparing');
-  expect(result.manifest.hymns).toHaveLength(0);
-  expect(result.manifest.hymnals).toHaveLength(0);
-  expect(result.manifest.books).toHaveLength(0);
-  expect(request).not.toHaveBeenCalled();
+  expect(result.offline).toBe(false);
+  expect(result.manifest.hymns).toHaveLength(1);
+  expect(request).toHaveBeenCalledTimes(1);
   expect(runtime.downloads).toHaveLength(0);
   if(previous!==undefined)process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL=previous;
  });
