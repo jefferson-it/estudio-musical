@@ -74,7 +74,7 @@ export const termsDocument: LegalDocument = {
     {
       heading: '9. Contato',
       paragraphs: [
-        'Informações institucionais e canais de contato do projeto estão disponíveis em https://jefferson.app.br/. Solicitações relacionadas a estes Termos devem ser encaminhadas pelos canais ali divulgados.',
+        'A GuaraTech é a responsável pelo Estúdio Musical. Para dúvidas ou solicitações relacionadas a estes Termos, entre em contato com a GuaraTech pelo e-mail jeff.silvadsouza@gmail.com.',
       ],
     },
   ],

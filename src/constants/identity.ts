@@ -5,7 +5,7 @@ export const APP_VERSION = '0.1.0';
 export const APPLICATION_ID = 'com.studiomusic.guaratech';
 export const BRAND_NAME = 'GuaraTech';
 export const SITE_URL = 'https://jefferson.app.br/';
-export const SITE_LABEL = 'jefferson.app.br';
+export const SITE_LABEL = 'Portfólio do desenvolvedor';
 export const PROJECT_PHASE_LABEL = 'Fase 1 · Fundação';
 
 export const CREDITS = {

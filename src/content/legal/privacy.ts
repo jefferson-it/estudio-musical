@@ -15,7 +15,7 @@ export const privacyDocument: LegalDocument = {
     {
       heading: '1. Responsável pelo aplicativo',
       paragraphs: [
-        'O Estúdio Musical é desenvolvido e disponibilizado sob a marca GuaraTech. As informações institucionais e os canais de contato do projeto estão disponíveis em https://jefferson.app.br/. Esta Política aplica-se ao aplicativo e aos recursos efetivamente disponibilizados nesta versão.',
+        'O Estúdio Musical é desenvolvido e disponibilizado pela GuaraTech, responsável pelo projeto. Para dúvidas, solicitações ou exercício de direitos relacionados a esta Política, entre em contato com a GuaraTech pelo e-mail jeff.silvadsouza@gmail.com. Esta Política aplica-se ao aplicativo e aos recursos efetivamente disponibilizados nesta versão.',
       ],
     },
     {
@@ -66,7 +66,7 @@ export const privacyDocument: LegalDocument = {
       heading: '8. Direitos da pessoa titular',
       paragraphs: [
         'Nos termos da LGPD e observadas as condições legais, a pessoa titular pode solicitar confirmação da existência de tratamento, acesso, correção, informação sobre compartilhamento, anonimização, bloqueio ou eliminação de dados tratados em desconformidade, portabilidade quando aplicável, informações sobre consentimento e sua revogação, além dos demais direitos previstos em lei.',
-        'Como a maior parte das informações desta versão fica somente no aparelho, a própria pessoa usuária pode consultar ou apagar esses dados pelos controles do aplicativo, navegador ou sistema operacional. Para solicitações relacionadas a dados eventualmente tratados por serviços do projeto, utilize os canais de contato indicados em https://jefferson.app.br/.',
+        'Como a maior parte das informações desta versão fica somente no aparelho, a própria pessoa usuária pode consultar ou apagar esses dados pelos controles do aplicativo, navegador ou sistema operacional. Para solicitações relacionadas a dados eventualmente tratados por serviços do projeto, entre em contato com a GuaraTech pelo e-mail jeff.silvadsouza@gmail.com.',
       ],
     },
     {
@@ -79,7 +79,7 @@ export const privacyDocument: LegalDocument = {
       heading: '10. Alterações e contato',
       paragraphs: [
         'Esta Política pode ser atualizada para refletir alterações no aplicativo, nos serviços, na legislação ou nas práticas de tratamento. A versão e a data de atualização são indicadas no início do documento.',
-        'Para dúvidas ou solicitações sobre privacidade e proteção de dados, consulte os canais institucionais publicados em https://jefferson.app.br/.',
+        'Para dúvidas ou solicitações sobre privacidade e proteção de dados, entre em contato com a GuaraTech pelo e-mail jeff.silvadsouza@gmail.com.',
       ],
     },
   ],

@@ -51,7 +51,7 @@ export const cookiesDocument: LegalDocument = {
     {
       heading: '6. Contato e atualizações',
       paragraphs: [
-        'Esta Política pode ser atualizada quando houver mudança nas tecnologias utilizadas ou nas funcionalidades do aplicativo. A versão e a data de atualização estão indicadas no início do documento. Para dúvidas, consulte os canais institucionais em https://jefferson.app.br/.',
+        'Esta Política pode ser atualizada quando houver mudança nas tecnologias utilizadas ou nas funcionalidades do aplicativo. A versão e a data de atualização estão indicadas no início do documento. Para dúvidas, entre em contato com a GuaraTech pelo e-mail jeff.silvadsouza@gmail.com.',
       ],
     },
   ],

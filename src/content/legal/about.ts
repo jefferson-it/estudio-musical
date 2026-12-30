@@ -42,7 +42,8 @@ export const aboutDocument: LegalDocument = {
         'Leo — dono do projeto original.',
         'Otavio Andre Campos — auxiliar do projeto.',
         'Jefferson — desenvolvedor do Estúdio Musical.',
-        'GuaraTech — marca do projeto.',
+        'GuaraTech — responsável pelo projeto Estúdio Musical.',
+        'Contato institucional da GuaraTech: jeff.silvadsouza@gmail.com.',
       ],
     },
     {
@@ -59,7 +60,8 @@ export const aboutDocument: LegalDocument = {
     },
   ],
   links: [
-    { label: 'jefferson.app.br', url: SITE_URL },
+    { label: 'Contato GuaraTech: jeff.silvadsouza@gmail.com', url: 'mailto:jeff.silvadsouza@gmail.com' },
+    { label: 'Portfólio do desenvolvedor (jefferson.app.br)', url: SITE_URL },
     { label: 'Instagram · Leo', url: 'https://instagram.com/leo_bianchini1' },
     { label: 'Instagram · Otavio Andre Campos', url: 'https://instagram.com/o_tavio.ac' },
     { label: 'Instagram · Jefferson', url: 'https://instagram.com/jeff.silva_souza' },
