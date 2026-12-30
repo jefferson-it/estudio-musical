@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-131-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-131.mscx",
+    "sha256": "55e371898b13260a96490a79c4b54be03032edb08ef3840fc74a4be92f988188",
+    "sizeBytes": 67392
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Ó Senhor glorioso, Deus da perfeição",
+  "number": 131,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

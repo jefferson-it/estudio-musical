@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-331-mib-2s",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-mib-2s-master/mib-2s/musescore/xml/hino-331.mscx",
+    "sha256": "325cd83a521eb117a5ec6e3c3a2c94d5e22b0536311ef6ec00bc756bd0519549",
+    "sizeBytes": 121946
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Vem a Cristo sem tardar",
+  "number": 331,
+  "hymnalId": "mib-2s",
+  "kind": "hymn",
+  "tonality": "Mi♭ (2ª clave de Sol)",
+  "localScope": "loopback-only"
+}

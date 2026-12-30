@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-314-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-314.mscx",
+    "sha256": "3c9de918199c1551beba7ea8ef1092b2c4e6612f91aff968c7e371b7c75020e5",
+    "sizeBytes": 73083
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "O Teu poder supremo",
+  "number": 314,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

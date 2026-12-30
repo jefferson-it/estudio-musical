@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-457-fa",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-457.mscx",
+    "sha256": "012bccb75b6171e46a5374116baa1c2b2c5c1d77a2897a812c1db9770556394c",
+    "sizeBytes": 147744
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Comigo está Jesus",
+  "number": 457,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá",
+  "localScope": "loopback-only"
+}

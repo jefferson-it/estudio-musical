@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-147-fa",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-147.mscx",
+    "sha256": "2ef6b515b194b3320a5b5faf2dcb8e3c53652475aa11143350a9e7e2b609c942",
+    "sizeBytes": 112545
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "É bom louvar ao Criador",
+  "number": 147,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá",
+  "localScope": "loopback-only"
+}

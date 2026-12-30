@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-8-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-8.mscx",
+    "sha256": "32b96c6d5610ade341f5f54ddd8a3532a708af2c20d824099e35c22e829418c1",
+    "sizeBytes": 72614
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Oh! Vem, sim, vem",
+  "number": 8,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

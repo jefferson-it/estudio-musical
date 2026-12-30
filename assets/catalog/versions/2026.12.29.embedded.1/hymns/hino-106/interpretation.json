@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-106",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-106.mscx",
+    "sha256": "ad4363610b0a417fdbc305f1063f5c1f01a6ad2dcfc6b1b6273729035f8a3951",
+    "sizeBytes": 55058
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "Em nome do nosso Redentor",
+  "number": 106,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "hino-105-106.pdf"
+}

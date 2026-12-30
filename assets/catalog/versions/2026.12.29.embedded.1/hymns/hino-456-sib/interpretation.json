@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-456-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-456.mscx",
+    "sha256": "395a79a1b6b371cc69720ca12c93e5022810bb4ab0bb65afaae8e44a8512d688",
+    "sizeBytes": 83646
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Somos joias preciosas",
+  "number": 456,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-394-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-394.mscx",
+    "sha256": "f964efc4e8ae10d96982aea70312e52d6bf5dfd1d1a0ab5446e153991a68ec99",
+    "sizeBytes": 129286
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Nas moradas do Senhor",
+  "number": 394,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

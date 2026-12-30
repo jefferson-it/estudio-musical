@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-416-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-416.mscx",
+    "sha256": "ccf3d5b42cd5637fc7ad65f38ac9db8718594884ad0ac8e9c46b39d7519365e8",
+    "sizeBytes": 51966
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "No Calvário...",
+  "number": 416,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

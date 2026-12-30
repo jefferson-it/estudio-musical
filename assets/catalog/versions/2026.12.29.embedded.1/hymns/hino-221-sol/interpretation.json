@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-221-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-221.mscx",
+    "sha256": "b08b52a9d9caea5949fd917bc604450da47b18e040d784eaa84f85ca3de342f2",
+    "sizeBytes": 89995
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "A descida do Espírito Santo",
+  "number": 221,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

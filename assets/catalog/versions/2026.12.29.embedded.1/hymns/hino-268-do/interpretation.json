@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-268-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-268.mscx",
+    "sha256": "1506cf08dd2799ecc75f4c976dd6442a865a2a9c0feaa8eab5761442bd911a0b",
+    "sizeBytes": 113023
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Ó Deus bendito",
+  "number": 268,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

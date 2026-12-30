@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-93-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-93.mscx",
+    "sha256": "2da468691df1b77cb3f465023fe7136fc2614ebe679d504aaf96883e2df61c46",
+    "sizeBytes": 64596
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Aceitando ao Senhor...",
+  "number": 93,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}

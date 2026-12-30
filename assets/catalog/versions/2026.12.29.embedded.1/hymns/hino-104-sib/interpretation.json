@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-104-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-104.mscx",
+    "sha256": "66acd0934ce7a10d0211b5a81c0c614fcfc7da46de468a8837eff70ea9f7bd0c",
+    "sizeBytes": 63488
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Santo, Santo és, Senhor",
+  "number": 104,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}

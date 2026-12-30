@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-237-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-237.mscx",
+    "sha256": "1881cb81aad06c79e50bae3e86a65949e852dd03bec2fec7ad9a4d64e63d359c",
+    "sizeBytes": 92353
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Deus é por mim",
+  "number": 237,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

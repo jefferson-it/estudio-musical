@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-34",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-34.mscx",
+    "sha256": "5b09eefdaa3e49fc539e277acde8a6dce4ad08380ffc5c55d71c7f85eac3c469",
+    "sizeBytes": 50123
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "O Mestre que desceu dos ceús",
+  "number": 34,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "hino-33-34.pdf"
+}

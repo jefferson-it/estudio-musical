@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-19-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-19.mscx",
+    "sha256": "5eb735985fd16928dd789fc5422f3c1b33797cf8e3e960be7ef552ada3491576",
+    "sizeBytes": 115454
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Manda-nos Teu Poder",
+  "number": 19,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

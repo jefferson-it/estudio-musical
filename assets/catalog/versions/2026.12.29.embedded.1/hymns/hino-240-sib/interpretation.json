@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-240-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-240.mscx",
+    "sha256": "ab69b3d455a19b5a68083dec3b2259dcff26faa4f6eda9ec33696059c64adc6c",
+    "sizeBytes": 93087
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Não me cansarei de cantar",
+  "number": 240,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}

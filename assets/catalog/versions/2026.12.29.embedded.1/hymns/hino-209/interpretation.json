@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-209",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-209.mscx",
+    "sha256": "1c14e52fd6cb9d3b36e36dcd73da6adb4249c4dde13609531651a77648cf7a62",
+    "sizeBytes": 101822
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "Oh! Marchai, soldados",
+  "number": 209,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "hino-209.pdf"
+}

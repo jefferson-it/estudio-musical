@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-432-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-432.mscx",
+    "sha256": "622efd78d9bda2f898bd0b3f6df88fd4b6afafc0012df5a6f177432a82f47310",
+    "sizeBytes": 72848
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Vem, ó divino Mestre",
+  "number": 432,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

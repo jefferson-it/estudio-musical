@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-136-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-136.mscx",
+    "sha256": "30ac4f5e4d88830341200f9908d92521693a0947cf0a75143bb8915ada11f230",
+    "sizeBytes": 100340
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Benignidade eterna é a de Deus",
+  "number": 136,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

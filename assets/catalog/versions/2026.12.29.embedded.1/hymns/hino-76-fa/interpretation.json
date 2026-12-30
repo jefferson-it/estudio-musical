@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-76-fa",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-76.mscx",
+    "sha256": "f3cd5c14af27bbb3205066741a3448dc02b6c419072f8b7a49d2d02bfdfcc854",
+    "sizeBytes": 89609
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Cristo Jesus Sua mão me dá",
+  "number": 76,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá",
+  "localScope": "loopback-only"
+}

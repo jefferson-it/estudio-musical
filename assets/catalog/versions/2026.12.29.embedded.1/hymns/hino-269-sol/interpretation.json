@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-269-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/hino-269.mscx",
+    "sha256": "e333b87d72b1446a4dc8a9a0dab7bb7d2d23797229659b7580c485ceb9fe7ca0",
+    "sizeBytes": 58561
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Ressuscitados, por graça, fomos",
+  "number": 269,
+  "hymnalId": "sol",
+  "kind": "hymn",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

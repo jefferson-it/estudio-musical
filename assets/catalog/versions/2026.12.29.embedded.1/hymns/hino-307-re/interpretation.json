@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-307-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/hino-307.mscx",
+    "sha256": "ab260b179d1f9ddd5921cd9dffbf55a5c44992443ddc05562c51a3218d81878c",
+    "sizeBytes": 115812
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Cristo nos dará da Sua plenitude",
+  "number": 307,
+  "hymnalId": "re",
+  "kind": "hymn",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-384",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-384.mscx",
+    "sha256": "a95d5044996c47e2c6b553a2dd378b1af3dab8c44d66ca443b1d46f818cc6fb1",
+    "sizeBytes": 139933
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "Nos resgatou e nos lavou",
+  "number": 384,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "hino-384-385.pdf"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-261",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "hino-261.mscx",
+    "sha256": "9259aaf8906ee98f07ed68448cec06618356b3f4c1fe261b1d14b4f91a5bfdbf",
+    "sizeBytes": 117679
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "Vivo por Cristo",
+  "number": 261,
+  "hymnalId": "la",
+  "kind": "hymn",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "hino-261-262.pdf"
+}

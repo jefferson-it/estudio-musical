@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-3-fa",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-fa-master/fa/musescore/xml/hino-3.mscx",
+    "sha256": "98283fea5bb3de6d075be6d4eeb1e5ffbdc81e6663f212a2ee11314a921c06e1",
+    "sizeBytes": 90447
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Faz-nos ouvir Tua voz",
+  "number": 3,
+  "hymnalId": "fa",
+  "kind": "hymn",
+  "tonality": "Fá",
+  "localScope": "loopback-only"
+}

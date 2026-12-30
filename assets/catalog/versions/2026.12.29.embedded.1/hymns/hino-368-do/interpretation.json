@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-368-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-368.mscx",
+    "sha256": "40633a79e91b07c9b8e247a5a89dc81c06c2226857400e3a8888264039d23555",
+    "sizeBytes": 86116
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Deus nos elegeu para Si",
+  "number": 368,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-274-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/hino-274.mscx",
+    "sha256": "cc1d324d9a5df02a85da21b156499689f335f4ade237e739bcfb7dc3d0382ddd",
+    "sizeBytes": 74898
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Na plenitude estarei",
+  "number": 274,
+  "hymnalId": "do",
+  "kind": "hymn",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

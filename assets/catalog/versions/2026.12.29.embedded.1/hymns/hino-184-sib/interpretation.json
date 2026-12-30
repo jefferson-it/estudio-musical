@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "hino-184-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/hino-184.mscx",
+    "sha256": "8bb4e540d2d92d9147ab277cfb4d0000ceccbb9b99d8ec33f622c7fa73084d11",
+    "sizeBytes": 61089
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Nós Te louvamos, por fé, grande Deus",
+  "number": 184,
+  "hymnalId": "sib",
+  "kind": "hymn",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}

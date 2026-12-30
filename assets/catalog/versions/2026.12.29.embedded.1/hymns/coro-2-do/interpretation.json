@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-2-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/coro-2.mscx",
+    "sha256": "4af3ffb126bf07b1c25ddaaf156d2e08a90adfe9a0ccb29d8860d23afcd16c4d",
+    "sizeBytes": 40618
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Toda a glória a Jesus",
+  "number": 2,
+  "hymnalId": "do",
+  "kind": "chorus",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

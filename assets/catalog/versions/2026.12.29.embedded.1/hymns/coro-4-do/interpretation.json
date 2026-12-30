@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-4-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/coro-4.mscx",
+    "sha256": "24c06708f787930ca2f511416cc08b51e95a2d11d5f8e466fd35f8b9ebdedd4a",
+    "sizeBytes": 43433
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Glória, glória nas alturas!",
+  "number": 4,
+  "hymnalId": "do",
+  "kind": "chorus",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

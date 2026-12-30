@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-6-do",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-do/do/musescore/xml/coro-6.mscx",
+    "sha256": "27fdab4dbf297d8792c06c01d31b7e65ad7c0d2d65bfa4868c03bd79b9d99962",
+    "sizeBytes": 35248
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "A Jesus eu cantarei louvor",
+  "number": 6,
+  "hymnalId": "do",
+  "kind": "chorus",
+  "tonality": "Dó",
+  "localScope": "loopback-only"
+}

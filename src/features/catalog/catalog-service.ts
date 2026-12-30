@@ -1,6 +1,8 @@
 import type { CatalogAsset, CatalogHymn, CatalogManifest } from './manifest';
 import { parseCatalogManifest } from './manifest';
 import { BUNDLED_CATALOG_MANIFEST } from './bundled-manifest';
+import BUNDLED_ASSET_MODULES from './bundled-assets';
+import { Asset } from 'expo-asset';
 import { parseCatalogInterpretation, type CatalogInterpretation } from './interpretation';
 import { decodeBase64, Sha256, sha256 } from './sha256';
 import { createExpoCatalogRuntime, getCatalogCacheRoot, type CatalogRuntime } from './catalog-runtime';
@@ -12,6 +14,7 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]', '10.0.2.2']);
 const WEB_LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 export function getCatalogConfig(): CatalogConfig {
+  if (!__DEV__) return {};
   const baseUrl = process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL?.trim().replace(/\/+$/, '');
   if (!baseUrl) return {};
   let parsed: URL;
@@ -176,6 +179,10 @@ export class CatalogService {
 
   async loadHymnInterpretation(manifest: CatalogManifest, id: string): Promise<CatalogInterpretation> {
     const interpretation = hymnById(manifest, id).interpretation;
+    const bundledModule = BUNDLED_ASSET_MODULES[interpretation.path];
+    if (bundledModule !== undefined && typeof bundledModule !== 'number') {
+      return parseCatalogInterpretation(bundledModule, id);
+    }
     const path = await this.ensureAsset(manifest, interpretation);
     return parseCatalogInterpretation(JSON.parse(await this.runtime.readText(path)), id);
   }
@@ -222,6 +229,19 @@ export class CatalogService {
   }
 
   private async resolveAsset(asset: CatalogAsset, destination: string): Promise<string> {
+    const bundledModule = BUNDLED_ASSET_MODULES[asset.path];
+    if (bundledModule !== undefined) {
+      if (typeof bundledModule !== 'number') {
+        throw new Error('Asset embutido tem tipo inválido: ' + asset.path);
+      }
+      const bundled = await Asset.fromModule(bundledModule as number).downloadAsync();
+      if (!bundled.localUri) throw new Error('Asset embutido indisponível: ' + asset.path);
+      const bundledInfo = await this.runtime.fileInfo(bundled.localUri);
+      if (!bundledInfo.exists || bundledInfo.size !== asset.sizeBytes || !(await this.checkDigest(bundled.localUri, asset))) {
+        throw new Error('Integridade divergente no asset embutido: ' + asset.path);
+      }
+      return bundled.localUri;
+    }
     const directory = destination.slice(0, destination.lastIndexOf('/') + 1);
     await this.runtime.ensureDirectory(directory);
     const cached = await this.runtime.fileInfo(destination);

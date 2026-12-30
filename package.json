@@ -26,6 +26,7 @@
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.5",
     "expo-audio": "~58.0.12",
+    "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.23",
     "expo-document-picker": "~58.0.5",
@@ -70,6 +71,7 @@
     ],
     "moduleNameMapper": {
       "^lucide-react-native$": "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js",
+      "\\.(mxl|musicxml|pdf|mp3|wav)$": "<rootDir>/jest.asset-mock.js",
       "^@/(.*)$": "<rootDir>/src/$1"
     },
     "transformIgnorePatterns": [

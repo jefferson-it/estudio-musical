@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-4",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "coro-4.mscx",
+    "sha256": "f706972eb040084a6760862a56ffd51dbd6f12baf14672032ff19dd2d2a6deb3",
+    "sizeBytes": 48078
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Sem autorização e referência do Hinário do Maestro; nenhum evento ou mapeamento foi inferido."
+  },
+  "events": [],
+  "title": "Glória, glória nas alturas!",
+  "number": 4,
+  "hymnalId": "la",
+  "kind": "chorus",
+  "tonality": "Lá",
+  "localScope": "loopback-only",
+  "sourcePdf": "coro-4-5.pdf"
+}

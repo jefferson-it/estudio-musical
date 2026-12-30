@@ -30,9 +30,14 @@ describe('catálogo remoto',()=>{
   const service=new CatalogService({},runtime,'/bundled/',request as unknown as typeof fetch);
   const result=await service.fetchManifestResult();
   expect(result.offline).toBe(true);
-  expect(result.manifest.status).toBe('preparing');
-  expect(result.manifest.hymns).toEqual([]);
-  expect(result.manifest.books).toEqual([]);
+  expect(result.manifest.status).toBe('available');
+  expect(result.manifest.hymns).toHaveLength(3402);
+  expect(result.manifest.hymnals?.length).toBe(7);
+  expect(result.manifest.books).toHaveLength(8);
+  for (const hymnal of result.manifest.hymnals ?? []) {
+   expect(hymnal.hymnCount).toBe(480);
+   expect(hymnal.chorusCount).toBe(6);
+  }
   expect(request).not.toHaveBeenCalled();
   expect(runtime.downloads).toHaveLength(0);
   if(previous!==undefined)process.env.EXPO_PUBLIC_HYMN_CDN_BASE_URL=previous;

@@ -6,9 +6,9 @@ Os timbres locais e suas amostras ficam em `assets/audio/instruments/` e são em
 
 ## Conteúdo musical
 
-O manifesto embutido atual está deliberadamente em `preparing`, com `hymnals`, `hymns`, `timbres` e `books` vazios. O repositório não contém os arquivos de hinários/partituras e a autorização para converter, embutir, hospedar e distribuir o material indicado continua pendente. Portanto, nenhum hino, partitura ou PDF protegido é incorporado nesta build.
+O manifesto versionado em `bundled-manifest.json` e os assets sob `assets/catalog/versions/` são empacotados no aplicativo. O bundle contém sete tonalidades com 480 hinos e seis coros em cada uma, oito PDFs completos, PDFs individuais disponíveis e os seis timbres. A ordem na estante é numérica para os hinos e coloca os coros depois do hino 480.
 
-Quando fontes estruturadas e permissões escritas estiverem disponíveis, os arquivos autorizados serão colocados no catálogo de origem, validados por tamanho e SHA-256, e incorporados como assets locais versionados. A leitura dos assets empacotados deverá continuar sem rede; a CDN poderá existir apenas como canal opcional de atualização, nunca como requisito de execução.
+O catálogo embutido funciona sem rede e verifica tamanho e SHA-256 dos assets quando são extraídos do bundle. O MXL contém o MusicXML comprimido, por isso o bundle não duplica os mesmos dados como XML descompactado. Em builds de produção, o serviço usa o catálogo embutido; a configuração remota existente fica restrita ao desenvolvimento.
 
 ## API de runtime
 

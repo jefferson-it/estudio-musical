@@ -8,7 +8,7 @@ export interface CatalogHymn {
   tonality?: string;
   rightsStatus?: string;
   score: CatalogAsset;
-  musicxml: CatalogAsset;
+  musicxml?: CatalogAsset;
   interpretation: CatalogAsset;
   pdf?: CatalogAsset;
 }
@@ -88,14 +88,14 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
       throw new Error('Número inválido para o hino ' + raw.id);
     }
     const score = asset(raw.score, raw.id + '/score.mxl');
-    const musicxml = asset(raw.musicxml, raw.id + '/score.musicxml');
+    const musicxml = raw.musicxml === undefined ? undefined : asset(raw.musicxml, raw.id + '/score.musicxml');
     const interpretation = asset(raw.interpretation, raw.id + '/interpretation.json');
     const expectedRoot = 'versions/' + input.version + '/hymns/' + raw.id + '/';
-    if (score.path !== expectedRoot + 'score.mxl' || musicxml.path !== expectedRoot + 'score.musicxml' ||
+    if (score.path !== expectedRoot + 'score.mxl' || (musicxml && musicxml.path !== expectedRoot + 'score.musicxml') ||
         interpretation.path !== expectedRoot + 'interpretation.json') {
-      throw new Error('Cada hino deve usar score.musicxml, score.mxl e interpretation.json em hymns/{id}/: ' + raw.id);
+      throw new Error('Cada hino deve usar score.mxl e interpretation.json em hymns/{id}/: ' + raw.id);
     }
-    if (musicxml.mediaType !== 'application/vnd.recordare.musicxml+xml' && musicxml.mediaType !== 'application/xml') {
+    if (musicxml && musicxml.mediaType !== 'application/vnd.recordare.musicxml+xml' && musicxml.mediaType !== 'application/xml') {
       throw new Error('MusicXML precisa de MIME type MusicXML/XML: ' + raw.id);
     }
     const hymnalId = raw.hymnalId;
@@ -119,7 +119,7 @@ export function parseCatalogManifest(input: unknown): CatalogManifest {
       ...(typeof tonality === 'string' ? { tonality } : {}),
       ...(typeof raw.rightsStatus === 'string' ? { rightsStatus: raw.rightsStatus } : {}),
       score,
-      musicxml,
+      ...(musicxml ? { musicxml } : {}),
       interpretation,
       ...(pdf ? { pdf } : {}),
     };

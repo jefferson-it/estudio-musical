@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-4-sol",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sol/sol/musescore/xml/coro-4.mscx",
+    "sha256": "3c5e83f4697ad194aca382163f1a01649cc4aab2c74117521f9c9012da8d6f63",
+    "sizeBytes": 48145
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Glória, glória nas alturas!",
+  "number": 4,
+  "hymnalId": "sol",
+  "kind": "chorus",
+  "tonality": "Sol",
+  "localScope": "loopback-only"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-1-re",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-re-master/re/musescore/xml/coro-1.mscx",
+    "sha256": "9e574601d008dfd07e55a533fa6a86f53a27d2dbd235e087ff080d540fb7a220",
+    "sizeBytes": 78463
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Aleluia! Aleluia!",
+  "number": 1,
+  "hymnalId": "re",
+  "kind": "chorus",
+  "tonality": "Ré",
+  "localScope": "loopback-only"
+}

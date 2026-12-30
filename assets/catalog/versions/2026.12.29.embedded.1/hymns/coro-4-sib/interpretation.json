@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "hymnId": "coro-4-sib",
+  "status": "pending",
+  "rightsStatus": "pending-publication",
+  "source": {
+    "format": "MSCX",
+    "path": "ccb-hinario-5-sib/sib/musescore/xml/coro-4.mscx",
+    "sha256": "703b543c1e2c7c95ecabe2feee4c533064fb7cf379abd70f7640ea1d4e4ef168",
+    "sizeBytes": 48199
+  },
+  "audit": {
+    "maestroReference": "pending",
+    "pageMapping": "pending",
+    "voiceMapping": "pending",
+    "reason": "Partitura convertida do MSCX fornecido. A auditoria de interpretação do Hinário do Maestro e a revisão de direitos permanecem pendentes; nenhum evento foi inferido."
+  },
+  "events": [],
+  "title": "Glória, glória nas alturas!",
+  "number": 4,
+  "hymnalId": "sib",
+  "kind": "chorus",
+  "tonality": "Si♭",
+  "localScope": "loopback-only"
+}
